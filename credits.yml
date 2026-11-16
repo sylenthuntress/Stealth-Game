@@ -17,6 +17,7 @@ testers:
     - DMgaming100
     - Scutoel
     - TheFleshMug
+    - Mouese
 builders:
   text: ===== Builders =====
   color: blue
