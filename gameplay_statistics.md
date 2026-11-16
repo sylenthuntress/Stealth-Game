@@ -20,13 +20,13 @@ $$
 | Source                         | Damage                                                                                                                           |
 | ------------------------------ | -------------------------------------------------------------------------------------------------------------------------------- |
 | Base Damage                    | $3.0$                                                                                                                            |
-| Trident (Melee)                | $basedamage + 5.0$                                                                                                               |
-| Trident (Ranged)               | $8.0$                                                                                                                            |
 | Bow Arrow                      | $ceil(2-arrowspeed)$<br>Estimated (0.1s): $1.0$<br>Estimated (0.2 – 0.8s): $5.0$<br>Estimated (0.9): $6.0$                       |
 | Bow Arrow<br>(Critical Charge) | Adds a random value between $0$ and:<br>$x = arrowdamage$<br>$(\frac{3x}{2}) + 2$<br>Estimated: $6.0$ – $11.0$<br>Average: $9.0$ |
 | Crossbow Arrow                 | $ceil(2-arrowspeed)$<br>Estimated: $9.75$                                                                                        |
-| Rat Trap                       | $6.0$                                                                                                                            |
 | Environment (e.g cacti)        | Typically $1.0$                                                                                                                  |
+| Rat Trap                       | $6.0$                                                                                                                            |
+| Trident (Melee)                | $basedamage + 5.0$                                                                                                               |
+| Trident (Ranged)               | $8.0$                                                                                                                            |
 
 ## Points
 **Point Sources**
@@ -34,18 +34,20 @@ $$
 
 | Source                     | Context                                               | \# of Points               | Applicable Teams/Skills       |
 | -------------------------- | ----------------------------------------------------- | -------------------------- | ----------------------------- |
-| Kill Runner                | Landing the killing blow on a runner                  | $(kill threshold + 5) / 4$ | Killer                        |
-| Indirect Kill              | Having a runner die without landing the killing  blow | $(kill threshold+5) / 8$   | Killer                        |
-| Attack Runner              | Dealing damage to a runner                            | $(damagedealt+5)/4$        | Killer                        |
-| Cross Band                 | Crossing a band after it has already been claimed     | $5$                        | Runner                        |
-| Claim Band                 | Crossing a band that has not yet been claimed         | $10$                       | Runner                        |
 | Assist Band                | Stunning the killer right before a band is claimed    | $5$                        | Alchemist, Puppeteer, Brawler |
-| Stun Killer (Small Puppet) | Having the killer hit a small puppet, and get stunned | $15$                       | Puppeteer                     |
-| Stun Killer (Large Puppet) | Having the killer hit a large puppet, and get stunned | $30$                       | Puppeteer                     |
+| Assist Finish              | Having a revived runner cross the finish line         | $totalsegments × 5$        | Medic                         |
+| Attack Runner              | Dealing damage to a runner                            | $(damagedealt+5)/4$        | Killer                        |
+| Claim Band                 | Crossing a band that has not yet been claimed         | $10$                       | Runner                        |
+| Cross Band                 | Crossing a band after it has already been claimed     | $5$                        | Runner                        |
 | Cross Finish               | Crossing the finish line during the endgame timer     | $totalsegments × 5$        | Runner                        |
 | Cross Finish (First)       | Crossing the finish line before anyone else           | $(totalsegments × 5) - 10$ | Runner                        |
-| Assist Finish              | Having a revived runner cross the finish line         | $totalsegments × 5$        | Medic                         |
+| Hurt Clone                 | Hurting the clone of a Gemini                         | $3$                        | Runner (vs Gemini)            |
+| Indirect Kill              | Having a runner die without landing the killing  blow | $(kill threshold+5) / 8$   | Killer                        |
+| Kill Runner                | Landing the killing blow on a runner                  | $(kill threshold + 5) / 4$ | Killer                        |
 | Revive Runner              | Reviving a runner                                     | $claimedsegments × 3$      | Medic                         |
+| Stun Killer (Large Puppet) | Having the killer hit a large puppet, and get stunned | $30$                       | Puppeteer                     |
+| Stun Killer (Small Puppet) | Having the killer hit a small puppet, and get stunned | $15$                       | Puppeteer                     |
+
 **Variables**
 
 | Variable Name     | Explanation                                                                                     |
