@@ -42,7 +42,7 @@ addData("minecraft.custom:minecraft.jump")
 addData("minecraft.custom:minecraft.leave_game")
 
 # Hazard
-scoreboard objectives add hazard.dripleaf_launcher.timer dummy
+scoreboard objectives add hazard.gust_launcher.timer dummy
 
 # Gamestate
 scoreboard objectives add gamestate.generating dummy

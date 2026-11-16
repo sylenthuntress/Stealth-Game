@@ -85,34 +85,12 @@ class CosmeticsBuilder():
         self._title.update({"color": rarity.value.color})
         return self
 
-    def unlockable(self, advancement_id=""):
-        if advancement_id == "":
-            advancement_id = self._identifier.replace(".", ":unlock/", 1).replace(".", "/")
-            advancement advancement_id {
-                "criteria": {
-                    "conditions": {
-                        "trigger": "minecraft:impossible"
-                    }
-                }
-            }
-        self._components.setdefault("cosmetic:unlockable", {
-            "desc": [
-                TextBuilder(self._identifier+".locked")
-                .translate("Locked: %s")
-                .color("red")
-                .with_text(TextBuilder(self._identifier+".desc.locked")
-                    .translate("Currently unobtainable.")
-                    .color("gray")
-                    .build())
-                .bold()
-                .build(),
-                "\n\n"
-            ], 
-            "advancements": []}).get("advancements").append(advancement_id)
+    def unlockable(self):
+        self._components.update({"cosmetic:unlockable": true})
         return self
 
     def unlockable_desc(self, text):
-        self._components.get("cosmetic:unlockable").update({"desc": [text,"\n\n"]})
+        self._components.setdefault("cosmetic:unlockable_desc", []).append([text,"\n\n"])
         return self
 
     def secret(self):
@@ -292,7 +270,7 @@ def runner_skin(name):
         .color("gray")
         .italic()
         .build())
-    .unlockable("completion:lobby/complete_parkour")
+    .unlockable()
     .unlockable_desc(TextBuilder("cosmetic.runner_skin.cave_turkey.locked")
         .color("red")
         .bold()
@@ -325,7 +303,7 @@ def runner_skin(name):
         .color("gray")
         .italic()
         .build())
-    .unlockable("completion:secret/find_bumblebee")
+    .unlockable()
     .unlockable_desc(TextBuilder("cosmetic.runner_skin.bumblebee.locked")
         .color("red")
         .bold()
@@ -402,7 +380,7 @@ def killer_skin(name):
         .color("gray")
         .italic()
         .build())
-    .unlockable("completion:secret/find_sculk")
+    .unlockable()
     .unlockable_desc(TextBuilder("cosmetic.killer_skin.warden.locked")
         .color("red")
         .bold()
@@ -427,7 +405,7 @@ def killer_skin(name):
         .color("gray")
         .italic()
         .build())
-    .unlockable("completion:secret/find_wither")
+    .unlockable()
     .unlockable_desc(TextBuilder("cosmetic.killer_skin.wither.locked")
         .color("red")
         .bold()

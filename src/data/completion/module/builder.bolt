@@ -56,6 +56,10 @@ class AdvancementBuilder():
         self._announce_to_chat = false
         return self
 
+    def unlock(self, unlock_id):
+        self.append_to_reward(f"function player:unlock {{unlock_id: {unlock_id}}}")
+        return self
+
     def announce_to_chat(self):
         if self._secret:
             title = self._title.copy()

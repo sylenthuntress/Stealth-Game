@@ -22,16 +22,11 @@ scoreboard objectives add var.locked dummy
 execute store result score #var var.locked run function ./check_locked:
     execute if data storage cosmetic:data Selection.Recursive[0].components{"cosmetic:default": true} run return fail
 
-    data modify storage cosmetic:data Selection.Recursive[0].query.Recursive set from storage cosmetic:data Selection.Recursive[0].components."cosmetic:unlockable".advancements
-    execute if data storage cosmetic:data Selection.Recursive[0].query.Recursive[0] expand:
-        data modify storage cosmetic:data Selection.Recursive[0].query.advancement set from storage cosmetic:data Selection.Recursive[0].query.Recursive[0]
-        execute store result score #var var.locked run function ./check_advancement with storage cosmetic:data Selection.Recursive[0].query
-    function ./check_advancement:
-        $execute unless entity @s[advancements={$(advancement)=true}] run return run data remove storage cosmetic:data Selection.Recursive[0].query
-        data remove storage cosmetic:data Selection.Recursive[0].query.Recursive[0]
-        execute if data storage cosmetic:data Selection.Recursive[0].query.Recursive[0] expand:
-            data modify storage cosmetic:data Selection.Recursive[0].query.advancement set from storage cosmetic:data Selection.Recursive[0].query.Recursive[0]
-            function ./check_advancement with storage cosmetic:data Selection.Recursive[0].query
+    execute if data storage cosmetic:data Selection.Recursive[0].components{"cosmetic:unlockable": true} store result score #var var.locked run function ./check_unlocks with storage cosmetic:data Selection.Recursive[0]
+    function ./check_unlocks:
+        function player:get/unlocks
+        $execute if data storage player:data selected.unlocks{$(id):true} run return fail
+        return 1
     execute if score #var var.locked matches 1.. run return 1
 
     return fail
@@ -92,7 +87,7 @@ execute if score #var var.locked matches 1 run function ./lock_option:
         data modify storage cosmetic:data Selection.dialog.actions[-1].locked set value true
 
     execute if data storage cosmetic:data Selection.Recursive[0].components."cosmetic:unlockable" run 
-        data modify storage cosmetic:data Selection.dialog.actions[-1].tooltip prepend from storage cosmetic:data Selection.Recursive[0].components."cosmetic:unlockable".desc
+        data modify storage cosmetic:data Selection.dialog.actions[-1].tooltip prepend from storage cosmetic:data Selection.Recursive[0].components."cosmetic:unlockable_desc"
 
 # Loop function if there are more options to be made
 scoreboard objectives remove var.locked
