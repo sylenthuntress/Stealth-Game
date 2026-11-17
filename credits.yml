@@ -81,6 +81,12 @@ segments:
     names:
       - TheFleshMug
       - SylentHuntress
+  - text: Spores Volcano
+    color: '#87567c'
+    names:
+      - SylentHuntress
+      - ABeeInATree (reference)
+      - Shoot for the Spores (reference) 
   - text: Belltowers
     color: '#b5aa5b'
     names:
