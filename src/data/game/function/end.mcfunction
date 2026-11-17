@@ -11,6 +11,7 @@ bossbar set game:time/endgame_timer players
 # Reset player data
 scoreboard players reset * game.player.in_game
 scoreboard players reset * game.player.killer_queue
+team leave @a
 
 # Broadcast ending message
 tellraw @a[tag=game.viewing] {"text":"\n"}
