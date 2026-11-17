@@ -46,7 +46,7 @@
     "output": "build",
     "meta": {
         "bolt": {
-            "entrypoint": ["menu:credits", "menu:guidebook", "cosmetic:registry", "completion:registry"]
+            "entrypoint": ["menu:credits", "menu:guidebook", "cosmetic:*", "completion:registry"]
         },
         "bolt_expressions": {
             "init_path": "setup:math",

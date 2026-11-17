@@ -28,4 +28,3 @@ tag @e remove this.killer
 
 # Post-death
 function event:on_death
-tellraw @a[tag=game.viewing] {"translate": "gameplay.player.death_message", "color": "red", "bold": true, "with": [{"selector": "@s", "color": "dark_red", "bold": false}]}

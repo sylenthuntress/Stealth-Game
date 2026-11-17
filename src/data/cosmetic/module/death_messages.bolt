@@ -1,0 +1,61 @@
+from cosmetic:registry import CosmeticsBuilder, Rarity, Cosmetic, cosmetics, numid_index
+from util:builders import TextBuilder
+
+def death_message(name):
+    name = "cosmetic.death_message." + name
+    return (CosmeticsBuilder(name, "cosmetic:runner/death_message")
+        .custom_icon("minecraft:item/stick", "minecraft:items"))
+
+
+(death_message("default")
+    .translate_title("Default")
+    .desc(TextBuilder("cosmetic.death_message.default.desc")
+        .translate("LOREM IPSUM DOLOR")
+        .color("gray")
+        .italic()
+        .build())
+    .death_message("cosmetic:default", TextBuilder("cosmetic.runner.death_message.default.default")
+        .translate("%s is out!")
+        .color("red")
+        .bold()
+        .with_text({"selector": "@s", "color": "dark_red", "bold": false})
+        .build())
+    .default()
+    .build())
+
+(death_message("cool")
+    .translate_title("Radicall")
+    .desc(TextBuilder("cosmetic.death_message.cool.desc")
+        .translate("LOREM IPSUM DOLOR")
+        .color("gray")
+        .italic()
+        .build())
+    .death_message("cosmetic:default", TextBuilder("cosmetic.runner.death_message.cool.default")
+        .translate("%s is IN!")
+        .color("red")
+        .bold()
+        .with_text({"selector": "@s", "color": "dark_red", "bold": false})
+        .build())
+    .death_message("cosmetic:overkill", TextBuilder("cosmetic.runner.death_message.cool.overkill")
+        .translate("%s is RADICAL!")
+        .color("red")
+        .bold()
+        .with_text({"selector": "@s", "color": "dark_red", "bold": false})
+        .build())
+    .build())
+
+# Events
+path = 'selected.cosmetics[{type:"cosmetic:runner/death_message"}].components."cosmetic:death_messages"'
+function cosmetic:effects/death_message:
+    append function_tag event:on_death {
+        "values": [(~/)]
+    }
+
+    execute function ~/default:
+        data modify storage cosmetic:data 'death_message' set from storage player:data (path+'[{"type": "cosmetic:default"}].text')
+
+    execute if data storage player:data (path+'[{"type": "cosmetic:overkill"}]') function ~/overkill:
+        execute unless data storage event:data context.damage{is_overkill:true} run return fail
+        data modify storage cosmetic:data 'death_message' set from storage player:data (path+'[{"type": "cosmetic:overkill"}].text')
+    
+    tellraw @a[tag=game.viewing] [{nbt:"death_message",storage:"cosmetic:data",interpret:true}]

@@ -8,3 +8,6 @@ execute unless data storage player:data selected.cosmetics[{type:"cosmetic:runne
 
 execute unless data storage player:data selected.cosmetics[{type:"cosmetic:killer/skin"}] 
     run data modify storage player:data selected.cosmetics prepend from storage cosmetic:data Registry[{type:"cosmetic:killer/skin",components:{"cosmetic:default":true}}]
+
+execute unless data storage player:data selected.cosmetics[{type:"cosmetic:runner/death_message"}] 
+    run data modify storage player:data selected.cosmetics prepend from storage cosmetic:data Registry[{type:"cosmetic:runner/death_message",components:{"cosmetic:default":true}}]
