@@ -16,7 +16,7 @@ advancement ./throw_large_puppet: {
     }
 }
 
-scoreboard players set @s skill.runner.puppeteer.cooldown 900
+scoreboard players set @s skill.runner.puppeteer.cooldown 400
 advancement revoke @s only ./throw_large_puppet
 
 item modify entity @s {"type":"minecraft:filtered","slot_source":"util:inventory","item_filter":{"items":"minecraft:player_head","predicates":{"minecraft:custom_data":{"skill.runner.puppeteer.large_puppet":true}}}} {

@@ -91,18 +91,15 @@ execute as @e[type=mannequin,tag=this.selected] at @s run function ./tick_puppet
     if score @s skill.runner.puppeteer.puppet.curr_hp < @s skill.runner.puppeteer.puppet.prev_hp expand:
         if entity @a[tag=this.attacker,team=runner] rotated as @a[tag=this.attacker] run rotate @s ~ 0
         if entity @a[tag=this.attacker,team=killer] run function ./hit_puppet:
-            scoreboard players add @p[tag=this.selector] game.player.due_points 15
-            execute if entity @s[tag=skill.runner.puppeteer.large_puppet] run scoreboard players add @p[tag=this.selector] game.player.due_points 15
+            scoreboard players add @p[tag=this.selector] game.player.due_points 25
 
             execute on attacker at @s run function ./stun_killer:
-                scoreboard players add @s time.player.stun_timer 80
-                execute if entity @n[tag=this.selected,tag=skill.runner.puppeteer.large_puppet] run scoreboard players add @s time.player.stun_timer 60
+                scoreboard players add @s time.player.stun_timer 100
 
-                execute if entity @n[tag=this.selected,tag=skill.runner.puppeteer.small_puppet] run effect give @s darkness 4 0 false
-                execute if entity @n[tag=this.selected,tag=skill.runner.puppeteer.large_puppet] run effect give @s blindness 7 0 false
+                effect give @s darkness 5 0 false
+                effect give @s blindness 3 0 false
 
-                execute if entity @n[tag=this.selected,tag=skill.runner.puppeteer.small_puppet] run tellraw @a[tag=game.viewing] {"translate":"skill.runner.puppeteer.small_puppet.announce","color":"#caa541","with":[{"selector":"@s"}]}
-                execute if entity @n[tag=this.selected,tag=skill.runner.puppeteer.large_puppet] run tellraw @a[tag=game.viewing] {"translate":"skill.runner.puppeteer.large_puppet.announce","color":"#caa541","with":[{"selector":"@s"}]}
+                tellraw @a[tag=game.viewing] {"translate":"skill.runner.puppeteer.puppet.announce","color":"#caa541","with":[{"selector":"@s"}]}
                 playsound minecraft:block.netherite_block.break master @a[tag=game.viewing] ~ ~ ~ 1000 0.5
                 playsound minecraft:block.netherite_block.break master @a[tag=game.viewing] ~ ~ ~ 1000 0.67
                 playsound minecraft:block.netherite_block.break master @a[tag=game.viewing] ~ ~ ~ 1000 0.75
