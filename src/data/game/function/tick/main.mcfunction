@@ -1,7 +1,3 @@
-# Tick subtasks
-execute if score #gamestate gamestate.round_active matches 1 run function game:gameplay/tick/main
-function render:tick/main
-
 # Stop game if insufficient players
 scoreboard objectives add var.players dummy
 execute store result score #var var.players run execute if entity @a[tag=game.playing]
@@ -10,9 +6,9 @@ execute if score #var var.players matches ..1 run function game:insufficient_pla
     tellraw @a {"translate": "game.insufficient_players", "color": "red"}
 execute if score #var var.players matches ..1 return fail
 
-# End round once all runners are spectating
-execute if score #gamestate gamestate.round_active matches 1 run function game:round/tick:
-    execute unless entity @a[scores={game.player.team_id=1},gamemode=!spectator] unless entity @a[tag=skill.runner.undying] run function game:round/end
+# Tick subtasks
+execute if score #gamestate gamestate.round_active matches 1 run function game:gameplay/tick/main
+function render:tick/main
     
 # Start round once round cooldown ends
 execute if score #time time.round_cooldown matches 1.. run scoreboard players remove #time time.round_cooldown 1

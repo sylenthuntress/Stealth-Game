@@ -1,19 +1,7 @@
 import skill:registry as skill_registry
 
 # Reset each player
-execute as @a[tag=game.playing] run function game:round/leave_round:
-    effect clear @s
-    execute if entity @s[tag=hiding] run function game:gameplay/runner/stop_hiding
-    tag @s remove skill.runner.medic.revived
-
-    function game:points/add_points
-
-    function skill:disable_skills
-    function cosmetic:selection/remove_tags
-
-    function game:gameplay/reset_attributes
-
-    clear @s
+execute as @a[tag=game.playing] run function game:round/leave_round
 
 scoreboard players reset * game.player.in_round
 scoreboard players set * game.player.points_split 1
