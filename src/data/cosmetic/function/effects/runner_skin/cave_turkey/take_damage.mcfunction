@@ -33,4 +33,4 @@ function ./tick_anger:
     advancement revoke @s only ~/
 
     scoreboard players remove @s cosmetic.runner_skin.cave_turkey.hurt_timer 1
-        execute if predicate {type:"minecraft:entity_properties",entity:"this",predicate:{"minecraft:periodic_tick":10}} run playsound minecraft:entity.chicken_picky.ambient player @a[tag=game.viewing] ~ ~ ~ 0.5 0.8
+        execute as @s[gamemode=adventure] if predicate {type:"minecraft:entity_properties",entity:"this",predicate:{"minecraft:periodic_tick":10}} run playsound minecraft:entity.chicken_picky.ambient player @a[tag=game.viewing] ~ ~ ~ 0.5 0.8
