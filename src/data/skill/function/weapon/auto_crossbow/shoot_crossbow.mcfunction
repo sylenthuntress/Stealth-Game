@@ -21,6 +21,7 @@ advancement ~/: {
 advancement revoke @s only ~/
 
 tag @n[type=arrow] add skill.weapon.auto_crossbow.projectile
+tag @n[type=arrow] add entity.round_clear
 execute as @n[type=arrow,tag=skill.weapon.auto_crossbow.projectile] run function ./set_motion:
     # Add tags
     tag @s add this.projectile

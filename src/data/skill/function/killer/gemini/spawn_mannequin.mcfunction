@@ -1,4 +1,4 @@
-$summon mannequin ~ ~ ~ {Tags:["skill.killer.gemini.clone","this.summoned"],profile:{"id":$(UUID)},Rotation:$(Rotation),Health:999f,attributes:[{id:"minecraft:max_health",base:999}],CustomNameVisible:true,hide_description:true}
+$summon mannequin ~ ~ ~ {Tags:["skill.killer.gemini.clone","entity.round_clear","this.summoned"],profile:{"id":$(UUID)},Rotation:$(Rotation),Health:999f,attributes:[{id:"minecraft:max_health",base:999}],CustomNameVisible:true,hide_description:true}
 
 tag @s add this.selector
 scoreboard players set @n[tag=this.summoned] skill.killer.gemini.clone.health 10

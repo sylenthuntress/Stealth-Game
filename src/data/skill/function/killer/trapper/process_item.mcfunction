@@ -12,3 +12,4 @@ data modify entity @s Owner set from entity @s Thrower
 
 tag @s add skill.killer.trapper.dropped
 tag @s add items.nopickup
+tag @s add entity.round_clear

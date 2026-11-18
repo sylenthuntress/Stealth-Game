@@ -1,5 +1,5 @@
 $summon mannequin ~ ~ ~ {       \
-    Tags:["game.runner_corpse"],\
+    Tags:["entity.round_clear","game.runner_corpse"],\
     Invulnerable:true,          \
     profile:{"id":$(UUID)},     \
     Rotation:$(Rotation),       \

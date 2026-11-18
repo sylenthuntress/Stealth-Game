@@ -1,4 +1,5 @@
 # Add tags
+tag @s add entity.round_clear
 tag @s add this.projectile
 execute on origin run tag @s add this.origin
 

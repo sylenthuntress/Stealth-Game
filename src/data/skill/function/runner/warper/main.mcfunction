@@ -25,7 +25,7 @@ advancement ~/ {
 advancement revoke @s only ~/
 execute unless score @s skill.runner.warper.warp_length matches 1.. run return fail
 
-summon minecraft:marker ~ ~ ~ {Tags:["skill.runner.warper.warp_spot","this.summoned"]}
+summon minecraft:marker ~ ~ ~ {Tags:["skill.runner.warper.warp_spot","entity.round_clear","this.summoned"]}
 scoreboard players operation @n[type=marker,tag=skill.runner.warper.warp_spot,tag=this.summoned] uid = @s uid
 execute rotated as @s run rotate @n[type=marker,tag=this.summoned] ~ ~
 tag @n[type=marker,tag=this.summoned] remove this.summoned
