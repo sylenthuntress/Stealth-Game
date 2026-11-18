@@ -105,11 +105,12 @@ execute if block ~ 41 ~ minecraft:netherite_block run function game:gameplay/run
     execute if score #gamestate gamestate.crossed_finish matches 1 run scoreboard players remove #math game.player.due_points 10
     scoreboard players operation @s game.player.due_points += #math game.player.due_points
 
-    execute unless score #gamestate gamestate.crossed_finish matches 1 scoreboard players set #time time.endgame_timer 600
-    scoreboard players set #gamestate gamestate.crossed_finish 1
-    bossbar set game:time/round_timer players
-    bossbar set game:time/endgame_timer players @a[tag=game.viewing]
-    execute store result bossbar game:time/endgame_timer value run scoreboard players get #time time.endgame_timer
+    execute unless score #gamestate gamestate.crossed_finish matches 1 expand:
+        scoreboard players set #time time.endgame_timer 600
+        bossbar set game:time/round_timer players
+        bossbar set game:time/endgame_timer players @a[tag=game.viewing]
+        execute store result bossbar game:time/endgame_timer value run scoreboard players get #time time.endgame_timer
+        scoreboard players set #gamestate gamestate.crossed_finish 1
     
     execute unless entity @s[tag=skill.runner.medic.revived] run tellraw @a[tag=game.viewing] {"translate": "game.cross_finish", "color": "red", with:[{"selector":"@s"}]}
     execute if entity @s[tag=skill.runner.medic.revived] run function skill:runner/medic/award_points
