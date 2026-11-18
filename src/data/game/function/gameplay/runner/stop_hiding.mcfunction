@@ -11,9 +11,6 @@ data remove storage var:glow_timer duration
 
 attribute @s minecraft:camera_distance modifier remove game:gameplay/runner/hiding
 attribute @s minecraft:sneaking_speed modifier remove game:gameplay/runner/hiding
-attribute @s minecraft:jump_strength modifier remove game:gameplay/runner/hiding
-attribute @s minecraft:gravity modifier remove game:gameplay/runner/hiding
-attribute @s minecraft:step_height modifier remove game:gameplay/runner/hiding
 scoreboard players set @s time.player.hide_timer 0
 
 tag @s remove this.self

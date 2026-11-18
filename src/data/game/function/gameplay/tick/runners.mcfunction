@@ -4,10 +4,11 @@ attribute @s[predicate=!util:is_sprinting] minecraft:movement_speed modifier add
 # Sneak to hide
 execute function game:gameplay/runner/tick_hiding:
     function event:tick/hiding
-    execute if entity @s[predicate=util:is_sneaking] unless score @s time.player.hide_timer matches 16.. run scoreboard players add @s time.player.hide_timer 1
-    execute if score @s time.player.hide_timer matches 16.. run scoreboard players remove @s time.player.hide_timer 1
+    execute if entity @s[predicate=util:is_sneaking] unless score @s time.player.hide_timer matches 20.. run scoreboard players add @s time.player.hide_timer 1
+    execute if entity @s[predicate=util:is_sneaking,tag=hiding] unless score @s time.player.hide_timer matches 20.. run scoreboard players set @s time.player.hide_timer 20
+    execute if score @s time.player.hide_timer matches 20.. run scoreboard players remove @s time.player.hide_timer 1
     execute if entity @s[predicate=!util:is_sneaking] if score @s time.player.hide_timer matches 1.. run scoreboard players remove @s time.player.hide_timer 1
-    execute if score @s[tag=!hiding] time.player.hide_timer matches 15 run function game:gameplay/runner/start_hiding
+    execute if score @s[tag=!hiding] time.player.hide_timer matches 5 run function game:gameplay/runner/start_hiding
     execute if score @s[tag=hiding] time.player.hide_timer matches 0 expand:
         data modify storage event:data context.stop_hiding.reason set value "time"
         function game:gameplay/runner/stop_hiding
@@ -18,6 +19,16 @@ execute function game:gameplay/runner/tick_hiding:
         rotate @s facing entity @a[tag=this.self,limit=1] eyes
         at @s run rotate @s ~ 0
         tp @s ~ ~ ~
+
+    execute as @s[tag=hiding,predicate=util:is_sneaking] run function game:gameplay/runner/add_hiding_attributes:
+        attribute @s minecraft:jump_strength modifier add game:gameplay/runner/hiding -0.1 add_value
+        attribute @s minecraft:gravity modifier add game:gameplay/runner/hiding 0.02 add_value
+        attribute @s minecraft:step_height modifier add game:gameplay/runner/hiding -0.3 add_value
+
+    execute as @s[tag=hiding,predicate=!util:is_sneaking] run function game:gameplay/runner/remove_hiding_attributes:
+        attribute @s minecraft:jump_strength modifier remove game:gameplay/runner/hiding
+        attribute @s minecraft:gravity modifier remove game:gameplay/runner/hiding
+        attribute @s minecraft:step_height modifier remove game:gameplay/runner/hiding
 
     execute as @s[tag=hiding] if predicate {type:"minecraft:entity_properties",entity:"this",predicate:{"minecraft:effects":{"minecraft:glowing":{}}}} run function game:gameplay/runner/glow_hiding:
         execute store result score #var time.entity.glow_timer run data get entity @s active_effects[{id:"minecraft:glowing"}].duration
