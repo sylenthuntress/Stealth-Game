@@ -1,44 +1,152 @@
-def register(weight, biome, canBeLarge, canBeMed, canBeSmall):
-    return {"weight": weight, "biome": biome, "canBeLarge": canBeLarge, "canBeMed": canBeMed, "canBeSmall": canBeSmall}
-def registerUniversal(weight):
-    return register(weight, "minecraft:the_void", 1, 1, 1)
-def registerBiome(weight, biome):
-    return register(weight, biome, 1, 1, 1)
+class Piece():
+    def __init__(self, nbt):
+        self._type = nbt.type
+        self._id = nbt.id
+        self._title = nbt.title
+        self._source = nbt.source
+        self._probability = nbt.probability
+        self._min_scale = nbt.min_scale
 
-segments = {
-    "test": registerUniversal(0),
-    "dappled_trees": registerBiome(10, "minecraft:dappled_forest"),
-    "birch_trees": registerBiome(10, "minecraft:birch_forest"),
-    "desert": register(10, "minecraft:desert", 1, 1, 0),
-#    "spores_cave": register(0, "minecraft:lush_caves", 0, 0, 1),
-    "spores_field": registerBiome(10, "minecraft:lush_caves"),
-    "skull_peak": registerBiome(10, "minecraft:warm_ocean"),
-    "trial_chambers": registerUniversal(10),
-    "canyon": registerBiome(10, "minecraft:badlands"),
-    "haunted_foyer": registerBiome(10, "minecraft:dark_forest"),
-#    "old_canopy": registerBiome(30, minecraft:dappled_forest),
-#    "mana_trees": registerBiome(30, minecraft:warm_ocean),
-    "spores_volcano": registerBiome(30, minecraft:pale_garden)
-}
+class PieceBuilder():
+    def __init__(self, identifier, registry):
+        self._identifier = identifier
+        self._title = {"translate": self._identifier.replace(":", ".").replace("/", ".") + ".title"}
+        self._type = registry
+        self._source = {
+            "type": "level:template",
+            "biome": "minecraft:the_void",
+            "template": identifier,
+            "base_size": {"surface": 15, "x": 69, "y": 30, "z": 25}
+        }
+        self._probability = {"weight": 10}
+        self._min_scale = {
+            "x": 49
+        }
 
-bands = {
-    "test": registerUniversal(0),
-    "crimson": registerUniversal(5),
-    "end": registerUniversal(5),
-    "warped": registerUniversal(5)
-}
+    def translate_title(self, translation):
+        translation = {self._title.get("translate"): f"%s {translation}"}
+        merge language level:en_us {**translation}
+        return self
 
-segment_prefix = "level:segment/"
-band_prefix = "level:band/"
+    def template(self, location, base_size: {"surface": 15, "x": 69, "y": 30, "z": 25}):
+        self._source = {
+            "type": "level:template",
+            "biome": "minecraft:the_void",
+            "template": location,
+            "base_size": base_size
+        }
+        return self
 
-def getSegments():
-    keys = []
-    for key in segments.keys():
-        keys.append(segment_prefix + key)
-    return keys
+    def clone(self, x, y, z, base_size: {"surface": 15, "x": 69, "y": 30, "z": 25}):
+        self._source = {
+            "type": "level:clone",
+            "x": x,
+            "y": y,
+            "z": z,
+            "base_size": base_size
+        }
+        return self
 
-def getBands():
-    keys = []
-    for key in bands.keys():
-        keys.append(band_prefix + key)
-    return keys
+    def biome(self, biome):
+        self._source.update({"biome": biome})
+        return self
+
+    def weight(self, weight):
+        self._probability.update({"weight": weight})
+        return self
+
+    def group(self, group):
+        self._probability.update({"group": group})
+        return self
+
+    def min_scale(self, scales):
+        self._min_scale = scales
+        return self
+
+    def build(self):
+        nbt = {
+            "type": self._type,
+            "id": self._identifier,
+            "title": self._title,
+            "source": self._source,
+            "probability": self._probability,
+            "min_scale": self._min_scale
+        }
+        append function setup:level:
+            data modify storage level:data Registry append value nbt
+
+            weight_location = f"RegistryWeight.'{self._type}'"
+            data modify storage level:data (weight_location) set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"level:data","path":(weight_location)},{"type":"minecraft:storage","storage":"level:data","path":"Registry[-1].probability.weight"}]}
+                
+        piece = Piece(nbt)
+        return piece
+
+# Segments
+def segment(name):
+    name = "level:segment/" + name
+    return PieceBuilder(name, "level:segment")
+
+# Wilderness
+(segment("forest_camp")
+    .translate_title("Forest Camp")
+    .group("level:wilderness")
+    .biome("minecraft:dappled_forest")
+    .build())
+
+(segment("birch_trees")
+    .translate_title("Birch Trees")
+    .group("level:wilderness")
+    .biome("minecraft:birch_forest")
+    .build())
+
+(segment("spores_field")
+    .translate_title("Spores Field")
+    .group("level:wilderness")
+    .biome("minecraft:lush_caves")
+    .build())
+
+# Badlands
+(segment("desert")
+    .translate_title("Desert")
+    .group("level:badlands")
+    .biome("minecraft:desert")
+    .min_scale({"x": 59})
+    .build())
+
+(segment("canyon")
+    .translate_title("Mesa Canyon")
+    .group("level:badlands")
+    .biome("minecraft:badlands")
+    .build())
+
+# Spooky
+(segment("haunted_foyer")
+    .translate_title("Haunted Foyer")
+    .group("level:spooky")
+    .biome("minecraft:pale_garden")
+    .build())
+
+(segment("graveyard")
+    .translate_title("Graveyard")
+    .group("level:spooky")
+    .biome("minecraft:pale_garden")
+    .build())
+
+# Mountainous
+(segment("skull_peak")
+    .translate_title("Skull Peak")
+    .group("level:mountain")
+    .biome("minecraft:windswept_hills")
+    .build())
+
+(segment("spores_volcano")
+    .translate_title("Spores Volcano")
+    .group("level:mountain")
+    .biome("minecraft:basalt_deltas")
+    .build())
+
+# Underground
+(segment("trial_chambers")
+    .translate_title("Trial Chambers")
+    .group("level:underground")
+    .build())

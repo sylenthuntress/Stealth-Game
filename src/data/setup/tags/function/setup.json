@@ -5,6 +5,7 @@
         "setup:teams",
         "setup:bossbars",
         "setup:math",
-        "setup:cosmetics"
+        "setup:cosmetics",
+        "setup:level"
     ]
 }

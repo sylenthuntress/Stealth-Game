@@ -6,23 +6,10 @@ kill @e[type=text_display,tag=band_display]
 kill @e[tag=segment_entity]
 kill @e[tag=gameplay.killer.backdoor.final_warp]
 
-# Enable command blocks
-gamerule command_blocks_work true
-
 # Create level pool based on registry
-execute function level:segment/make_pool:
-    data remove storage level:pool SegmentEntries
-    data remove storage level:registry Recursive
-    data modify storage level:registry Recursive set from storage level:registry SegmentRegistry
-    execute run function level:segment/make_pool_r:
-        data modify storage level:pool SegmentEntries prepend value {"type": "minecraft:item", "name": "minecraft:stick", "weight": 0, "modifier": {"type": "minecraft:set_name", "name": ""}}
-        data modify storage level:pool SegmentEntries[0].weight set from storage level:registry Recursive[0].weight
-        data modify storage level:pool SegmentEntries[0].biome set from storage level:registry Recursive[0].biome
-        data modify storage level:pool SegmentEntries[0].modifier.name set from storage level:registry Recursive[0].id
-
-        data remove storage level:registry Recursive[0]
-        execute if data storage level:registry Recursive[0] run function level:segment/make_pool_r
-# Create band pool based on registry
+data modify storage level:data Generation.Pool.Segments set value []
+data modify storage level:data Generation.Pool.Segments append from storage level:data Registry[{"type": "level:segment"}]
+# Create band pool based on old registry
 execute function level:band/make_pool:
     data remove storage level:pool BandEntries
     data remove storage level:registry Recursive
@@ -60,70 +47,147 @@ execute if score #prev.segments segments.elapsed matches 1.. positioned coords.p
     forceload remove ~-100 ~ ~200 ~70
 
 # Start generating segments
-execute positioned coords.play_area.x (coords.play_area.y-19) coords.play_area.z function level:segment/create:
+data modify storage level:data Generation.Pieces set value []
+function ./add_piece_large
+function ./add_piece_large
+function ./add_piece_large
+function ./add_piece_large
+function ./add_piece_large
+function ./add_piece_medium
+function ./add_piece_medium
+function ./add_piece_medium
+function ./add_piece_medium
+function ./add_piece_small
+function ./add_piece_small
+function ./add_piece_small
+function ./add_piece_large:
+    data modify storage level:data Generation.Pieces append value {"scale": {}}
+    data modify storage level:data Generation.Pieces[-1].scale.x set value 69
+    data modify storage level:data Generation.Pieces[-1].scale.y set value 30
+    data modify storage level:data Generation.Pieces[-1].scale.z set value 25
+function ./add_piece_medium:
+    data modify storage level:data Generation.Pieces append value {"scale": {}}
+    data modify storage level:data Generation.Pieces[-1].scale.x set value 59
+    data modify storage level:data Generation.Pieces[-1].scale.y set value 30
+    data modify storage level:data Generation.Pieces[-1].scale.z set value 25
+function ./add_piece_small:
+    data modify storage level:data Generation.Pieces append value {"scale": {}}
+    data modify storage level:data Generation.Pieces[-1].scale.x set value 49
+    data modify storage level:data Generation.Pieces[-1].scale.y set value 30
+    data modify storage level:data Generation.Pieces[-1].scale.z set value 25
+
+execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z function level:segment/create:
     forceload add ~ ~ ~69 ~35
-    execute if score #segments segments.elapsed matches 1.. run function level:band/create:
+    execute positioned ~ ~-15 ~ if score #segments segments.elapsed matches 1.. run function level:band/create:
         summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
         scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
         function level:band/get_random with storage level:pool
         execute positioned ~ ~ ~-5 run function level:band/place with storage level:pool
         execute positioned ~ 41 ~-1 run fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
-    function level:segment/get_random with storage level:pool
-    function level:segment/place with storage level:pool
+    
+    execute store result storage level:data Generation.rand int 1 run random value 1..2147483647
+    data modify storage level:data Generation.counterweight set compute default integer {
+        "type": "minecraft:mod",
+        "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.rand"},
+        "right": {"type": "minecraft:add", "inputs": {"type":"minecraft:storage","storage":"level:data","path":"RegistryWeight.'level:segment'"}}
+    }
+    execute function ./prepend_random:
+        execute if function ./validate run data modify storage level:data Generation.counterweight set compute default integer {
+            "type": "minecraft:sub",
+            "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.counterweight"},
+            "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Pool.Segments[0].probability.weight"}
+        }
+        execute store result score #segments segments.counterweight run data get storage level:data Generation.counterweight
+        execute if score #segments segments.counterweight matches ..0 run return 1
+
+        data modify storage level:data Generation.Pool.Segments append from storage level:data Generation.Pool.Segments[0]
+        data remove storage level:data Generation.Pool.Segments[0] 
+        function ~/
+
+        function ./validate:
+            def scale_predicate(axis):
+                scale_predicate = {
+                    "type": "minecraft:int_value_check",
+                    "value": {"type":"minecraft:storage","storage":"level:data","path":("Generation.Pieces[0].scale."+axis)},
+                    "test": {
+                        "max":{
+                            "type":"minecraft:sub",
+                            "left":{
+                                "type":"minecraft:storage",
+                                "storage":"level:data",
+                                "path":("Generation.Pool.Segments[0].min_scale."+axis),
+                                "fallback":{
+                                    "type":"minecraft:storage",
+                                    "storage":"level:data",
+                                    "path":("Generation.Pool.Segments[0].source.base_size."+axis)
+                                }
+                            },
+                            "right":1
+                        }
+                    }
+                }
+                predicate (~/scale + "/" + axis): scale_predicate
+                return scale_predicate
+            execute if predicate scale_predicate("x") run return fail
+            execute if predicate scale_predicate("y") run return fail
+            execute if predicate scale_predicate("z") run return fail
+
+            return 1
+
+
+    # Place the actual segment
+    data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
+    data modify storage level:data Generation.source.origin_y set from storage level:data Generation.Pool.Segments[0].source.y
+    data modify storage level:data Generation.source.origin_z set from storage level:data Generation.Pool.Segments[0].source.z
+    data modify storage level:data Generation.source.template set from storage level:data Generation.Pool.Segments[0].source.template
+    data modify storage level:data Generation.source.base_size_x set from storage level:data Generation.Pool.Segments[0].source.base_size.x
+    data modify storage level:data Generation.source.base_size_y set from storage level:data Generation.Pool.Segments[0].source.base_size.y
+    data modify storage level:data Generation.source.base_size_z set from storage level:data Generation.Pool.Segments[0].source.base_size.z
+    data modify storage level:data Generation.source.surface_offset set from storage level:data Generation.Pool.Segments[0].source.base_size.surface
+    data modify storage level:data Generation.source.biome set from storage level:data Generation.Pool.Segments[0].source.biome
+    execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:template"} run function ./source_place with storage level:data Generation.source
+    execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:clone"} run function ./source_clone with storage level:data Generation.source
+    function ./source_place:
+        $place template $(template) ~ ~-$(surface_offset) ~
+        $fillbiome ~-2 41 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
+
+    function ./source_clone:
+        $clone $(source_x) $(source_y) $(source_z) $(base_size_x) $(base_size_y) $(base_size_z) ~ ~-$(surface_offset) ~
+        $fillbiome ~-2 ~ ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
 
     # TODO: add better wall generation
-    execute function ./place_wall:
-        execute store result score #random walls.random run random value 1..5
-        for n in range(1, 6):
-            execute if score #random walls.random matches n expand:
-                place template f"level:wall/night_{n}" ~-7 41 ~
-                place template f"level:wall/night_{n}" ~69 41 ~
-                execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 1.. run place template f"level:wall/night_{n}" ~2 41 ~
-                execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 1.. run place template f"level:wall/night_{n}" ~59 41 ~
-                execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 0 run place template f"level:wall/night_{n}" ~15 41 ~
-                execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 0 run place template f"level:wall/night_{n}" ~49 41 ~
+    function ./place_wall with storage level:data Generation.Pieces[0].scale 
+    function ./place_wall:
+        $execute positioned ~64 ~ ~ positioned ~-$(x) 41 ~ run function level:random_wall
+        $execute positioned ~$(x) 41 ~ run function level:random_wall
+        function level:random_wall:
+            execute store result score #random walls.random run random value 1..5
+            for n in range(1, 6):
+                execute if score #random walls.random matches n run place template f"level:wall/night_{n}" ~ ~ ~
 
-        wallMaterial = "black_concrete"
-        borderMaterial = "gray_glazed_terracotta"
-        fill ~ 41 ~-1 ~-9 ~46 ~-5 borderMaterial
-        fill ~68 41 ~-1 ~77 ~46 ~-5 borderMaterial
+        $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 41 ~-1 ~$(x) ~31 ~-5 gray_glazed_terracotta
+        $execute if score #segments segments.elapsed matches 1.. positioned ~71 ~ ~ run fill ~-69 41 ~-1 ~-$(x) ~31 ~-5 gray_glazed_terracotta
         fill ~ ~47 ~ ~70 ~47 ~35 barrier
-        execute if score #segments segments.elapsed matches 1.. expand:
-            # Shrink map segment to medium
-            execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 1.. run fill ~-1 41 ~-1 ~9 ~46 ~-5 borderMaterial
-            execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 1.. run fill ~69 41 ~-1 ~58 ~46 ~-5 borderMaterial
-
-            # Shrink map segment to small
-            execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 0 run fill ~-1 41 ~-1 ~22 ~46 ~-5 borderMaterial
-            execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 0 run fill ~69 41 ~-1 ~48 ~46 ~-5 borderMaterial
 
     # Place pipes
     # execute if score #segments segments.elapsed matches 3.. run place template level:pipes ~45 ~32 ~-6
     # execute if score #segments segments.elapsed matches 3.. run place template level:pipes ~23 ~32 ~ 180
 
     # Finish the chain and start the next segment if queued
-    execute if score #segments segments.remaining_large matches 1.. run scoreboard players remove #segments segments.remaining_large 1
-    execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 1.. run scoreboard players remove #segments segments.remaining_med 1
-    execute if score #segments segments.remaining_large matches 0 if score #segments segments.remaining_med matches 0 run scoreboard players remove #segments segments.remaining_small 1
-    scoreboard players remove #segments segments.remaining 1
+    data remove storage level:data Generation.Pieces[0]
     scoreboard players add #segments segments.elapsed 1
-    execute if score #segments segments.remaining matches 0 expand:
+    execute unless data storage level:data Generation.Pieces[0] positioned ~ ~-15 ~ run function ./../place_endpiece:
         forceload add ~69 ~ ~49 ~80
         place template level:finish_line ~22 ~ ~25
         fill ~ 41 ~29 ~49 41 ~25 minecraft:netherite_block
-        execute positioned ~ ~ ~30 expand: 
-            function ./place_wall
-            execute positioned ~ ~ ~25 run place template f"level:wall/night_{n}" ~15 41 ~
-            execute positioned ~ ~ ~25 run place template f"level:wall/night_{n}" ~49 41 ~
+        execute positioned ~15 41 ~30 run function level:random_wall
+        execute positioned ~49 41 ~30 run function level:random_wall
+        execute if score #segments segments.elapsed matches 1.. run fill ~68 41 ~25 ~49 ~46 ~29 gray_glazed_terracotta
+        execute if score #segments segments.elapsed matches 1.. run fill ~ 41 ~25 ~21 ~46 ~29 gray_glazed_terracotta
         summon minecraft:text_display ~34 ~30 ~27 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","bold":true,"translate": "game.finish"}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
         summon minecraft:marker ~34 ~17 ~50 {Tags: ["gameplay.killer.backdoor.final_warp"]}
         execute positioned ~34 ~30 ~25 run scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
-    unless score #segments segments.remaining matches ..0 positioned ~ ~ ~30 run function level:segment/create
+    execute if data storage level:data Generation.Pieces[0] positioned ~ ~ ~30 run function ~/
 
 scoreboard players operation #prev.segments segments.elapsed = #segments segments.elapsed
 execute if score #gamestate gamestate.generating matches 1 run function game:finish_generation
-
-# Disable command blocks
-schedule function level:disable_command_blocks 10t
-function level:disable_command_blocks:
-    gamerule command_blocks_work false

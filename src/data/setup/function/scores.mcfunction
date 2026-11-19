@@ -90,6 +90,7 @@ scoreboard objectives add segments.remaining dummy
 scoreboard objectives add segments.remaining_small dummy
 scoreboard objectives add segments.remaining_med dummy
 scoreboard objectives add segments.remaining_large dummy
+scoreboard objectives add segments.counterweight dummy
 
 # Lobby
 scoreboard objectives add lobby.ready dummy
