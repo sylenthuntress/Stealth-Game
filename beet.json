@@ -34,12 +34,12 @@
         "mecha", 
         {
             "data_pack": {
-                "load": ["animations"]
+                "load": ["animations/data"]
             } 
         },
         {
             "resource_pack": {
-                "load": ["animations"]
+                "load": ["animations/assets"]
             } 
         }
     ],
