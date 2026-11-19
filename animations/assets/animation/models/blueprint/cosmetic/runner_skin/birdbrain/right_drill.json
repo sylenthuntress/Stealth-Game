@@ -1,0 +1,122 @@
+{
+	"credit": "Made with Animated Java (https://github.com/Animated-Java/animated-java) via Blockbench",
+	"textures": {
+		"1": "animation:blueprint/cosmetic/runner_skin/birdbrain/drills",
+		"particle": "minecraft:item/pufferfish"
+	},
+	"display": {
+		"head": {
+			"rotation": [0, 180, 0]
+		}
+	},
+	"elements": [
+		{
+			"from": [7.79861, 3.31258, 5.81152],
+			"to": [15.79861, 8.31258, 13.81152],
+			"rotation": {
+				"x": 5.5388,
+				"y": -13.29638,
+				"z": 7.22623,
+				"origin": [5.74318, 8.34894, 8.11458]
+			},
+			"faces": {
+				"north": {
+					"uv": [6, 3, 3, 5],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [9, 3, 6, 5],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [12, 3, 9, 5],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [3, 3, 0, 5],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [6, 0, 3, 3],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [9, 0, 6, 3],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"from": [7.85445, 0.53995, 7.14164],
+			"to": [13.85445, 5.53995, 13.14164],
+			"rotation": {
+				"x": 5.5388,
+				"y": -13.29638,
+				"z": 7.22623,
+				"origin": [4.74318, 12.34894, 8.11458]
+			},
+			"faces": {
+				"north": {
+					"uv": [4, 7, 2, 8.5],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [6, 7, 4, 8.5],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [8, 7, 6, 8.5],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [2, 7, 0, 8.5],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [4, 5, 2, 7],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [6, 5, 4, 7],
+					"texture": "#1"
+				}
+			}
+		},
+		{
+			"from": [8.94541, -1.36943, 8.13371],
+			"to": [12.94541, 1.63057, 12.13371],
+			"rotation": {
+				"x": 5.5388,
+				"y": -13.29638,
+				"z": 7.22623,
+				"origin": [4.74318, 14.34894, 8.11458]
+			},
+			"faces": {
+				"north": {
+					"uv": [3, 10, 1.5, 11],
+					"texture": "#1"
+				},
+				"east": {
+					"uv": [4.5, 10, 3, 11],
+					"texture": "#1"
+				},
+				"south": {
+					"uv": [6, 10, 4.5, 11],
+					"texture": "#1"
+				},
+				"west": {
+					"uv": [1.5, 10, 0, 11],
+					"texture": "#1"
+				},
+				"up": {
+					"uv": [3, 8.5, 1.5, 10],
+					"texture": "#1"
+				},
+				"down": {
+					"uv": [4.5, 8.5, 3, 10],
+					"texture": "#1"
+				}
+			}
+		}
+	]
+}

@@ -36,6 +36,19 @@
 				"assets/animation/textures/blueprint/cosmetic/runner_skin/allay/hiding_form/worried.png"
 			]
 		},
+		"animation:cosmetic/runner_skin/birdbrain": {
+			"coreFiles": ["assets/minecraft/atlases/blocks.json", "pack.mcmeta"],
+			"versionedFiles": [
+				"assets/animation/items/blueprint/cosmetic/runner_skin/birdbrain/head.json",
+				"assets/animation/items/blueprint/cosmetic/runner_skin/birdbrain/left_drill.json",
+				"assets/animation/items/blueprint/cosmetic/runner_skin/birdbrain/right_drill.json",
+				"assets/animation/models/blueprint/cosmetic/runner_skin/birdbrain/head.json",
+				"assets/animation/models/blueprint/cosmetic/runner_skin/birdbrain/left_drill.json",
+				"assets/animation/models/blueprint/cosmetic/runner_skin/birdbrain/right_drill.json",
+				"assets/animation/textures/blueprint/cosmetic/runner_skin/birdbrain/drills.png",
+				"assets/animation/textures/blueprint/cosmetic/runner_skin/birdbrain/head.png"
+			]
+		},
 		"animation:cosmetic/runner_skin/cave_turkey/hiding_form": {
 			"coreFiles": ["assets/minecraft/atlases/blocks.json", "pack.mcmeta"],
 			"versionedFiles": [
