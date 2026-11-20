@@ -201,16 +201,19 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
     function ./source_place:
         $place template $(template) ~ ~-$(surface_offset) ~
         $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
+        $execute if score #segments segments.elapsed matches 1.. positioned ~ 41 ~$(base_size_z) positioned ~ ~ ~5 run function level:band/place
         $fillbiome ~-2 41 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
+        $summon marker ~ ~$(base_size_x) ~ {Tags:["level.segment.queued"]}
 
     function ./source_clone:
         $clone $(source_x) $(source_y) $(source_z) $(base_size_x) $(base_size_y) $(base_size_z) ~ ~-$(surface_offset) ~
         $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
         $fillbiome ~-2 ~ ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
 
-    execute if score #segments segments.elapsed matches 1.. positioned ~ 41 ~-1 run fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
-    execute if score #segments segments.elapsed matches 1.. run summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
-    execute if score #segments segments.elapsed matches 1.. run scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
+    function ./band/place:
+        fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
+        summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
+        scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
 
     # TODO: add better wall generation
     function ./place_wall with storage level:data Generation.Pieces[0].scale 
