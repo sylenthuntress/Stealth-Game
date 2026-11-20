@@ -89,14 +89,45 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
     data modify storage level:data Generation.counterweight set compute default integer {
         "type": "minecraft:mod",
         "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.rand"},
-        "right": {"type": "minecraft:add", "inputs": {"type":"minecraft:storage","storage":"level:data","path":"RegistryWeight.'level:segment'"}}
+        "right": {"type":"minecraft:storage","storage":"level:data","path":"RegistryWeight.'level:segment'"}
     }
     execute function ./prepend_random:
-        execute if function ./validate run data modify storage level:data Generation.counterweight set compute default integer {
-            "type": "minecraft:sub",
-            "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.counterweight"},
-            "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Pool.Segments[0].probability.weight"}
-        }
+        execute if function ./validate run function ./calculate_weight:
+            data modify storage level:data Generation.Current.weight set from storage level:data Generation.Pool.Segments[0].probability.weight
+            data modify storage level:data Generation.Current.relations set value [] 
+            data modify storage level:data Generation.Current.relations append from storage level:data Generation.Pool.Segments[0].probability.relations[]
+            execute if data storage level:data Generation.Current.relations run function ./segment/test_relations with storage level:data Generation.Current.relations[0] 
+            function ./segment/test_relations:
+                $execute if data storage level:data Generation.source{'$(target)':'$(id)'} run return run function level:segment/apply_relations
+                function level:segment/apply_relations:
+                    data modify storage level:data Generation.Current.weight set compute default integer {
+                        "type": "minecraft:add",
+                        "inputs": [
+                            {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"},
+                            {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.relations[0].weight"}
+                        ]
+                    }
+
+                    data modify storage level:data Generation.Current.weight set compute default integer {
+                        "type": "minecraft:sub",
+                        "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"},
+                        "right": {
+                            "type": "minecraft:mul",
+                            "inputs": [
+                                {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"},
+                                {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.relations[0].exclusivity"}
+                            ]
+                        }
+                    }
+                
+                data remove storage level:data Generation.Current.relations[0]
+                function ~/ with storage level:data Generation.Current.relations[0] 
+            data modify storage level:data Generation.counterweight set compute default integer {
+                "type": "minecraft:sub",
+                "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.counterweight"},
+                "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"}
+            }
+
         execute store result score #segments segments.counterweight run data get storage level:data Generation.counterweight
         execute if score #segments segments.counterweight matches ..0 run return 1
 
@@ -136,6 +167,10 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
 
 
     # Place the actual segment
+    data remove storage level:data Generation.source
+    data modify storage level:data Generation.source.id set from storage level:data Generation.Pool.Segments[0].id
+    data modify storage level:data Generation.source.group set from storage level:data Generation.Pool.Segments[0].probability.group
+    data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
     data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
     data modify storage level:data Generation.source.origin_y set from storage level:data Generation.Pool.Segments[0].source.y
     data modify storage level:data Generation.source.origin_z set from storage level:data Generation.Pool.Segments[0].source.z

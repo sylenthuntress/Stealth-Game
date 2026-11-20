@@ -59,6 +59,11 @@ class PieceBuilder():
         self._probability.update({"group": group})
         return self
 
+    def relations(self, relations):
+        collection = self._probability.setdefault("relations", [])
+        self._probability.update({"relations":collection + relations})
+        return self
+
     def min_scale(self, scales):
         self._min_scale = scales
         return self
@@ -149,4 +154,12 @@ def segment(name):
 (segment("trial_chambers")
     .translate_title("Trial Chambers")
     .group("level:underground")
+    .weight(0)
+    .relations([
+        {
+            "target": "group",
+            "id": "level:mountain",
+            "weight": 10
+        }
+    ])
     .build())
