@@ -1,0 +1,16 @@
+def create(entries):
+    total_weight = 0
+    bands = {
+        "list": entries
+    }
+    for entry in entries:
+        total_weight += entry.weight
+        bands.update({"list": entries})
+    bands.update({"total_weight": total_weight})
+    return bands
+
+default = create([
+    {"id": "level:band/crimson", "weight": 10},
+    {"id": "level:band/end", "weight": 10},
+    {"id": "level:band/warped", "weight": 10}
+])

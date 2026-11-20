@@ -1,3 +1,5 @@
+import level:bands as bandpresets
+
 class Piece():
     def __init__(self, nbt):
         self._type = nbt.type
@@ -15,6 +17,7 @@ class PieceBuilder():
         self._source = {
             "type": "level:template",
             "biome": "minecraft:the_void",
+            "bands": bandpresets.default,
             "template": identifier,
             "base_size": {"surface": 15, "x": 69, "y": 30, "z": 25}
         }
@@ -68,6 +71,10 @@ class PieceBuilder():
         self._min_scale = scales
         return self
 
+    def bands(self, bands):
+        self._source.update({"bands": bands})
+        return self
+
     def build(self):
         nbt = {
             "type": self._type,
@@ -86,7 +93,6 @@ class PieceBuilder():
         piece = Piece(nbt)
         return piece
 
-# Segments
 def segment(name):
     name = "level:segment/" + name
     return PieceBuilder(name, "level:segment")

@@ -78,12 +78,6 @@ function ./add_piece_small:
 
 execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z function level:segment/create:
     forceload add ~ ~ ~69 ~35
-    execute positioned ~ ~-15 ~ if score #segments segments.elapsed matches 1.. run function level:band/create:
-        summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
-        scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
-        function level:band/get_random with storage level:pool
-        execute positioned ~ ~ ~-5 run function level:band/place with storage level:pool
-        execute positioned ~ 41 ~-1 run fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
     
     execute store result storage level:data Generation.rand int 1 run random value 1..2147483647
     data modify storage level:data Generation.counterweight set compute default integer {
@@ -170,6 +164,7 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
     data remove storage level:data Generation.source
     data modify storage level:data Generation.source.id set from storage level:data Generation.Pool.Segments[0].id
     data modify storage level:data Generation.source.group set from storage level:data Generation.Pool.Segments[0].probability.group
+    data modify storage level:data Generation.source.bands set from storage level:data Generation.Pool.Segments[0].source.bands
     data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
     data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
     data modify storage level:data Generation.source.origin_y set from storage level:data Generation.Pool.Segments[0].source.y
@@ -180,15 +175,42 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
     data modify storage level:data Generation.source.base_size_z set from storage level:data Generation.Pool.Segments[0].source.base_size.z
     data modify storage level:data Generation.source.surface_offset set from storage level:data Generation.Pool.Segments[0].source.base_size.surface
     data modify storage level:data Generation.source.biome set from storage level:data Generation.Pool.Segments[0].source.biome
+    execute function ./segment/get_band:
+        data modify storage level:data Generation.counterweight set compute default integer {
+            "type": "minecraft:mod",
+            "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.rand"},
+            "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.source.bands.total_weight"}
+        }
+
+        execute function ./band/get_random:
+            data modify storage level:data Generation.counterweight set compute default integer {
+                "type": "minecraft:sub",
+                "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.counterweight"},
+                "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.source.bands.list[0].weight"}
+            }
+
+            execute store result score #segments segments.counterweight run data get storage level:data Generation.counterweight
+            execute if score #segments segments.counterweight matches ..0 run return 1
+
+            data modify storage level:data Generation.source.bands.list append from storage level:data Generation.source.bands.list[0]
+            data remove storage level:data Generation.source.bands.list[0] 
+            function ~/
+        data modify storage level:data Generation.source.band set from storage level:data Generation.source.bands.list[0].id
     execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:template"} run function ./source_place with storage level:data Generation.source
     execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:clone"} run function ./source_clone with storage level:data Generation.source
     function ./source_place:
         $place template $(template) ~ ~-$(surface_offset) ~
+        $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
         $fillbiome ~-2 41 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
 
     function ./source_clone:
         $clone $(source_x) $(source_y) $(source_z) $(base_size_x) $(base_size_y) $(base_size_z) ~ ~-$(surface_offset) ~
+        $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
         $fillbiome ~-2 ~ ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
+
+    execute if score #segments segments.elapsed matches 1.. positioned ~ 41 ~-1 run fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
+    execute if score #segments segments.elapsed matches 1.. run summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
+    execute if score #segments segments.elapsed matches 1.. run scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
 
     # TODO: add better wall generation
     function ./place_wall with storage level:data Generation.Pieces[0].scale 
