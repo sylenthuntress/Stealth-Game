@@ -215,7 +215,7 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
     # TODO: add better wall generation
     function ./place_wall with storage level:data Generation.Pieces[0].scale 
     function ./place_wall:
-        $execute positioned ~64 ~ ~ positioned ~-$(x) 41 ~ run function level:random_wall
+        $execute positioned ~62 ~ ~ positioned ~-$(x) 41 ~ run function level:random_wall
         $execute positioned ~$(x) 41 ~ run function level:random_wall
         function level:random_wall:
             execute store result score #random walls.random run random value 1..5
@@ -223,7 +223,7 @@ execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z 
                 execute if score #random walls.random matches n run place template f"level:wall/night_{n}" ~ ~ ~
 
         $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 41 ~-1 ~$(x) ~31 ~-5 gray_glazed_terracotta
-        $execute if score #segments segments.elapsed matches 1.. positioned ~71 ~ ~ run fill ~-69 41 ~-1 ~-$(x) ~31 ~-5 gray_glazed_terracotta
+        $execute if score #segments segments.elapsed matches 1.. positioned ~69 ~ ~ run fill ~-69 41 ~-1 ~-$(x) ~31 ~-5 gray_glazed_terracotta
         fill ~ ~47 ~ ~70 ~47 ~35 barrier
 
     # Place pipes
