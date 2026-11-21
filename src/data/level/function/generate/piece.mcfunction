@@ -118,26 +118,28 @@ execute function ./band_get:
 execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:template"} run function level:generate/source_place with storage level:data Generation.source
 execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:clone"} run function level:generate/source_clone with storage level:data Generation.source
 function level:generate/source_place:
+    $forceload add ~ ~ ~$(base_size_x) ~$(base_size_z)
     $place template $(template) ~ ~-$(surface_offset) ~
     $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
-    execute if score #segments segments.elapsed matches 1.. positioned ~ 41 ~ run function level:generate/band_place
-    $fillbiome ~-2 41 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
-    $execute positioned ~ ~ ~5 run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
-    forceload add ~ ~ ~69 ~35
+    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block
+    execute if score #segments segments.elapsed matches 1.. positioned ~ ~ ~ run function level:generate/band_place
+    $fillbiome ~-2 0 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
+    $execute if data storage level:data Generation.Pieces[1] positioned ~ ~ ~5 run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
+    $execute unless data storage level:data Generation.Pieces[1] positioned ~ ~ ~5 run summon marker ~ ~-15 ~$(base_size_z) {Tags:["level.generate.queued_step"]}
 
 function level:generate/source_clone:
+    $forceload add ~ ~ ~$(base_size_x) ~$(base_size_z)
     $clone $(source_x) $(source_y) $(source_z) $(base_size_x) $(base_size_y) $(base_size_z) ~ ~-$(surface_offset) ~
     $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
-    execute if score #segments segments.elapsed matches 1.. positioned ~ 41 ~ run function level:generate/band_place
-    $fillbiome ~-2 41 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
-    $execute positioned ~ ~ ~5 run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
-    forceload add ~ ~ ~69 ~35
+    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block
+    execute if score #segments segments.elapsed matches 1.. positioned ~ ~ ~ run function level:generate/band_place
+    $fillbiome ~-2 0 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
+    $execute if data storage level:data Generation.Pieces[1] at @e[type=marker,tag=level.generate.queued_step] run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
+    $execute unless data storage level:data Generation.Pieces[1] at @e[type=marker,tag=level.generate.queued_step] run summon marker ~ ~-15 ~$(base_size_z) {Tags:["level.generate.queued_step"]}
 
 function level:generate/band_place:
-    fill ~ ~ ~ ~68 41 ~-4 minecraft:diamond_block
     summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","score":{"name":"#segments","objective":"segments.elapsed"}}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
     scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
-    scoreboard players add @n[type=text_display,tag=band_display] segments.elapsed 1
 
 # TODO: add better wall generation
 function ./place_wall with storage level:data Generation.Pieces[0] 
@@ -149,8 +151,8 @@ function ./place_wall:
         for n in range(1, 6):
             execute if score #random walls.random matches n run place template f"level:wall/night_{n}" ~ ~ ~
 
-    $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 41 ~-1 ~$(scale_x) ~31 ~-5 gray_glazed_terracotta
-    $execute if score #segments segments.elapsed matches 1.. positioned ~69 ~ ~ run fill ~-69 41 ~-1 ~-$(scale_x) ~31 ~-5 gray_glazed_terracotta
+    $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 0 ~-1 ~$(scale_x) ~31 ~-5 gray_glazed_terracotta
+    $execute if score #segments segments.elapsed matches 1.. positioned ~69 ~ ~ run fill ~-69 0 ~-1 ~-$(scale_x) ~31 ~-5 gray_glazed_terracotta
     fill ~ ~47 ~ ~70 ~47 ~35 barrier
 
 # Place pipes

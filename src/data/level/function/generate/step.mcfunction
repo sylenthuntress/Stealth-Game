@@ -1,15 +1,15 @@
 execute if score #level level.generation.is_resetting matches 1.. run return run schedule function level:generate/step 1t append
 
 execute if data storage level:data Generation.Pieces[0] at @e[type=marker,tag=level.generate.queued_step] run return run function level:generate/piece
-execute unless data storage level:data Generation.Pieces[0] at @e[type=marker,tag=level.generate.queued_step] positioned ~ ~-15 ~ run return run function ./endpiece:
+execute unless data storage level:data Generation.Pieces[0] at @e[type=marker,tag=level.generate.queued_step] run return run function ./endpiece:
     forceload add ~69 ~ ~49 ~80
     place template level:finish_line ~21 ~ ~-5
-    fill ~-1 41 ~-5 ~49 41 ~ minecraft:netherite_block
+    fill ~-1 0 ~-5 ~49 0 ~ minecraft:netherite_block
     execute positioned ~14 41 ~ run function level:generate/random_wall
     execute positioned ~48 41 ~ run function level:generate/random_wall
-    execute if score #segments segments.elapsed matches 1.. run fill ~68 41 ~-1 ~48 ~46 ~-5 gray_glazed_terracotta
-    execute if score #segments segments.elapsed matches 1.. run fill ~ 41 ~-1 ~20 ~46 ~-5 gray_glazed_terracotta
-    summon minecraft:text_display ~34 ~30 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","bold":true,"translate": "game.finish"}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
+    execute if score #segments segments.elapsed matches 1.. run fill ~68 0 ~-1 ~48 ~46 ~-5 gray_glazed_terracotta
+    execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~20 ~46 ~-5 gray_glazed_terracotta
+    summon minecraft:text_display ~34 ~45 ~-3 {Tags: ["band_display"], brightness:{sky:15,block:15}, alignment: "center", background: 0, billboard: "vertical", default_background: 0b, line_width: 200, view_range: 2f, see_through: 0b, shadow: 1b, text:{"color":"red","bold":true,"translate": "game.finish"}, text_opacity: -1b, transformation: {left_rotation: [0.0f, 0.0f, 0.0f, 1.0f], right_rotation: [0.0f, 0.0f, 0.0f, 1.0f], scale: [50.0f, 50.0f, 50.0f], translation: [0.0f, 0.0f, 0.0f]}}
     summon minecraft:marker ~34 ~17 ~8 {Tags: ["gameplay.killer.backdoor.final_warp"]}
     execute positioned ~34 ~30 ~25 run scoreboard players operation @n[type=text_display,tag=band_display] segments.elapsed = #segments segments.elapsed
 

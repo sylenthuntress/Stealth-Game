@@ -75,7 +75,7 @@ execute if score @s time.player.heal_timer matches 1 positioned ~-3 ~-1 ~-3 as @
     function event:group_heal
 
 # Band crossing
-execute if block ~ 41 ~ minecraft:diamond_block unless score @s game.player.band_progression >= @e[type=text_display,tag=band_display,limit=1,sort=nearest] segments.elapsed run function game:gameplay/runner/cross_band:
+execute if block ~ 0 ~ minecraft:diamond_block unless score @s game.player.band_progression >= @n[type=text_display,tag=band_display] segments.elapsed run function game:gameplay/runner/cross_band:
     function skill:cross_band
     scoreboard players add @s game.player.band_progression 1
     scoreboard players add @s game.player.due_points 5
@@ -94,7 +94,7 @@ execute if block ~ 41 ~ minecraft:diamond_block unless score @s game.player.band
     
     scoreboard players operation #gamestate gamestate.band_progression > @s game.player.band_progression
 
-execute if block ~ 41 ~ minecraft:netherite_block run function game:gameplay/runner/cross_finish:
+execute if block ~ 0 ~ minecraft:netherite_block run function game:gameplay/runner/cross_finish:
     function event:cross_finish
     gamemode spectator
     team join finished

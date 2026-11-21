@@ -35,5 +35,5 @@ function ./add_piece_small:
     data modify storage level:data Generation.Pieces[-1].scale_y set value 30
     data modify storage level:data Generation.Pieces[-1].scale_z set value 25
 
-execute positioned coords.play_area.x (coords.play_area.y-4) coords.play_area.z run summon marker ~ ~ ~ {Tags:["level.generate.queued_step"]}
+execute positioned coords.play_area.x (coords.play_area.y-5) coords.play_area.z run summon marker ~ ~ ~ {Tags:["level.generate.queued_step"]}
 schedule function level:generate/step 1t append
