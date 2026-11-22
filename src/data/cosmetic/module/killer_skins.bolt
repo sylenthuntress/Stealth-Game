@@ -1,5 +1,18 @@
 from cosmetic:registry import CosmeticsBuilder, Rarity
+from menu:dialogs import Dialog, Selection
 from util:builders import TextBuilder
+
+killer_skin = Dialog(
+    name = "killer_skin",
+    columns = 2,
+    selection = Selection(
+        name = "killer_skin",
+        slots = 1,
+        registry_type = "cosmetic:killer/skin",
+        registry_path = "cosmetic:data Registry",
+        location = "cosmetics"
+    )
+)
 
 def killer_skin(name):
     name = "cosmetic.killer_skin." + name

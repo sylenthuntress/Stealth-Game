@@ -1,0 +1,62 @@
+import logging
+from pydantic import BaseModel, field_validator
+from typing import Any
+from menu:selection import Selection
+
+function cosmetic:selection/gui/close:
+    scoreboard players reset @s cosmetic.close_selection
+    dialog clear @s
+
+class Dialog(BaseModel): 
+    name: str
+    title: Any = {
+        "translate": "menu.dialog",
+        "fallback": "Missing Title"
+    }
+    body: Any = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": "\n\n"
+        }
+    ]
+    columns: int = 3
+    selection: Selection = None
+
+    def make_dialog(self):
+        base_dialog = {
+            "type": "minecraft:multi_action",
+            "title": self.title,
+            "body": self.body,
+            "inputs": [],
+            "pause": false,
+            "after_action": "none",
+            "can_close_with_escape": true,
+            "exit_action": {"label": {"translate": "menu.dialog.close", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger menu.close_selection set 1"}},
+            "columns": self.columns
+        }
+        return base_dialog
+
+    @field_validator('name', mode='after')
+    @classmethod
+    def exit_dialog(cls, value: str) -> str:
+        name = value
+        append function menu:dialog/refresh:
+            raw f"execute if entity @s[tag={name}] run function menu:dialog/{name}"
+        prepend function menu:dialog/close:
+            tag @s remove (name)
+        return value
+
+    def model_post_init(self, context: Any) -> None:
+        function f"menu:dialog/{self.name}":
+            raw f"scoreboard players enable @s menu.selection"
+            raw f"scoreboard players enable @s menu.close_selection"
+            raw f"tag @s add {self.name}"
+            raw f"data modify storage menu:data Current.dialog set value {self.make_dialog()}"
+            if self.selection:
+                self.selection.make_options()
+            raw f"function util:show_dialog with storage menu:data Current"
+            
+append function menu:tick/player:
+    execute if score @s menu.close_selection matches 1 run function menu:dialog/close:
+        dialog clear @s
+        scoreboard players reset @s menu.close_selection

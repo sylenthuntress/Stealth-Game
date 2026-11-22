@@ -1,5 +1,18 @@
 from cosmetic:registry import CosmeticsBuilder, Rarity
+from menu:dialogs import Dialog, Selection
 from util:builders import TextBuilder
+
+runner_skin = Dialog(
+    name = "runner_skin",
+    columns = 2,
+    selection = Selection(
+        name = "runner_skin",
+        slots = 1,
+        registry_type = "cosmetic:runner/skin",
+        registry_path = "cosmetic:data Registry",
+        location = "cosmetics"
+    )
+)
 
 def runner_skin(name):
     name = "cosmetic.runner_skin." + name
@@ -48,7 +61,7 @@ def runner_skin(name):
     .unlockable_desc(TextBuilder("cosmetic.runner_skin.cave_turkey.locked")
         .color("red")
         .bold()
-        .translated()
+        .translate("LOCKED: %s")
         .with_text(TextBuilder("completion.lobby.complete_parkour.desc.1")
             .color("gray")
             .translated()
@@ -81,7 +94,7 @@ def runner_skin(name):
     .unlockable_desc(TextBuilder("cosmetic.runner_skin.bumblebee.locked")
         .color("red")
         .bold()
-        .translated()
+        .translate("LOCKED: %s")
         .with_text(TextBuilder("completion.runner.find_bumblebee.desc.1")
             .color("gray")
             .translated()

@@ -1,0 +1,70 @@
+import logging
+from pydantic import BaseModel, field_validator
+from typing import Any
+
+class Selection(BaseModel): 
+    name: str
+    slots: int
+    registry_type: str
+    registry_path: str
+    location: str
+
+    def make_options(self) -> None:
+        raw f"data modify storage selection:data Current.actions set value []"
+        raw f"data modify storage selection:data Current.Registry set value []"
+        raw f"data modify storage selection:data Current.Registry append from storage {self.registry_path}[{{'type': '{self.registry_type}'}}]"
+        raw f"data modify storage selection:data Current.Selections set value []"
+        raw f"function player:get/{self.location}"
+        raw f"data modify storage selection:data Current.Selections append from storage player:data selected.{self.location}[].id"
+        raw f"data modify storage selection:data Current.slots set value {self.slots}"
+        raw f"function menu:selection/make_options"
+
+    def model_post_init(self, context: Any) -> None:
+        prepend function menu:selection/enable:
+            if self.slots == 1:
+                raw f"$data modify storage menu:temp selector.selectedtype set from storage {self.registry_path}[{{'numid':$(selectedoption)}}].type"
+                raw f"function menu:selection/replace_selection with storage menu:temp selector"
+            raw f"$execute if entity @s[tag={self.name}] run data modify storage player:data players[-1].{self.location} append from storage {self.registry_path}[{{'numid':$(selectedoption)}}]"
+        prepend function menu:selection/disable:
+            raw f"$execute if entity @s[tag={self.name}] if data storage {self.registry_path}[{{'numid':$(selectedoption)}}].components{{'selection:default': true}} run return run function menu:selection/fail"
+            raw f"$execute if entity @s[tag={self.name}] run data remove storage player:data players[-1].{self.location}[{{'numid':$(selectedoption)}}]"
+        append function menu:selection/replace_selection:
+            raw f"function player:prepare_store"
+            raw f"$execute if entity @s[tag={self.name}] run data remove storage player:data players[-1].{self.location}[{{'type': '$(selectedtype)'}}]"
+
+        f"$data modify storage player:data players[-1].{self.location} append from storage menu:data Registry[{{'numid':$(selectedoption)}}]"
+        append function menu:selection/check_list:
+            execute if entity @s[tag=(self.name)] expand:
+                function ("player:get/" + self.location)
+                execute store result score #var var.list_size if data storage player:data f"selected.{self.location}[]"
+                execute store result score #var var.list_success run data modify storage player:data f"selected.{self.location}[].numid" set from storage menu:temp selector.selectedoption
+
+append function menu:tick/player:
+    execute if score @s menu.selection matches -1 run function menu:selection/fail:
+        execute at @s run playsound minecraft:block.note_block.didgeridoo ui @s ~ ~ ~ 1 0.5
+        scoreboard players reset @s menu.selection
+        function menu:dialog/refresh
+    execute if score @s menu.selection matches 1.. run function menu:selection/process:
+        execute store result storage menu:temp selector.selectedoption int 1 run scoreboard players get @s menu.selection
+
+        scoreboard players reset @s menu.selection
+
+        # Mess with elements to see if any numids match the selection
+        scoreboard objectives add var.list_size dummy
+        scoreboard objectives add var.list_success dummy
+        function menu:selection/check_list
+
+        execute if score #var var.list_success >= #var var.list_size run function ./selection/enable with storage menu:temp selector
+        execute if score #var var.list_success < #var var.list_size run function ./selection/disable with storage menu:temp selector
+
+        # Remove temp variables
+        scoreboard objectives remove var.list_size
+        scoreboard objectives remove var.list_success
+
+        function ./selection/enable:
+            function menu:dialog/refresh
+            execute at @s run playsound minecraft:entity.item.pickup ui @s ~ ~ ~ 0.5 2
+
+        function ./selection/disable:
+            function menu:dialog/refresh
+            execute at @s run playsound minecraft:entity.item.pickup ui @s ~ ~ ~ 0.5 0.5

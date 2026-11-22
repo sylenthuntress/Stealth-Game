@@ -60,7 +60,7 @@ class CosmeticsBuilder():
         self._width = 120
         self._equipment_layers = {}
         self._components = {}
-        self._components.update({"cosmetic:rarity": Rarity.COMMON})
+        self._components.update({"selection:rarity": Rarity.COMMON})
 
     def translate_title(self, translation):
         translation = {self._title.get("translate"): f"%s {translation}"}
@@ -83,20 +83,20 @@ class CosmeticsBuilder():
         return self
 
     def rarity(self, rarity : Rarity):
-        self._components.update({"cosmetic:rarity": rarity})
+        self._components.update({"selection:rarity": rarity})
         self._title.update({"color": rarity.value.color})
         return self
 
     def unlockable(self):
-        self._components.update({"cosmetic:unlockable": true})
+        self._components.update({"selection:unlockable": true})
         return self
 
     def unlockable_desc(self, text):
-        self._components.setdefault("cosmetic:unlockable_desc", []).append([text,"\n\n"])
+        self._components.setdefault("selection:unlockable_desc", []).append([text,"\n\n"])
         return self
 
     def secret(self):
-        self._components.update({"cosmetic:secret": true})
+        self._components.update({"selection:secret": true})
         return self
 
     def equipment(self, slot, item, components):
@@ -193,7 +193,7 @@ class CosmeticsBuilder():
         return self
 
     def default(self):
-        self._components.update({"cosmetic:default": true})
+        self._components.update({"selection:default": true})
         return self
 
     def width(self, width):
@@ -201,14 +201,14 @@ class CosmeticsBuilder():
         return self
 
     def build(self):
-        rarity = self._components.get("cosmetic:rarity")
+        rarity = self._components.get("selection:rarity")
         self._desc = [TextBuilder("cosmetic.desc.rarity")
             .translate("Rarity: %s\n")
             .bold()
             .with_text(TextBuilder(rarity.value.name)
             .color(rarity.value.color)
             .build()).build(), self._desc]
-        self._components.update({"cosmetic:rarity": rarity.name.lower()})
+        self._components.update({"selection:rarity": rarity.name.lower()})
 
         if self._equipment_layers:
             equipment = self._identifier.replace("cosmetic.", "hide_and_squeak:cosmetic/", 1).replace(".", "/")
