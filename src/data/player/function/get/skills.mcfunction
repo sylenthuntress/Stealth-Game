@@ -4,4 +4,4 @@ execute if function ./../internal/check_tail run function ./../internal/reappend
 data modify storage player:data selected.skills set from storage player:data players[-1].skills
 
 execute unless data storage player:data selected.skills[{type:"skill:weapon"}] 
-    run data modify storage player:data selected.skills prepend from storage skill:data Registry[{type:"skill:weapon",components:{"skill:default":true}}]
+    run data modify storage player:data selected.skills prepend from storage skill:data Registry[{type:"skill:weapon",components:{"selection:default":true}}]

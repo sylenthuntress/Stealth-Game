@@ -21,10 +21,11 @@ class PieceBuilder():
             "template": identifier,
             "base_size": {"surface": 15, "x": 69, "y": 30, "z": 25}
         }
-        self._probability = {"weight": 10}
+        self._probability = {"weight": 10, "height": 0, "depth": 0}
         self._min_scale = {
             "x": 49
         }
+        self._limit = false
 
     def translate_title(self, translation):
         translation = {self._title.get("translate"): f"%s {translation}"}
@@ -54,8 +55,20 @@ class PieceBuilder():
         self._source.update({"biome": biome})
         return self
 
+    def has_roof(self):
+        self._source.update({"has_roof": true})
+        return self
+
+    def limit(self, limit):
+        self._limit = limit
+        return self
+
     def weight(self, weight):
         self._probability.update({"weight": weight})
+        return self
+
+    def verticality(self, height, depth):
+        self._probability.update({"height": height, "depth": depth})
         return self
 
     def group(self, group):
@@ -82,7 +95,8 @@ class PieceBuilder():
             "title": self._title,
             "source": self._source,
             "probability": self._probability,
-            "min_scale": self._min_scale
+            "min_scale": self._min_scale,
+            "limit": self._limit
         }
         append function setup:level:
             data modify storage level:data Registry append value nbt
@@ -102,18 +116,21 @@ def segment(name):
     .translate_title("Forest Camp")
     .group("level:wilderness")
     .biome("minecraft:dappled_forest")
+    .verticality(6, 0)
     .build())
 
 (segment("birch_trees")
     .translate_title("Birch Trees")
     .group("level:wilderness")
     .biome("minecraft:birch_forest")
+    .verticality(10, 0)
     .build())
 
 (segment("spores_field")
     .translate_title("Spores Field")
     .group("level:wilderness")
     .biome("minecraft:lush_caves")
+    .verticality(15, 10)
     .build())
 
 # Badlands
@@ -122,12 +139,14 @@ def segment(name):
     .group("level:badlands")
     .biome("minecraft:desert")
     .min_scale({"x": 59})
+    .verticality(7, 5)
     .build())
 
 (segment("canyon")
     .translate_title("Mesa Canyon")
     .group("level:badlands")
     .biome("minecraft:badlands")
+    .verticality(2, 14)
     .build())
 
 # Spooky
@@ -135,12 +154,15 @@ def segment(name):
     .translate_title("Haunted Foyer")
     .group("level:spooky")
     .biome("minecraft:pale_garden")
+    .has_roof()
+    .verticality(7, 7)
     .build())
 
 (segment("graveyard")
     .translate_title("Graveyard")
     .group("level:spooky")
     .biome("minecraft:pale_garden")
+    .verticality(2, 6)
     .build())
 
 # Mountainous
@@ -148,19 +170,23 @@ def segment(name):
     .translate_title("Skull Peak")
     .group("level:mountain")
     .biome("minecraft:windswept_hills")
+    .verticality(7, 11)
     .build())
 
 (segment("spores_volcano")
     .translate_title("Spores Volcano")
     .group("level:mountain")
     .biome("minecraft:basalt_deltas")
+    .verticality(15, 8)
     .build())
 
 # Underground
 (segment("trial_chambers")
     .translate_title("Trial Chambers")
     .group("level:underground")
+    .has_roof()
     .weight(0)
+    .verticality(6, 6)
     .relations([
         {
             "target": "group",

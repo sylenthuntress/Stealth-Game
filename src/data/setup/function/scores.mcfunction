@@ -22,7 +22,7 @@ scoreboard objectives add uid.hiding_form dummy
 # Cosmetics
 scoreboard objectives add cosmetic.selection trigger
 scoreboard objectives add cosmetic.switch_gui trigger
-scoreboard objectives add cosmetic.close_selection trigger
+scoreboard objectives add cosmetic.close_page trigger
 
 scoreboard objectives add cosmetic.runner_skin.bumblebee.hurt_timer dummy
 scoreboard objectives add cosmetic.runner_skin.cave_turkey.hurt_timer dummy
@@ -114,11 +114,10 @@ scoreboard objectives add math.percentage dummy
 scoreboard objectives add math.result dummy
 
 # Menu
-scoreboard objectives add menu.guidebook.selected_page trigger
 scoreboard objectives add menu.selection trigger
 scoreboard objectives add menu.random_selection trigger
-scoreboard objectives add menu.switch_selection trigger
-scoreboard objectives add menu.close_selection trigger
+scoreboard objectives add menu.switch_page trigger
+scoreboard objectives add menu.close_page trigger
 scoreboard objectives add menu.current_slot trigger
 
 # Skill
@@ -136,7 +135,7 @@ scoreboard objectives add skill.is_random.weapon dummy
 scoreboard objectives add skill.selection trigger
 scoreboard objectives add skill.random_selection trigger
 scoreboard objectives add skill.switch_selection trigger
-scoreboard objectives add skill.close_selection trigger
+scoreboard objectives add skill.close_page trigger
 scoreboard objectives add skill.current_slot trigger
 
 scoreboard objectives add skill.runner.brawler.uses dummy
