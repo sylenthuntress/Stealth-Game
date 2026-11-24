@@ -1,0 +1,89 @@
+from skill:registry import SkillBuilder
+from menu:dialogs import Dialog, Action, Page, Selection
+from util:builders import TextBuilder
+
+killer_skill = Dialog(
+    name = "killer_skills",
+    title = {
+        "translate": "skill.selection.gui",
+        "bold": true
+    },
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("skill.selection.gui.killer_skill.desc")
+                .translate("Select skills to assist with hunting, finding, and chasing runners.")
+                .color("gray")
+                .build())
+        }
+    ],
+    columns = 3,
+    pages = [
+        Page(
+            label = {
+                "translate": "skill.selection.gui.weapon",
+                "bold": true
+            },
+            name = "weapons",
+            index = 1
+        )
+    ],
+    selection = Selection(
+        name = "killer_skills",
+        slots = 2,
+        registry_type = "skill:killer",
+        registry_path = "skill:data Registry",
+        location = "skills"
+    )
+)
+advancement menu:dialog/killer_skills: {
+    "criteria": {
+        "requirement": {
+            "trigger": "minecraft:player_interacted_with_entity",
+            "conditions": {
+                "entity": {
+                    "type": "minecraft:entity_properties",
+                    "entity": "this",
+                    "predicate": {
+                        "minecraft:entity_type": "minecraft:interaction",
+                        "minecraft:nbt": "{Tags:[\"selection.killer\"]}"
+                    }
+                }
+            }
+        }
+    },
+    "rewards": {
+        "function": "menu:dialog/killer_skills"
+    }
+}
+prepend function menu:dialog/killer_skills:
+    advancement revoke @s only menu:dialog/killer_skills
+
+# Killer Skills
+def killer(name):
+    name = "skill.killer." + name
+    return SkillBuilder(name, "skill:killer")
+killers = [
+    killer("athlete")
+        .icon("minecraft:mob_effect/speed", "minecraft:gui")
+        .build(),
+    killer("breeze")
+        .icon("minecraft:mob_effect/wind_charged", "minecraft:gui")
+        .build(),
+    killer("trapper")
+        .icon("minecraft:block/tripwire_hook", "minecraft:blocks")
+        .build(),
+    killer("locator")
+        .icon("minecraft:item/compass_00", "minecraft:items")
+        .build(),
+    killer("specter")
+        .icon("hide_and_squeak:item/specter", "minecraft:items") 
+        .build(),
+    killer("gemini")
+        .icon("hide_and_squeak:item/swap_bodies", "minecraft:items")
+        .build(),
+    killer("random")
+        .icon("hide_and_squeak:item/random", "minecraft:items")
+        .is_random()
+        .build()
+]

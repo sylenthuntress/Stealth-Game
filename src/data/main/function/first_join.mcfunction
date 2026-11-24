@@ -6,7 +6,8 @@ function lobby:join_lobby
 # PLAYTEST MODE
 from menu:guidebook import DialogBuilder
 from menu:builder import TextBuilder
-dialog show @s (DialogBuilder("playtest")
+function menu:dialog/guidebook/playtest
+(DialogBuilder("playtest")
     .translate_title("")
     .line(TextBuilder("menu.playtest.1")
         .translate("Hey, welcome to the playtest for \n%s %s.")
@@ -34,5 +35,5 @@ dialog show @s (DialogBuilder("playtest")
         .color("gray")
         .bold()
         .build())
-    .page("guidebook/intro")
-    .build().get("dialog"))
+    .page("intro")
+    .build())

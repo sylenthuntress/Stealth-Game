@@ -28,13 +28,13 @@ data modify storage cosmetic:data Selection.dialog set value {
     "pause": false,
     "after_action": "none",
     "can_close_with_escape": true,
-    "exit_action": {"label": {"translate": "cosmetic.selection.gui.ready", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger cosmetic.close_selection set 1"}},
+    "exit_action": {"label": {"translate": "selection.gui.ready", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger cosmetic.close_page set 1"}},
     "columns": 2
 }
 tag @s add cosmetic.selection.main
 
-data modify storage cosmetic:data Selection.dialog.title set value {"translate": "cosmetic.selection.gui"}
+data modify storage cosmetic:data Selection.dialog.title set value {"translate": "selection.gui"}
 
 scoreboard players enable @s cosmetic.switch_gui
-scoreboard players enable @s cosmetic.close_selection
+scoreboard players enable @s cosmetic.close_page
 function util:show_dialog with storage cosmetic:data Selection

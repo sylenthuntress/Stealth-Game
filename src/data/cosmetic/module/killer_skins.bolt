@@ -5,6 +5,18 @@ from util:builders import TextBuilder
 killer_skin = Dialog(
     name = "killer_skin",
     columns = 2,
+    title = (TextBuilder("cosmetic.selection.killer_skin")
+        .translate("Killer Skin")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("cosmetic.selection.killer_skin.desc")
+                .translate("Select your outfit while playing Killer.\n\n")
+                .color("gray")
+                .build())
+        }
+    ],
     selection = Selection(
         name = "killer_skin",
         slots = 1,

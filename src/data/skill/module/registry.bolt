@@ -5,6 +5,7 @@ class SkillBuilder():
         global numid_index
         numid_index += 1
         self._numid = numid_index
+        self._title = {"translate": identifier, "color": "white"}
         self._desc = {"translate": identifier+".desc"}
         self._type = registry
         self._icon = {"sprite": "minecraft:item/barrier", "atlas": "minecraft:items"}
@@ -20,19 +21,19 @@ class SkillBuilder():
         return self
 
     def is_random(self):
-        self._components.update({"skill:random": true})
+        self._components.update({"selection:random": true})
         return self
 
     def exclude_random(self):
-        self._components.update({"skill:exclude_random": true})
+        self._components.update({"selection:exclude_random": true})
         return self
 
     def team_only(self, team_size):
-        self._components.update({"skill:team_only": team_size})
+        self._components.update({"selection:team_only": team_size})
         return self
 
     def default(self):
-        self._components.update({"skill:default": true})
+        self._components.update({"selection:default": true})
         return self
 
     def predicate(self, predicate):
@@ -44,6 +45,7 @@ class SkillBuilder():
             "type": self._type,
             "id": self._identifier,
             "numid": self._numid,
+            "title": self._title,
             "trigger": "trigger skill.selection set " + str(self._numid),
             "desc": self._desc,
             "icon": self._icon,
@@ -52,94 +54,3 @@ class SkillBuilder():
         append function setup:skills:
             data modify storage skill:data Registry append value nbt
         return nbt
-    
-
-# Runner Skills
-def runner(name):
-    name = "skill.runner." + name
-    return SkillBuilder(name, "skill:runner")
-
-runners = [
-    runner("camouflage")
-        .icon("minecraft:block/bush", "minecraft:blocks")
-        .build(),
-    runner("brawler")
-        .icon("minecraft:mob_effect/strength", "minecraft:gui")
-        .build(),
-    runner("jumper")
-        .icon("minecraft:mob_effect/jump_boost", "minecraft:gui")
-        .build(),
-    runner("medic")
-        .icon("minecraft:mob_effect/regeneration", "minecraft:gui")
-        .team_only(2)
-        .build(),
-    runner("undying")
-        .icon("minecraft:item/totem_of_undying", "minecraft:items") 
-        .build(),
-    runner("puppeteer")
-        .icon("hide_and_squeak:item/small_puppet", "minecraft:items")
-        .build(),
-    runner("warper")
-        .icon("hide_and_squeak:item/warp", "minecraft:items")
-        .build(),
-    runner("alchemist")
-        .icon("hide_and_squeak:item/alchemist", "minecraft:items")
-        .build(),
-    runner("random")
-        .icon("hide_and_squeak:item/random", "minecraft:items")
-        .is_random()
-        .build()
-]
-
-# Killer Skills
-def killer(name):
-    name = "skill.killer." + name
-    return SkillBuilder(name, "skill:killer")
-killers = [
-    killer("athlete")
-        .icon("minecraft:mob_effect/speed", "minecraft:gui")
-        .build(),
-    killer("breeze")
-        .icon("minecraft:mob_effect/wind_charged", "minecraft:gui")
-        .build(),
-    killer("trapper")
-        .icon("minecraft:block/tripwire_hook", "minecraft:blocks")
-        .build(),
-    killer("locator")
-        .icon("minecraft:item/compass_00", "minecraft:items")
-        .build(),
-    killer("specter")
-        .icon("hide_and_squeak:item/specter", "minecraft:items") 
-        .build(),
-    killer("gemini")
-        .icon("hide_and_squeak:item/swap_bodies", "minecraft:items")
-        .build(),
-    killer("random")
-        .icon("hide_and_squeak:item/random", "minecraft:items")
-        .is_random()
-        .build()
-]
-
-# Weapons
-def weapon(name):
-    name = "skill.weapon." + name
-    return SkillBuilder(name, "skill:weapon")
-weapons = [
-    weapon("dagger")
-        .icon("hide_and_squeak:item/dagger", "minecraft:items")
-        .default()
-        .build(),
-    weapon("trident")
-        .icon("minecraft:item/trident", "minecraft:items")
-        .build(),
-    weapon("foreseer")
-        .icon("minecraft:item/bow", "minecraft:items")
-        .build(),
-    weapon("auto_crossbow")
-        .icon("minecraft:item/crossbow_arrow", "minecraft:items")
-        .build(),
-    weapon("random")
-        .icon("hide_and_squeak:item/random", "minecraft:items")
-        .is_random()
-        .build()
-]

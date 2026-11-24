@@ -5,6 +5,18 @@ from util:builders import TextBuilder
 runner_skin = Dialog(
     name = "runner_skin",
     columns = 2,
+    title = (TextBuilder("cosmetic.selection.runner_skin")
+        .translate("Runner Skin")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("cosmetic.selection.runner_skin.desc")
+                .translate("Select your full-body model as Runner, including FX.\nYour player skin is not visible while using any cosmetic.")
+                .color("gray")
+                .build())
+        }
+    ],
     selection = Selection(
         name = "runner_skin",
         slots = 1,

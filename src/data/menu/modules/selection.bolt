@@ -4,10 +4,16 @@ from typing import Any
 
 class Selection(BaseModel): 
     name: str
+    prefix: str = "dialog."
     slots: int
     registry_type: str
     registry_path: str
     location: str
+
+    @field_validator('prefix', mode='after')
+    @classmethod
+    def validate_prefix(cls, value: str):
+        return "dialog." + value
 
     def make_options(self) -> None:
         raw f"data modify storage selection:data Current.actions set value []"
@@ -22,19 +28,15 @@ class Selection(BaseModel):
     def model_post_init(self, context: Any) -> None:
         prepend function menu:selection/enable:
             if self.slots == 1:
-                raw f"$data modify storage menu:temp selector.selectedtype set from storage {self.registry_path}[{{'numid':$(selectedoption)}}].type"
-                raw f"function menu:selection/replace_selection with storage menu:temp selector"
-            raw f"$execute if entity @s[tag={self.name}] run data modify storage player:data players[-1].{self.location} append from storage {self.registry_path}[{{'numid':$(selectedoption)}}]"
+                raw f"execute if entity @s[tag={self.prefix}{self.name}] run data remove storage player:data players[-1].{self.location}[{{'type':'{self.registry_type}'}}]"
+            raw f"$execute if entity @s[tag={self.prefix}{self.name}] run data modify storage player:data players[-1].{self.location} append from storage {self.registry_path}[{{'numid':$(selectedoption)}}]"
         prepend function menu:selection/disable:
-            raw f"$execute if entity @s[tag={self.name}] if data storage {self.registry_path}[{{'numid':$(selectedoption)}}].components{{'selection:default': true}} run return run function menu:selection/fail"
-            raw f"$execute if entity @s[tag={self.name}] run data remove storage player:data players[-1].{self.location}[{{'numid':$(selectedoption)}}]"
-        append function menu:selection/replace_selection:
-            raw f"function player:prepare_store"
-            raw f"$execute if entity @s[tag={self.name}] run data remove storage player:data players[-1].{self.location}[{{'type': '$(selectedtype)'}}]"
+            raw f"$execute if entity @s[tag={self.prefix}{self.name}] if data storage {self.registry_path}[{{'numid':$(selectedoption)}}].components{{'selection:default': true}} run return run function menu:selection/fail"
+            raw f"$execute if entity @s[tag={self.prefix}{self.name}] run data remove storage player:data players[-1].{self.location}[{{'numid':$(selectedoption)}}]"
 
         f"$data modify storage player:data players[-1].{self.location} append from storage menu:data Registry[{{'numid':$(selectedoption)}}]"
         append function menu:selection/check_list:
-            execute if entity @s[tag=(self.name)] expand:
+            execute if entity @s[tag=(self.prefix + self.name)] expand:
                 function ("player:get/" + self.location)
                 execute store result score #var var.list_size if data storage player:data f"selected.{self.location}[]"
                 execute store result score #var var.list_success run data modify storage player:data f"selected.{self.location}[].numid" set from storage menu:temp selector.selectedoption
@@ -54,6 +56,7 @@ append function menu:tick/player:
         scoreboard objectives add var.list_success dummy
         function menu:selection/check_list
 
+        function player:prepare_store
         execute if score #var var.list_success >= #var var.list_size run function ./selection/enable with storage menu:temp selector
         execute if score #var var.list_success < #var var.list_size run function ./selection/disable with storage menu:temp selector
 

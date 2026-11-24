@@ -1,0 +1,62 @@
+from skill:registry import SkillBuilder
+from menu:dialogs import Dialog, Page, Selection
+from util:builders import TextBuilder
+
+weapon = Dialog(
+    name = "weapons",
+    columns = 3,
+    title = {
+        "translate": "skill.selection.gui.weapon",
+        "bold": true
+    },
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("skill.selection.gui.weapon.desc")
+                .translate("Select a weapon to damage and injure the runners.\n\nDifferent weapons have different strengths, but your basic melee attack does 3.0 damage.")
+                .color("gray")
+                .build())
+        }
+    ],
+    pages = [
+        Page(
+            label = {
+                "translate": "skill.selection.gui",
+                "bold": true
+            },
+            name = "killer_skills",
+            index = 1
+        )
+    ],
+    selection = Selection(
+        name = "weapons",
+        slots = 1,
+        registry_type = "skill:weapon",
+        registry_path = "skill:data Registry",
+        location = "skills"
+    )
+)
+
+# Weapons
+def weapon(name):
+    name = "skill.weapon." + name
+    return SkillBuilder(name, "skill:weapon")
+weapons = [
+    weapon("dagger")
+        .icon("hide_and_squeak:item/dagger", "minecraft:items")
+        .default()
+        .build(),
+    weapon("trident")
+        .icon("minecraft:item/trident", "minecraft:items")
+        .build(),
+    weapon("foreseer")
+        .icon("minecraft:item/bow", "minecraft:items")
+        .build(),
+    weapon("auto_crossbow")
+        .icon("minecraft:item/crossbow_arrow", "minecraft:items")
+        .build(),
+    weapon("random")
+        .icon("hide_and_squeak:item/random", "minecraft:items")
+        .is_random()
+        .build()
+]

@@ -18,7 +18,7 @@ execute function ./../random/filter_tags:
     execute if entity @s[tag=skill.runner.random] run data modify storage skill:data Selection.Recursive append from storage skill:data Registry[{"type": "skill:runner"}]
     execute if entity @s[tag=skill.killer.random] run data modify storage skill:data Selection.Recursive append from storage skill:data Registry[{"type": "skill:killer"}]
     execute if entity @s[tag=skill.weapon.random] run data modify storage skill:data Selection.Recursive append from storage skill:data Registry[{"type": "skill:weapon"}]
-    data remove storage skill:data Selection.Recursive[{components:{"skill:random": true}}]
+    data remove storage skill:data Selection.Recursive[{components:{"selection:random": true}}]
     function skill:remove_tags with storage skill:data Selection.Recursive[0]
 
 # Add random skills to random players

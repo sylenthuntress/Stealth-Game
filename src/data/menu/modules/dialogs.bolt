@@ -3,24 +3,51 @@ from pydantic import BaseModel, field_validator
 from typing import Any
 from menu:selection import Selection
 
-function cosmetic:selection/gui/close:
-    scoreboard players reset @s cosmetic.close_selection
-    dialog clear @s
+prepend function menu:tick/player:
+    execute if score @s menu.switch_page matches 1.. function menu:dialog/switch_page
+    scoreboard players reset @s menu.switch_page
+    scoreboard players enable @s menu.switch_page
+    execute if score @s menu.close_page matches 1 run function menu:dialog/close:
+        dialog clear @s
+        scoreboard players reset @s menu.close_page
 
+class Action(BaseModel): 
+    label: Any = ""
+    tooltip: Any = ""
+    width: int = 150
+    command: str
+    index: int
+
+class Page(BaseModel): 
+    name: str
+    prefix: str = "dialog."
+    label: Any = ""
+    tooltip: Any = ""
+    width: int = 150
+    index: int = None
+
+    @field_validator('prefix', mode='after')
+    @classmethod
+    def validate_prefix(cls, value: str):
+        return "dialog." + value
 class Dialog(BaseModel): 
     name: str
+    prefix: str = "dialog."
     title: Any = {
         "translate": "menu.dialog",
         "fallback": "Missing Title"
     }
-    body: Any = [
-        {
-            "type": "minecraft:plain_message",
-            "contents": "\n\n"
-        }
-    ]
+    body: list[Any] = []
     columns: int = 3
     selection: Selection = None
+    actions: list[Action] = []
+    pages: list[Page] = []
+    exit_action: dict = {"label": {"translate": "menu.dialog.close", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger menu.close_page set 1"}}
+
+    @field_validator('prefix', mode='after')
+    @classmethod
+    def validate_prefix(cls, value: str):
+        return "dialog." + value
 
     def make_dialog(self):
         base_dialog = {
@@ -31,32 +58,48 @@ class Dialog(BaseModel):
             "pause": false,
             "after_action": "none",
             "can_close_with_escape": true,
-            "exit_action": {"label": {"translate": "menu.dialog.close", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger menu.close_selection set 1"}},
+            "exit_action": self.exit_action,
             "columns": self.columns
         }
         return base_dialog
 
-    @field_validator('name', mode='after')
-    @classmethod
-    def exit_dialog(cls, value: str) -> str:
-        name = value
-        append function menu:dialog/refresh:
-            raw f"execute if entity @s[tag={name}] run function menu:dialog/{name}"
+    def return_page(self, name):
         prepend function menu:dialog/close:
-            tag @s remove (name)
-        return value
+            raw f"execute as @s[tag={self.prefix}{self.name}] run return run function menu:{name.replace(".", "/")}"
+        prepend function f"menu:{name.replace(".", "/")}":
+            tag @s remove (self.prefix + self.name)
 
     def model_post_init(self, context: Any) -> None:
-        function f"menu:dialog/{self.name}":
+        append function menu:dialog/refresh:
+            raw f"execute if entity @s[tag={self.prefix}{self.name}] run function menu:{self.prefix.replace(".", "/")}{self.name}"
+        append function menu:dialog/close:
+            tag @s remove (self.prefix + self.name)
+
+        pagenum = 0
+        for page in self.pages:
+            pagenum += 1
+            append function menu:dialog/switch_page:
+                raw f"execute if score @s[tag={self.prefix}{self.name}] menu.switch_page matches {pagenum} run return run function menu:{page.prefix.replace(".", "/")}{page.name}"
+                prepend function f"menu:{page.prefix.replace(".", "/")}{page.name}":
+                    tag @s remove (self.prefix + self.name)
+            self.actions.append(Action(
+                label = page.label,
+                tooltip = page.tooltip,
+                command = f"trigger menu.switch_page set {pagenum}",
+                index = page.index
+            ))
+        append function f"menu:{self.prefix.replace(".", "/")}{self.name}":
             raw f"scoreboard players enable @s menu.selection"
-            raw f"scoreboard players enable @s menu.close_selection"
-            raw f"tag @s add {self.name}"
+            raw f"scoreboard players reset @s menu.close_page"
+            raw f"scoreboard players enable @s menu.close_page"
+            raw f"tag @s add {self.prefix}{self.name}"
             raw f"data modify storage menu:data Current.dialog set value {self.make_dialog()}"
             if self.selection:
                 self.selection.make_options()
+            for action in self.actions:
+                if isinstance(action.label, str):
+                    action.label = f"'{action.label}'"
+                if isinstance(action.tooltip, str):
+                    action.tooltip = f"'{action.tooltip}'"
+                raw f"data modify storage menu:data Current.dialog.actions insert {action.index} value {{'label': {action.label}, 'tooltip': {action.tooltip}, 'width': {action.width},'action': {{'type': 'minecraft:run_command', 'command': '{action.command}'}}}}"
             raw f"function util:show_dialog with storage menu:data Current"
-            
-append function menu:tick/player:
-    execute if score @s menu.close_selection matches 1 run function menu:dialog/close:
-        dialog clear @s
-        scoreboard players reset @s menu.close_selection

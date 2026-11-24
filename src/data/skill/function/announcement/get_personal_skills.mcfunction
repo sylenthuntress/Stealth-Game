@@ -1,5 +1,5 @@
 $execute unless data storage skill:data Selection.Recursive[0] run data modify storage skill:data Selection.Recursive append from storage skill:data Selection.RoundSelections[{"uid": $(uid)}] 
-data remove storage skill:data Selection.Recursive[0].skills[{"components":{"skill:random": true}}] # Hide random from display
+data remove storage skill:data Selection.Recursive[0].skills[{"components":{"selection:random": true}}] # Hide random from display
 
 execute unless data storage skill:data SkillDisplay.text.with[0][-1] if score @s game.player.team_id matches 1 run data merge storage skill:data {SkillDisplay:{"text":{"translate": "skill.personal", "bold": true, "color": "dark_gray", "with": [[]]}}}
 execute unless data storage skill:data SkillDisplay.text.with[0][-1] if score @s game.player.team_id matches 2 run data merge storage skill:data {SkillDisplay:{"text":{"translate": "skill.personal", "bold": true, "color": "#712525", "with": [[]]}}}

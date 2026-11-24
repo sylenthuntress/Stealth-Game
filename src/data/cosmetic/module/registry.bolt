@@ -1,5 +1,5 @@
 from util:builders import TextBuilder
-
+from menu:dialogs import Dialog, Page
 from enum import Enum
 
 class Rarity(Enum):
@@ -236,3 +236,38 @@ class CosmeticsBuilder():
 import cosmetic:runner_skins as runner_skins
 import cosmetic:killer_skins as killer_skins
 import cosmetic:death_messages as death_messages
+
+Dialog(
+    name = "cosmetics",
+    columns = 2,
+    title = (TextBuilder("cosmetic.selection.main")
+        .translate("Cosmetics")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("cosmetic.selection.main.desc")
+                .translate("Select a cosmetics that provide visual distinction from others.\n\nNon-default cosmetics may provide a disadvantage (e.g catchy FX) and must be unlocked.")
+                .color("gray")
+                .build())
+        }
+    ],
+    pages = [
+        Page(
+            label = {
+                "translate": "cosmetic.selection.runner_skin",
+                "bold": true
+            },
+            name = "runner_skin",
+            index = 0
+        ),
+        Page(
+            label = {
+                "translate": "cosmetic.selection.killer_skin",
+                "bold": true
+            },
+            name = "killer_skin",
+            index = 1
+        )
+    ]
+)

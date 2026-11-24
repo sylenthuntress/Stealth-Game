@@ -17,5 +17,5 @@ advancement ~/ {
 }
 
 advancement revoke @s only ~/
-function menu:guidebook/page/intro
+function menu:dialog/guidebook/intro
 playsound minecraft:item.book.page_turn ui @s ~ ~ ~ 1 1 1
