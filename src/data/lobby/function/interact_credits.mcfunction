@@ -21,5 +21,5 @@ advancement ~/ {
 
 advancement revoke @s only ~/
 
-function menu:open_credits
+function menu:dialog/credits/main
 execute if score @s lobby.credits.play_music matches ..29 run scoreboard players set @s lobby.credits.play_music 29

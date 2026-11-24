@@ -2,7 +2,7 @@ from cosmetic:registry import CosmeticsBuilder, Rarity
 from menu:dialogs import Dialog, Selection
 from util:builders import TextBuilder
 
-runner_skin = Dialog(
+dialog = Dialog(
     name = "runner_skin",
     columns = 2,
     title = (TextBuilder("cosmetic.selection.runner_skin")
@@ -23,8 +23,19 @@ runner_skin = Dialog(
         registry_type = "cosmetic:runner/skin",
         registry_path = "cosmetic:data Registry",
         location = "cosmetics"
-    )
+    ),
+    exit_action = {
+        "label": {
+            "translate": "cosmetic.selection.main",
+            "color": "white"
+        },
+        "action": {
+            "type": "minecraft:run_command",
+            "command": "trigger menu.close_page set 1"
+        }
+    } 
 )
+dialog.return_page("dialog.cosmetics")
 
 def runner_skin(name):
     name = "cosmetic.runner_skin." + name

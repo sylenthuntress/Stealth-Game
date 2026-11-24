@@ -17,4 +17,4 @@ advancement ~/ {
 }
 
 advancement revoke @s only ~/
-function cosmetic:selection/gui/main
+function menu:dialog/cosmetics

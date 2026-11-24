@@ -1,4 +1,5 @@
 import yaml
+from menu:dialogs import Dialog, Page, Action
 from util:builders import TextBuilder
 
 def make_body(text):
@@ -94,50 +95,121 @@ with open('./credits.yml', 'r') as file:
             ]
             body.append(make_body(contents))
 
-dialog = {
-  "type": "minecraft:multi_action",
-  "title": {
-    "translate": "menu.credits"
-  },
-  "body": body,
-  "columns": 3,
-  "pause": false,
-  "actions": [
-    {
-      "label": {
-        "translate": "menu.credits.projects_discord",
-        "color": "blue",
-        "underlined": true
-      },
-        "action": {
-          "type": "open_url",
-          "url": "https://discord.gg/gYWwjRfNH7"
+Dialog(
+    name = "main",
+    prefix = "credits.",
+    columns = 2,
+    title = (TextBuilder("dialog.credits.main")
+        .translate("View Credits")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("dialog.credits.main.desc")
+                .translate("\n\n\n")
+                .color("gray")
+                .build())
         }
-    },
-    {
-      "label": {
-        "translate": "menu.credits.game_discord",
-        "color": "blue",
-        "underlined": true
-      },
-        "action": {
-          "type": "open_url",
-          "url": "https://discord.gg/RSzekrTsys"
+    ],
+    pages = [
+        Page(
+            label = {
+                "translate": "dialog.credits.list",
+                "bold": true
+            },
+            name = "list",
+            prefix = "credits.",
+            index = 0
+        ),
+        Page(
+            label = {
+                "translate": "dialog.credits.links",
+                "bold": true
+            },
+            name = "links",
+            prefix = "credits.",
+            index = 1
+        )
+    ]
+)
+
+list_dialog = Dialog(
+    name = "list",
+    prefix = "credits.",
+    title = (TextBuilder("dialog.credits.list")
+        .translate("Contributors")
+        .build()),
+    body = body,
+    exit_action = {
+        "label": {
+            "translate": "dialog.credits.main",
+            "color": "white"
         },
-        "width": 100
-    },
-    {
-      "label": {
-        "translate": "menu.credits.stealthiators",
-        "color": "blue",
-        "underlined": true
-      },
         "action": {
-          "type": "open_url",
-          "url": "https://www.planetminecraft.com/project/stealthiators"
+            "type": "minecraft:run_command",
+            "command": "trigger menu.close_page set 1"
         }
-    }
-  ]
-}
-function menu:open_credits:
-    dialog show @s dialog
+    } 
+)
+list_dialog.return_page("dialog.credits.main")
+
+links_dialog = Dialog(
+    name = "links",
+    prefix = "credits.",
+    columns = 2,
+    title = (TextBuilder("dialog.credits.links")
+        .translate("External Links")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("dialog.credits.links.desc")
+                .translate("\n\n\nClick a button to be redirected to external discords and websites.")
+                .color("gray")
+                .build())
+        }
+    ],
+    actions = [
+        Action(
+            label = TextBuilder("dialog.credits.links.stealthiators")
+                .translated()
+                .color("blue")
+                .underlined()
+                .build(),
+            action_type = "minecraft:open_url",
+            url = "https://www.planetminecraft.com/project/stealthiators",
+            index = 0
+        ),
+        Action(
+            label = TextBuilder("dialog.credits.links.game_discord")
+                .translated()
+                .color("blue")
+                .underlined()
+                .build(),
+            action_type = "minecraft:open_url",
+            url = "https://discord.gg/RSzekrTsys",
+            index = 0
+        ),
+        Action(
+            label = TextBuilder("dialog.credits.links.creator_discord")
+                .translated()
+                .color("blue")
+                .underlined()
+                .build(),
+            action_type = "minecraft:open_url",
+            url = "https://discord.gg/gYWwjRfNH7",
+            index = 0
+        )
+    ],
+    exit_action = {
+        "label": {
+            "translate": "dialog.credits.main",
+            "color": "white"
+        },
+        "action": {
+            "type": "minecraft:run_command",
+            "command": "trigger menu.close_page set 1"
+        }
+    } 
+)
+links_dialog.return_page("dialog.credits.main")

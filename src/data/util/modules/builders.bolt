@@ -4,6 +4,7 @@ class TextBuilder:
         self._string = string
         self._bold = false
         self._italic = false
+        self._underlined = false
         self._color = "white"
         self._with = []
         self._hover_event = {}
@@ -19,6 +20,10 @@ class TextBuilder:
 
     def italic(self):
         self._italic = true
+        return self
+
+    def underlined(self):
+        self._underlined = true
         return self
 
     def translated(self):
@@ -47,6 +52,7 @@ class TextBuilder:
             "color": self._color,
             "bold": self._bold,
             "italic": self._italic,
+            "underlined": self._underlined,
             "with": self._with
         }
 

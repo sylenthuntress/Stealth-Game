@@ -15,7 +15,9 @@ class Action(BaseModel):
     label: Any = ""
     tooltip: Any = ""
     width: int = 150
-    command: str
+    action_type: str
+    url: str = None
+    command: str = None
     index: int
 
 class Page(BaseModel): 
@@ -61,6 +63,9 @@ class Dialog(BaseModel):
             "exit_action": self.exit_action,
             "columns": self.columns
         }
+        if not self.actions and not self.selection:
+            base_dialog.update({"action": base_dialog.get("exit_action")})
+            base_dialog.update({"type": "minecraft:notice"})
         return base_dialog
 
     def return_page(self, name):
@@ -85,6 +90,7 @@ class Dialog(BaseModel):
             self.actions.append(Action(
                 label = page.label,
                 tooltip = page.tooltip,
+                action_type = "minecraft:run_command",
                 command = f"trigger menu.switch_page set {pagenum}",
                 index = page.index
             ))

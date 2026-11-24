@@ -2,7 +2,7 @@ from cosmetic:registry import CosmeticsBuilder, Rarity
 from menu:dialogs import Dialog, Selection
 from util:builders import TextBuilder
 
-killer_skin = Dialog(
+dialog = Dialog(
     name = "killer_skin",
     columns = 2,
     title = (TextBuilder("cosmetic.selection.killer_skin")
@@ -23,8 +23,19 @@ killer_skin = Dialog(
         registry_type = "cosmetic:killer/skin",
         registry_path = "cosmetic:data Registry",
         location = "cosmetics"
-    )
+    ),
+    exit_action = {
+        "label": {
+            "translate": "cosmetic.selection.main",
+            "color": "white"
+        },
+        "action": {
+            "type": "minecraft:run_command",
+            "command": "trigger menu.close_page set 1"
+        }
+    } 
 )
+dialog.return_page("dialog.cosmetics")
 
 def killer_skin(name):
     name = "cosmetic.killer_skin." + name
