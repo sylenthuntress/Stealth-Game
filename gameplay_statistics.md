@@ -1,9 +1,6 @@
 ## Damage/Health
 **Health Scaling**
-A runner's HP is an inverse of their kill threshold, compared to their current taken damage. This is equivalent to the formula:
-$$
-max(50, floor(300 ÷ (floor(totalrunners ÷ 2) + 1) × totalkillers))
-$$
+A runner's HP is an inverse of their kill threshold, compared to their current taken damage. This is equivalent to the formula $max(50, floor(300 ÷ (floor(totalrunners ÷ 2) + 1) × totalkillers))$
 
 **Examples**
 
