@@ -71,7 +71,7 @@
     "skill.runner.brawler.desc": "Punch killers to stun them. Each hit comes with great knockback, and adds 1s to their stun duration. Attacking 3 consecutive times triggers a cooldown.\n\nCooldown: §l10s",
     "skill.runner.tank": "%s Tank",
     "skill.runner.jumper": "%s Jumper",
-    "skill.runner.jumper.desc": "Charge your ability to build a super-jump and reach high places. The longer you charge, the higher you'll jump, and the louder you'll be. Once you jump or take damage, the charge resets.\n\nMax Charges: §l7",
+    "skill.runner.jumper.desc": "Charge your ability to build a super-jump and reach high places. The longer you charge, the higher you'll jump, and the louder you'll be. Once you jump or take damage, the charge resets.\n\nMax Charges: §l6",
     "skill.runner.jumper.ability": "%s Super-Jump [%s]",
     "skill.runner.jumper.disabled": "%s Disabled (Mid-Air)",
     "skill.runner.medic": "%s Medic",

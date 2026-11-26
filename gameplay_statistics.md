@@ -55,3 +55,17 @@ A runner's HP is an inverse of their kill threshold, compared to their current t
 | $killthreshold$   | The # of damage needed before a runner dies (inverted HP)                                       |
 | $basedamage$      | The player's `minecraft:attack_damage` attribute<br>(Equivalent to their unarmed attack damage) |
 | $totalrunners$    | The # of runners present at the start of the round                                              |
+
+## Skills
+### Runner Skills
+#### Jumper
+
+| **Charge** | **Required Time** |    Jump Strength    |
+| :--------: | :---------------: | :-----------------: |
+|  0 (Base)  |        N/A        | 0.42 (1.25 blocks)  |
+|     1      |       0.0s        | 0.57 (2.51 blocks)  |
+|     2      |       0.5s        | 0.72 (3.28 blocks)  |
+|     3      | 1.0s (1.5s total) | 0.87 (5.09 blocks)  |
+|     4      | 1.5s (3.0s total) | 1.02 (9.69 blocks)  |
+|     5      | 2.0s (5.0s total) | 1.17 (7.24 blocks)  |
+|     6      | 2.5s (7.5s total) | 1.32 (13.88 blocks) |
