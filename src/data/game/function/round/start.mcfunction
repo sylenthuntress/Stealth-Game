@@ -11,6 +11,7 @@ bossbar set game:time/round_timer players @a[tag=game.viewing]
 scoreboard players reset #time time.endgame_timer
 
 execute as @a[tag=game.playing] at @s run function game:round/start_moving:
+    function menu:dialog/close
     attribute @s minecraft:movement_speed modifier remove game:round/start_sequence
     attribute @s minecraft:jump_strength modifier remove game:round/start_sequence
 
@@ -21,7 +22,6 @@ execute as @a[tag=game.playing] at @s run function game:round/start_moving:
     function cosmetic:add_equipment
 
     # Enable skills
-    function skill:selection/close_gui
     function skill:enable_skills
     function skill:on_enable
 
