@@ -36,8 +36,8 @@ A runner's HP is an inverse of their kill threshold, compared to their current t
 | Attack Runner              | Dealing damage to a runner                            | $(damagedealt+5)/4$        | Killer                        |
 | Claim Band                 | Crossing a band that has not yet been claimed         | $10$                       | Runner                        |
 | Cross Band                 | Crossing a band after it has already been claimed     | $5$                        | Runner                        |
-| Cross Finish               | Crossing the finish line during the endgame timer     | $totalsegments × 5$        | Runner                        |
-| Cross Finish (First)       | Crossing the finish line before anyone else           | $(totalsegments × 5) - 10$ | Runner                        |
+| Cross Finish               | Crossing the finish line during the endgame timer     | $(totalsegments × 5) - 10$ | Runner                        |
+| Cross Finish (First)       | Crossing the finish line before anyone else           | $totalsegments × 5$        | Runner                        |
 | Hurt Clone                 | Hurting the clone of a Gemini                         | $3$                        | Runner (vs Gemini)            |
 | Indirect Kill              | Having a runner die without landing the killing  blow | $(kill threshold+5) / 8$   | Killer                        |
 | Kill Runner                | Landing the killing blow on a runner                  | $(kill threshold + 5) / 4$ | Killer                        |
