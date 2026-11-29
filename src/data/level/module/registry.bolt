@@ -165,7 +165,7 @@ def segment(name):
     .verticality(2, 6)
     .build())
 
-# Mountainous
+# Mountain
 (segment("skull_peak")
     .translate_title("Skull Peak")
     .group("level:mountain")
@@ -178,6 +178,13 @@ def segment(name):
     .group("level:mountain")
     .biome("minecraft:basalt_deltas")
     .verticality(15, 8)
+    .build())
+
+(segment("hiking_trail")
+    .translate_title("Hiking Trail")
+    .group("level:mountain")
+    .biome("minecraft:snowy_taiga")
+    .verticality(15, 3)
     .build())
 
 # Underground
