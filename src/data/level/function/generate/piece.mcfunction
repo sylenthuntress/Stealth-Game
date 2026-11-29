@@ -190,11 +190,13 @@ execute function ./band_get:
         data remove storage level:data Generation.source.bands.list[0] 
         function ~/
     data modify storage level:data Generation.source.band set from storage level:data Generation.source.bands.list[0].id
+gamerule command_blocks_work true
 execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:template"} run function level:generate/source_place with storage level:data Generation.source
 execute if data storage level:data Generation.Pool.Segments[0].source{type:"level:clone"} run function level:generate/source_clone with storage level:data Generation.source
 function level:generate/source_place:
     $forceload add ~ ~ ~$(base_size_x) ~$(base_size_z)
-    $place template $(template) ~ ~-$(surface_offset) ~
+    $place template $(template) ~ ~-$(surface_offset) ~ none none 1 0 strict
+    $execute positioned ~ ~-$(surface_offset) ~ run clone ~ ~ ~ ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) ~ ~ ~ filtered minecraft:command_block move
     $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
     $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block
     execute if score #segments segments.elapsed matches 1.. positioned ~ ~ ~ run function level:generate/band_place

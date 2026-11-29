@@ -1,4 +1,5 @@
 execute if score #level level.generation.is_resetting matches 1.. run return run schedule function level:generate/step 1t append
+gamerule command_blocks_work false
 
 execute if data storage level:data Generation.Pieces[0] at @e[type=marker,tag=level.generate.queued_step] run return run function level:generate/piece
 execute unless data storage level:data Generation.Pieces[0] at @e[type=marker,tag=level.generate.queued_step] run return run function ./endpiece:
