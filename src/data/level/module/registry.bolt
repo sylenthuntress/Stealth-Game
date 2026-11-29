@@ -72,7 +72,7 @@ class PieceBuilder():
         return self
 
     def group(self, group):
-        self._probability.update({"group": group})
+        self._probability.setdefault("group", []).append(group)
         return self
 
     def relations(self, relations):

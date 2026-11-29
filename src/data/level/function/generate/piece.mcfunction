@@ -14,6 +14,7 @@ execute function ./prepend_random:
         execute if data storage level:data Generation.Current.relations run function ./test_relations with storage level:data Generation.Current.relations[0] 
         function ./test_relations:
             $execute if data storage level:data Generation.source{'$(target)':'$(id)'} run return run function level:generate/apply_relations
+            $execute if data storage level:data Generation.source.'$(target)'['$(id)'] run return run function level:generate/apply_relations
             function level:generate/apply_relations:
                 data modify storage level:data Generation.Current.weight set compute default integer {
                     "type": "minecraft:add",
