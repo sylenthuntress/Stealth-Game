@@ -94,6 +94,8 @@ function ./validate:
         execute store result score #var var.validate_segment run data modify storage level:data Generation.Current.id set from storage level:data Generation.source.id
         execute if score #var var.validate_segment matches 0 run return fail
 
+        execute store result score #var var.validate_segment if data storage level:data Generation.Pool.Segments[0].source{has_roof:1b} if data storage level:data Generation.source{has_roof:1b} run return fail
+
     return 1
 
 # Place the actual segment
@@ -115,6 +117,7 @@ data modify storage level:data Generation.source.group set from storage level:da
 data modify storage level:data Generation.source.height set from storage level:data Generation.Pool.Segments[0].probability.height
 data modify storage level:data Generation.source.depth set from storage level:data Generation.Pool.Segments[0].probability.depth
 data modify storage level:data Generation.source.temperature set from storage level:data Generation.Pool.Segments[0].probability.temperature
+data modify storage level:data Generation.source.has_roof set from storage level:data Generation.Pool.Segments[0].source.has_roof
 data modify storage level:data Generation.source.bands set from storage level:data Generation.Pool.Segments[0].source.bands
 data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
 data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
