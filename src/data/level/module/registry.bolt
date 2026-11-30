@@ -133,7 +133,7 @@ def segment(name):
     .group("level:wilderness")
     .biome("minecraft:birch_forest")
     .verticality(10, 0)
-    .temperature(0.7)
+    .temperature(1.0)
     .build())
 
 (segment("spores_field")
@@ -141,7 +141,7 @@ def segment(name):
     .group("level:wilderness")
     .biome("minecraft:lush_caves")
     .verticality(15, 10)
-    .temperature(0.8)
+    .temperature(1.0)
     .build())
 
 # Badlands
@@ -186,7 +186,7 @@ def segment(name):
     .group("level:mountain")
     .biome("minecraft:windswept_hills")
     .verticality(7, 11)
-    .temperature(0.8)
+    .temperature(1.0)
     .build())
 
 (segment("spores_volcano")

@@ -11,7 +11,7 @@ execute function ./iterate:
         data modify storage level:data Generation.Current.weight set from storage level:data Generation.Pool.Segments[0].probability.weight
         data modify storage level:data Generation.Current.relations set value [] 
         data modify storage level:data Generation.Current.relations append from storage level:data Generation.Pool.Segments[0].probability.relations[]
-        
+
         execute if data storage level:data Generation.source run function ./test_relations with storage level:data Generation.Current.relations[0] 
         execute if data storage level:data Generation.source run data modify storage level:data Generation.Current.weight set compute bolt integer (
             storage level:data Generation.Current.weight 
@@ -22,7 +22,7 @@ execute function ./iterate:
                         * 0.05)))
                 - from_float(storage level:data Generation.Current.weight
                     * (abs(storage level:data Generation.Pool.Segments[0].probability.temperature - storage level:data Generation.source.temperature)
-                        * 0.5))
+                        * 1))
         function ./test_relations:
             $execute if data storage level:data Generation.source{'$(target)':'$(id)'} run return run function level:generate/apply_relations
             function level:generate/apply_relations:

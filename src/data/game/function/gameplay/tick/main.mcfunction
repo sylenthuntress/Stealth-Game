@@ -16,8 +16,8 @@ execute as @a[scores={data.jump=1..}] run function game:gameplay/validate_jump
 execute as @a[scores={time.player.stun_timer=-2147483648..}] run function ./../movement_penalty/stun
 
 ## Manage camera effectiveness
-execute as @a[predicate=!util:is_moving] unless score @s time.player.standing_still matches 10.. run scoreboard players add @s time.player.standing_still 1
-execute as @a[predicate=util:is_moving] unless score @s time.player.standing_still matches ..-10 run scoreboard players remove @s time.player.standing_still 1
+execute as @a[predicate=!util:is_moving] unless score @s time.player.standing_still matches 0.. run scoreboard players add @s time.player.standing_still 1
+execute as @a[predicate=util:is_moving] unless score @s time.player.standing_still matches ..-100 run scoreboard players remove @s time.player.standing_still 1
 
 execute as @a[scores={time.player.standing_still=0..}] run attribute @s minecraft:camera_distance modifier add game:gameplay/standing 2 add_multiplied_base
 execute as @a[scores={time.player.standing_still=..-1}] run attribute @s minecraft:camera_distance modifier remove game:gameplay/standing
