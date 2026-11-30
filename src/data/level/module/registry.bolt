@@ -21,7 +21,7 @@ class PieceBuilder():
             "template": identifier,
             "base_size": {"surface": 15, "x": 69, "y": 30, "z": 25}
         }
-        self._probability = {"weight": 10, "height": 0, "depth": 0}
+        self._probability = {"weight": 10, "temperature": 1.0, "height": 0, "depth": 0}
         self._min_scale = {
             "x": 49
         }
@@ -71,8 +71,16 @@ class PieceBuilder():
         self._probability.update({"height": height, "depth": depth})
         return self
 
-    def group(self, group):
-        self._probability.setdefault("group", []).append(group)
+    def temperature(self, temperature):
+        self._probability.update({"temperature": temperature})
+        return self
+
+    def group(self, group: str):
+        self._probability.update({"group": group})
+        return self
+
+    def groups(self, *groups):
+        self._probability.update({"group": groups})
         return self
 
     def relations(self, relations):
@@ -117,6 +125,7 @@ def segment(name):
     .group("level:wilderness")
     .biome("minecraft:dappled_forest")
     .verticality(6, 0)
+    .temperature(0.7)
     .build())
 
 (segment("birch_trees")
@@ -124,6 +133,7 @@ def segment(name):
     .group("level:wilderness")
     .biome("minecraft:birch_forest")
     .verticality(10, 0)
+    .temperature(0.7)
     .build())
 
 (segment("spores_field")
@@ -131,6 +141,7 @@ def segment(name):
     .group("level:wilderness")
     .biome("minecraft:lush_caves")
     .verticality(15, 10)
+    .temperature(0.8)
     .build())
 
 # Badlands
@@ -140,6 +151,7 @@ def segment(name):
     .biome("minecraft:desert")
     .min_scale({"x": 59})
     .verticality(7, 5)
+    .temperature(1.5)
     .build())
 
 (segment("canyon")
@@ -147,6 +159,7 @@ def segment(name):
     .group("level:badlands")
     .biome("minecraft:badlands")
     .verticality(2, 14)
+    .temperature(1.5)
     .build())
 
 # Spooky
@@ -156,6 +169,7 @@ def segment(name):
     .biome("minecraft:pale_garden")
     .has_roof()
     .verticality(7, 7)
+    .temperature(0.6)
     .build())
 
 (segment("graveyard")
@@ -163,6 +177,7 @@ def segment(name):
     .group("level:spooky")
     .biome("minecraft:pale_garden")
     .verticality(2, 6)
+    .temperature(0.6)
     .build())
 
 # Mountain
@@ -171,6 +186,7 @@ def segment(name):
     .group("level:mountain")
     .biome("minecraft:windswept_hills")
     .verticality(7, 11)
+    .temperature(0.8)
     .build())
 
 (segment("spores_volcano")
@@ -178,6 +194,7 @@ def segment(name):
     .group("level:mountain")
     .biome("minecraft:basalt_deltas")
     .verticality(15, 8)
+    .temperature(2.0)
     .build())
 
 (segment("hiking_trail")
@@ -185,6 +202,7 @@ def segment(name):
     .group("level:mountain")
     .biome("minecraft:snowy_taiga")
     .verticality(15, 3)
+    .temperature(0.5)
     .build())
 
 # Underground
@@ -194,6 +212,7 @@ def segment(name):
     .has_roof()
     .weight(0)
     .verticality(6, 6)
+    .temperature(1.0)
     .relations([
         {
             "target": "group",

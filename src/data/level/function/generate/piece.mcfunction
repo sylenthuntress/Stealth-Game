@@ -4,17 +4,27 @@ data modify storage level:data Generation.counterweight set compute default inte
     "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.rand"},
     "right": {"type":"minecraft:storage","storage":"level:data","path":"RegistryWeight.'level:segment'"}
 }
-execute function ./prepend_random:
+execute function ./iterate:
     scoreboard objectives add var.validate_segment dummy
     data modify storage level:data Generation.Current.limit set from storage level:data Generation.Pool.Segments[0].limit
     execute if function ./validate run function ./calculate_weight:
         data modify storage level:data Generation.Current.weight set from storage level:data Generation.Pool.Segments[0].probability.weight
         data modify storage level:data Generation.Current.relations set value [] 
         data modify storage level:data Generation.Current.relations append from storage level:data Generation.Pool.Segments[0].probability.relations[]
-        execute if data storage level:data Generation.Current.relations run function ./test_relations with storage level:data Generation.Current.relations[0] 
+        
+        execute if data storage level:data Generation.source run function ./test_relations with storage level:data Generation.Current.relations[0] 
+        execute if data storage level:data Generation.source run data modify storage level:data Generation.Current.weight set compute bolt integer (
+            storage level:data Generation.Current.weight 
+                - from_float(storage level:data Generation.Current.weight
+                    * (max(
+                        abs(storage level:data Generation.Pool.Segments[0].probability.height - storage level:data Generation.source.height),
+                        abs(storage level:data Generation.Pool.Segments[0].probability.depth - storage level:data Generation.source.depth))
+                        * 0.05)))
+                - from_float(storage level:data Generation.Current.weight
+                    * (abs(storage level:data Generation.Pool.Segments[0].probability.temperature - storage level:data Generation.source.temperature)
+                        * 0.5))
         function ./test_relations:
             $execute if data storage level:data Generation.source{'$(target)':'$(id)'} run return run function level:generate/apply_relations
-            $execute if data storage level:data Generation.source.'$(target)'['$(id)'] run return run function level:generate/apply_relations
             function level:generate/apply_relations:
                 data modify storage level:data Generation.Current.weight set compute default integer {
                     "type": "minecraft:add",
@@ -37,66 +47,10 @@ execute function ./prepend_random:
                 }
             data remove storage level:data Generation.Current.relations[0]
             function ~/ with storage level:data Generation.Current.relations[0] 
-        function ./test_verticality:
-            data modify storage level:data Generation.Current.weight set compute default integer {
-                "type": "minecraft:sub",
-                "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"},
-                "right": {
-                    "type": "minecraft:mul",
-                    "inputs": [
-                        {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"},
-                        {
-                            "type": "minecraft:mul",
-                            "inputs": [
-                                {
-                                    "type": "minecraft:min",
-                                    "inputs": [
-                                        {
-                                            "type": "minecraft:abs",
-                                            "input": {
-                                                "type": "minecraft:sub",
-                                                "left": {
-                                                    "type": "minecraft:storage",
-                                                    "storage": "level:data",
-                                                    "path": "Generation.Pool.Segments[0].probability.height"
-                                                },
-                                                "right": {
-                                                    "type": "minecraft:storage",
-                                                    "storage": "level:data",
-                                                    "path": "Generation.source.height"
-                                                }
-                                            }
-                                        },
-                                        {
-                                            "type": "minecraft:abs",
-                                            "input": {
-                                                "type": "minecraft:sub",
-                                                "left": {
-                                                    "type": "minecraft:storage",
-                                                    "storage": "level:data",
-                                                    "path": "Generation.Pool.Segments[0].probability.depth"
-                                                },
-                                                "right": {
-                                                    "type": "minecraft:storage",
-                                                    "storage": "level:data",
-                                                    "path": "Generation.source.depth"
-                                                }
-                                            }
-                                        }
-                                    ]
-                                },
-                                0.5
-                            ]
-                        }
-                    ]
-                }
-            }
             
-        data modify storage level:data Generation.counterweight set compute default integer {
-            "type": "minecraft:sub",
-            "left": {"type":"minecraft:storage","storage":"level:data","path":"Generation.counterweight"},
-            "right": {"type":"minecraft:storage","storage":"level:data","path":"Generation.Current.weight"}
-        }
+        data modify storage level:data Generation.counterweight set compute bolt integer (
+            storage level:data Generation.counterweight - max(0, storage level:data Generation.Current.weight)
+        )
 
     scoreboard objectives remove var.validate_segment
     execute store result score #segments segments.counterweight run data get storage level:data Generation.counterweight
@@ -135,9 +89,10 @@ function ./validate:
     execute store result score #var var.validate_segment if predicate scale_predicate("y") run return fail
     execute store result score #var var.validate_segment if predicate scale_predicate("z") run return fail
 
-    data modify storage level:data Generation.Current.id set from storage level:data Generation.Pool.Segments[0].id
-    execute store result score #var var.validate_segment run data modify storage level:data Generation.Current.id set from storage level:data Generation.source.id
-    execute if score #var var.validate_segment matches 0 run return fail
+    execute if data storage level:data Generation.source expand: 
+        data modify storage level:data Generation.Current.id set from storage level:data Generation.Pool.Segments[0].id
+        execute store result score #var var.validate_segment run data modify storage level:data Generation.Current.id set from storage level:data Generation.source.id
+        execute if score #var var.validate_segment matches 0 run return fail
 
     return 1
 
@@ -159,6 +114,7 @@ data modify storage level:data Generation.source.id set from storage level:data 
 data modify storage level:data Generation.source.group set from storage level:data Generation.Pool.Segments[0].probability.group
 data modify storage level:data Generation.source.height set from storage level:data Generation.Pool.Segments[0].probability.height
 data modify storage level:data Generation.source.depth set from storage level:data Generation.Pool.Segments[0].probability.depth
+data modify storage level:data Generation.source.temperature set from storage level:data Generation.Pool.Segments[0].probability.temperature
 data modify storage level:data Generation.source.bands set from storage level:data Generation.Pool.Segments[0].source.bands
 data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x
 data modify storage level:data Generation.source.origin_x set from storage level:data Generation.Pool.Segments[0].source.x

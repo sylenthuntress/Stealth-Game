@@ -8,6 +8,7 @@ kill @e[type=marker,tag=level.generate.queued_step]
 scoreboard players set #segments segments.elapsed 0
 scoreboard players set #segments segments.remaining 0
 scoreboard players set #level level.generation.is_resetting 1
+data remove storage level:data Generation.source
 schedule function level:generate/step_clear 1t append
 
 function ./step_clear:
