@@ -206,6 +206,15 @@ def segment(name):
     .build())
 
 # Underground
+(segment("spores_cave")
+    .translate_title("Spores Cave")
+    .group("level:underground")
+    .has_roof()
+    .weight(10)
+    .verticality(15, 15)
+    .temperature(1.0)
+    .build())
+
 (segment("trial_chambers")
     .translate_title("Trial Chambers")
     .group("level:underground")
