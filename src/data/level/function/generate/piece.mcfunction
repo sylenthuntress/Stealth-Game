@@ -157,8 +157,8 @@ function level:generate/source_place:
     $forceload add ~ ~ ~$(base_size_x) ~$(base_size_z)
     $place template $(template) ~ ~-$(surface_offset) ~ none none 1 0 strict
     $execute positioned ~ ~-$(surface_offset) ~ run clone ~ ~ ~ ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) ~ ~ ~ filtered minecraft:command_block move
-    $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
-    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block
+    $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5 none none 1 0 strict
+    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block strict
     execute if score #segments segments.elapsed matches 1.. positioned ~ ~ ~ run function level:generate/band_place
     $fillbiome ~-2 0 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
     $execute if data storage level:data Generation.Pieces[1] positioned ~ ~ ~5 run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
@@ -167,8 +167,8 @@ function level:generate/source_place:
 function level:generate/source_clone:
     $forceload add ~ ~ ~$(base_size_x) ~$(base_size_z)
     $clone $(source_x) $(source_y) $(source_z) $(base_size_x) $(base_size_y) $(base_size_z) ~ ~-$(surface_offset) ~
-    $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5
-    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block
+    $execute if score #segments segments.elapsed matches 1.. run place template $(band) ~ ~-$(surface_offset) ~-5 none none 1 0 strict
+    $execute if score #segments segments.elapsed matches 1.. run fill ~ 0 ~-1 ~$(base_size_x) 0 ~-5 minecraft:diamond_block strict
     execute if score #segments segments.elapsed matches 1.. positioned ~ ~ ~ run function level:generate/band_place
     $fillbiome ~-2 0 ~-2 ~$(base_size_x) ~$(base_size_y) ~$(base_size_z) $(biome)
     $execute if data storage level:data Generation.Pieces[1] at @e[type=marker,tag=level.generate.queued_step] run summon marker ~ ~ ~$(base_size_z) {Tags:["level.generate.queued_step"]}
@@ -186,11 +186,11 @@ function ./place_wall:
     function level:generate/random_wall:
         execute store result score #random walls.random run random value 1..5
         for n in range(1, 6):
-            execute if score #random walls.random matches n run place template f"level:wall/night_{n}" ~ ~ ~
+            execute if score #random walls.random matches n run place template f"level:wall/night_{n}" ~ ~ ~ none none 1 0 strict
 
-    $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 0 ~-1 ~$(scale_x) ~31 ~-5 gray_glazed_terracotta
-    $execute if score #segments segments.elapsed matches 1.. positioned ~69 ~ ~ run fill ~-69 0 ~-1 ~-$(scale_x) ~31 ~-5 gray_glazed_terracotta
-    fill ~ ~47 ~ ~70 ~47 ~35 barrier
+    $execute if score #segments segments.elapsed matches 1.. positioned ~-1 ~ ~ run fill ~69 0 ~-1 ~$(scale_x) ~31 ~-5 gray_glazed_terracotta strict
+    $execute if score #segments segments.elapsed matches 1.. positioned ~69 ~ ~ run fill ~-69 0 ~-1 ~-$(scale_x) ~31 ~-5 gray_glazed_terracotta strict
+    fill ~ ~47 ~ ~70 ~47 ~35 barrier strict
 
 # Place pipes
 # execute if score #segments segments.elapsed matches 3.. run place template level:pipes ~45 ~32 ~-6
