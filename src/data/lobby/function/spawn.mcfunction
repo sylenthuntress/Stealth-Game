@@ -11,4 +11,4 @@ effect give @s saturation infinite 255 true
 function ./inventory/refresh_inventory
 
 # Teleport
-teleport coords.lobby.x coords.lobby.y coords.lobby.z
+teleport @s coords.lobby.x coords.lobby.y coords.lobby.z 180 0
