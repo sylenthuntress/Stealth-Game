@@ -198,7 +198,7 @@ def segment(name):
     .build())
 
 (segment("spores_volcano")
-    .translate_title("Spores Volcano")
+    .translate_title("Torrid Precipice")
     .group("level:mountain")
     .biome("minecraft:basalt_deltas")
     .verticality(15, 8)
