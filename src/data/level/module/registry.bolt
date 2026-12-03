@@ -180,6 +180,14 @@ def segment(name):
     .temperature(0.6)
     .build())
 
+(segment("fairy_trees")
+    .translate_title("Faywild")
+    .group("level:spooky")
+    .biome("minecraft:dark_forest")
+    .verticality(4, 13)
+    .temperature(0.75)
+    .build())
+
 # Mountain
 (segment("skull_peak")
     .translate_title("Skull Peak")
