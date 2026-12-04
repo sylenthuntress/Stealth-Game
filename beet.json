@@ -1,6 +1,7 @@
 {
     "name": "Hide & Squeak",
     "description": "meow",
+    "minecraft": "26.3",
     "author": "SylentHuntress",
     "require": [
         "bolt",
@@ -35,12 +36,12 @@
         "mecha", 
         {
             "data_pack": {
-                "load": ["animations/data"]
+                "load": [{"data": "animations/data"}]
             } 
         },
         {
             "resource_pack": {
-                "load": ["animations/assets"]
+                "load": [{"assets": "animations/assets"}]
             } 
         }
     ],
