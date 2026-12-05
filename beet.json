@@ -27,7 +27,7 @@
         }
     },
     "resource_pack": {
-        "load": [ "src" ],
+        "load": [{"assets": "src/assets"}, {"assets": "src/data"}],
         "name": "Hide & Squeak (Assets)",
         "min_format": 97,
         "max_format": 97
