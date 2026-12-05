@@ -25,7 +25,7 @@
     "skill.runner.medic.display_hearts": "- %s Can revive: %s",
     "skill.runner.medic.cross_finish": "%s has reached the finish line! They awarded points to %s.",
     "skill.runner.undying": "%s Undying",
-    "skill.runner.undying.desc": "After dying once, you begin to revive yourself. This takes 20 seconds, and upon resurrection:\n- You're healed by 50%.\n- Your skills are disabled.\n- Your point gain is halved.\n- Everyone is alerted.",
+    "skill.runner.undying.desc": "Respawn as a ghost after dying, restoring your health. As a ghost, you cannot use skills or make progress, and your health will decay over-time.\n\nIf your teammates earn enough collective points before you die again, you'll revive at your corpse.\n\nRequired Points: §l1.5 per runner",
     "skill.runner.undying.display_hearts": "- Reviving: %s",
     "skill.runner.undying.revive": "%s has returned from death!",
     "skill.runner.puppeteer": "%s Puppeteer",

@@ -1,3 +1,4 @@
+function event:process_points
 execute unless score @s game.player.due_points matches 1.. run return fail
 execute unless score @s game.player.points matches 1.. run scoreboard players add #gamestate gamestate.ranked_players 1
 

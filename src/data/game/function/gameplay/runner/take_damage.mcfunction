@@ -6,6 +6,10 @@ prev_damage = Scoreboard("game.player.prev_damage")
 injuries = Scoreboard("game.player.injury")
 kill_threshold = Scoreboard("game.player.kill_threshold")
 
+function event:process_damage
+if damage_taken["@s"] <= 0:
+    return fail
+
 # Deduct player's health based on taken damage
 total_damage["@s"] += damage_taken["@s"]
 execute if score #gamestate gamestate.runners matches 2..:

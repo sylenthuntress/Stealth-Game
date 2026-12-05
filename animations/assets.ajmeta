@@ -79,6 +79,23 @@
 				"assets/animation/textures/blueprint/cosmetic/runner_skin/cave_turkey/hiding_form/tail.png"
 			]
 		},
+		"animation:undying/ghost": {
+			"coreFiles": ["assets/minecraft/atlases/blocks.json", "pack.mcmeta"],
+			"versionedFiles": [
+				"assets/animation/items/blueprint/undying/ghost/sheet.json",
+				"assets/animation/items/blueprint/undying/ghost/wisp.json",
+				"assets/animation/models/blueprint/undying/ghost/sheet/sheet.json",
+				"assets/animation/models/blueprint/undying/ghost/sheet/sheet/tattered.json",
+				"assets/animation/models/blueprint/undying/ghost/sheet/sheet/torn.json",
+				"assets/animation/models/blueprint/undying/ghost/sheet/sheet/weathered.json",
+				"assets/animation/models/blueprint/undying/ghost/wisp.json",
+				"assets/animation/textures/blueprint/undying/ghost/head.png",
+				"assets/animation/textures/blueprint/undying/ghost/tattered.png",
+				"assets/animation/textures/blueprint/undying/ghost/torn.png",
+				"assets/animation/textures/blueprint/undying/ghost/weathered.png",
+				"assets/animation/textures/blueprint/undying/ghost/whole.png"
+			]
+		},
 		"render:hiding_form": {
 			"coreFiles": ["assets/minecraft/atlases/blocks.json", "pack.mcmeta"],
 			"versionedFiles": [

@@ -1,3 +1,5 @@
+execute if entity @s[tag=cosmetic.disable_cosmetics] run return fail
+
 data remove storage cosmetic:temp selector
 data modify storage cosmetic:temp Recursive set value []
 

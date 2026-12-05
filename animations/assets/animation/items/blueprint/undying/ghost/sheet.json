@@ -1,0 +1,46 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:custom_model_data",
+		"index": 0,
+		"cases": [
+			{
+				"when": "torn",
+				"model": {
+					"type": "minecraft:model",
+					"model": "animation:blueprint/undying/ghost/sheet/sheet/torn",
+					"tints": [
+						{"type": "minecraft:dye", "default": [1, 1, 1]}
+					]
+				}
+			},
+			{
+				"when": "weathered",
+				"model": {
+					"type": "minecraft:model",
+					"model": "animation:blueprint/undying/ghost/sheet/sheet/weathered",
+					"tints": [
+						{"type": "minecraft:dye", "default": [1, 1, 1]}
+					]
+				}
+			},
+			{
+				"when": "tattered",
+				"model": {
+					"type": "minecraft:model",
+					"model": "animation:blueprint/undying/ghost/sheet/sheet/tattered",
+					"tints": [
+						{"type": "minecraft:dye", "default": [1, 1, 1]}
+					]
+				}
+			}
+		],
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "animation:blueprint/undying/ghost/sheet/sheet",
+			"tints": [
+				{"type": "minecraft:dye", "default": [1, 1, 1]}
+			]
+		}
+	}
+}
