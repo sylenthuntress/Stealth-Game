@@ -52,20 +52,6 @@ def get_cosmetic_name(target_id):
         .icon_player("hide_and_squeak:entity/player/cosmetic/runner_skin/field_mouse/head")
         .build())
 
-(AdvancementBuilder("completion:runner/first_to_finish")
-    .translate_title("Hop, Skip, Jump!")
-    .desc(TextBuilder("completion.runner.first_to_finish.desc.1")
-        .color("green")
-        .translate("In a team game, reach the finish line before your teammates.")
-        .build())
-    .parent("completion:runner/root")
-    .build())
-function completion:earn_advancement/runner/first_to_finish:
-    append function_tag event:cross_finish {"values": [(~/)]}
-    execute if score #gamestate gamestate.runners matches 1 run return fail
-    execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
-    advancement grant @s only completion:runner/first_to_finish
-
 # Secret
 (AdvancementBuilder("completion:secret/root")
     .translate_title("Secret")
