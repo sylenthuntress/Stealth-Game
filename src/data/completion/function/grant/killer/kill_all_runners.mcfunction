@@ -8,7 +8,7 @@ execute unless entity @s[scores={game.player.team_id=2}] run return fail
 
 advancement grant @s only (AdvancementBuilder("completion:killer/kill_all_runners")
     .translate_title("Ruthless")
-    .icon_item("minecraft:stone_axe")
+    .icon_item("minecraft:iron_axe")
     .desc(TextBuilder("completion.killer.kill_twice.desc.1")
         .color("green")
         .translate("Achieve a **Merciless Victory**; in a round with 3+ runners, finish with none left alive.")
