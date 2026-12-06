@@ -30,3 +30,6 @@ execute as @a[tag=game.playing] at @s run function game:round/start_moving:
 
 # Announce round start
 function skill:announcement/announce_skills
+
+# Play event
+function event:round/start

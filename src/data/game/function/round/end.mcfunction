@@ -33,3 +33,6 @@ data remove storage skill:data RunnerSkill
 data remove storage skill:data KillerSkill
 data remove storage skill:data Weapon
 data remove storage skill:data Selection.RoundSelections
+
+# Play event
+function event:round/end
