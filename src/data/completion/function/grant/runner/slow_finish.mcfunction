@@ -14,7 +14,7 @@ advancement grant @s only (AdvancementBuilder("completion:runner/slow_finish")
         .translate("In a team game, reach the finish line before your teammates.")
         .build())
     .show_toast()
-    .parent("completion:runner/root")
+    .parent("completion:runner/cross_finish")
     .build())
 
 function completion:internal/runner/slow_finish/claim_band:
