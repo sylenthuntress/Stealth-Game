@@ -6,7 +6,7 @@ append function_tag event:on_kill {"values": [(~/)]}
 
 advancement grant @s only (AdvancementBuilder("completion:killer/kill_runner")
     .translate_title("Bug Squasher")
-    .icon_item("minecraft:gold_nugget")
+    .icon_item("minecraft:wooden_sword")
     .desc(TextBuilder("completion.killer.kill_twice.desc.1")
         .color("green")
         .translate("Kill a runner for the first time.")
@@ -28,7 +28,7 @@ def make_milestone(goal, milestone):
 
 make_milestone(5, (AdvancementBuilder("completion:killer/kill_runner/milestone_1")
     .translate_title("Exterminator")
-    .icon_item("minecraft:gold_ingot")
+    .icon_item("minecraft:stone_sword")
     .desc(TextBuilder("completion.runner.cross_finish.milestone_1.desc.1")
         .color("green")
         .translate("Kill 5 runners.")
@@ -39,7 +39,7 @@ make_milestone(5, (AdvancementBuilder("completion:killer/kill_runner/milestone_1
 
 make_milestone(25, (AdvancementBuilder("completion:killer/kill_runner/milestone_2")
     .translate_title("Task Force")
-    .icon_item("minecraft:gold_block")
+    .icon_item("minecraft:copper_sword")
     .desc(TextBuilder("completion.runner.cross_finish.milestone_2.desc.1")
         .color("green")
         .translate("Kill 25 runners.")
@@ -50,7 +50,7 @@ make_milestone(25, (AdvancementBuilder("completion:killer/kill_runner/milestone_
 
 make_milestone(50, (AdvancementBuilder("completion:killer/kill_runner/milestone_3")
     .translate_title("Of the Hunt")
-    .icon_item("minecraft:netherite_ingot")
+    .icon_item("minecraft:golden_sword")
     .desc(TextBuilder("completion.runner.cross_finish.milestone_3.desc.1")
         .color("green")
         .translate("Kill 50 runners.")
@@ -60,8 +60,8 @@ make_milestone(50, (AdvancementBuilder("completion:killer/kill_runner/milestone_
     .parent("completion:killer/kill_runner/milestone_2")))
 
 make_milestone(100, (AdvancementBuilder("completion:killer/kill_runner/milestone_4")
-    .translate_title("Extinction Event")
-    .icon_item("minecraft:netherite_block")
+    .translate_title("Apex Predator")
+    .icon_item("minecraft:iron_sword")
     .desc(TextBuilder("completion.runner.cross_finish.milestone_4.desc.1")
         .color("green")
         .translate("Kill 100 runners.")
