@@ -14,7 +14,7 @@ class AdvancementBuilder():
         self._show_toast = false
         self._secret = false
         self._announce_to_chat = false
-        self._criteria = {"conditions": {"trigger": "minecraft:impossible"}}
+        self._criteria = {"condition": {"trigger": "minecraft:impossible"}}
         
         adv_function = identifier.replace(":", ":reward/")
         self._rewards = {"function": adv_function}
@@ -84,11 +84,20 @@ class AdvancementBuilder():
         return self
 
     def criteria_always(self):
-        self._criteria = {
-            "conditions": {
+        self._criteria.update({
+            "condition": {
                 "trigger": "minecraft:tick"
             }
-        }
+        })
+        return self
+
+    def criteria(self, *criteria):
+        self._criteria = {}
+        for criterion in criteria:
+            if isinstance(criterion, str):
+                self._criteria.update({criterion:{"trigger":"minecraft:impossible"}})
+            else:
+                self._criteria.update({**criterion})
         return self
 
     def append_to_reward(self, command):
