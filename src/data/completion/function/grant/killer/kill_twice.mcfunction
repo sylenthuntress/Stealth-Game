@@ -13,7 +13,7 @@ advancement grant @s only (AdvancementBuilder("completion:killer/kill_twice")
         .translate("Kill the same runner twice in one round.")
         .build())
     .show_toast()
-    .parent("completion:killer/root")
+    .parent("completion:killer/kill_runner")
     .build())
 
 function completion:internal/killer/kill_twice/on_death:
