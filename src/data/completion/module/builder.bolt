@@ -29,7 +29,7 @@ class AdvancementBuilder():
         self._icon = {"id": "minecraft:player_head", "components": {"profile": {"texture":texture}}}
         return self
 
-    def icon_item(self, id, components):
+    def icon_item(self, id, components = {}):
         self._icon = {"id": id, "components": components}
         return self
 
