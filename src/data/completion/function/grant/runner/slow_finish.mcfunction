@@ -17,10 +17,10 @@ advancement grant @s only (AdvancementBuilder("completion:runner/slow_finish")
     .parent("completion:runner/cross_finish")
     .build())
 
-function completion:internal/runner/slow_finish/claim_band:
+function completion:internal/runner/slow_finish/cross_band:
     ## Flag the player for crossing an unclaimed band
-    append function_tag event:band_claimed {"values": [(~/)]}
-    execute if score @s game.player.band_progression = #gamestate gamestate.band_progression run tag @s add flag.claimed_band 
+    append function_tag event:cross_band {"values": [(~/)]}
+    execute if score @s game.player.band_progression > #gamestate gamestate.band_progression run tag @s add flag.claimed_band 
 
 function completion:internal/runner/slow_finish/clear_flags:
     ## Clear bands on round start/stop
