@@ -2,6 +2,9 @@ from util:builders import TextBuilder
 from menu:dialogs import Dialog, Page
 from enum import Enum
 
+prepend function setup:cosmetics:
+    data remove storage cosmetic:data Registry
+
 class Rarity(Enum):
     name: str
     color: str
