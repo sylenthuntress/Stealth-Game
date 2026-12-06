@@ -1,5 +1,8 @@
 import skill:registry as skill_registry
 
+# Play event
+function event:round/end
+
 # Reset each player
 execute as @a[tag=game.playing] run function game:round/leave_round
 
@@ -33,6 +36,3 @@ data remove storage skill:data RunnerSkill
 data remove storage skill:data KillerSkill
 data remove storage skill:data Weapon
 data remove storage skill:data Selection.RoundSelections
-
-# Play event
-function event:round/end
