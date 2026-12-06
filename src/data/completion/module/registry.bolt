@@ -16,6 +16,7 @@ def get_cosmetic_name(target_id):
 (AdvancementBuilder("completion:lobby/root")
     .criteria_always()
     .translate_title("Lobby")
+    .desc("")
     .icon_item("minecraft:mud_bricks", {})
     .build())
 (AdvancementBuilder("completion:lobby/complete_parkour")
@@ -42,15 +43,17 @@ def get_cosmetic_name(target_id):
 (AdvancementBuilder("completion:hunter/root")
     .criteria_always()
     .translate_title("Hunter")
+    .desc("")
     .icon_item("minecraft:trident", {})
     .build())
 
 # Runner
 (AdvancementBuilder("completion:runner/root")
-        .criteria_always()
-        .translate_title("Runner")
-        .icon_player("hide_and_squeak:entity/player/cosmetic/runner_skin/field_mouse/head")
-        .build())
+    .criteria_always()
+    .translate_title("Runner")
+    .desc("")
+    .icon_player("hide_and_squeak:entity/player/cosmetic/runner_skin/field_mouse/head")
+    .build())
 
 # Secret
 (AdvancementBuilder("completion:secret/root")
