@@ -8,6 +8,7 @@ team join dead
 scoreboard players reset @s skill.runner.medic.revive_uid
 attribute @s minecraft:movement_speed modifier remove game:gameplay/runner/damaged
 attribute @s minecraft:movement_speed modifier remove game:gameplay/movement_penalty/injury
+tag @s add this.killer_target
 
 # Spawn corpse
 execute function game:gameplay/runner/find_ground:
@@ -25,6 +26,7 @@ execute as @a[tag=this.killer] function ./kill_credit:
     function event:on_kill
 points["@a[tag=!this.killer,scores={game.player.team_id=2}]"] + (points["#var"]+5) / 2
 tag @e remove this.killer
+tag @s remove this.killer_target
 
 # Post-death
 function event:on_death
