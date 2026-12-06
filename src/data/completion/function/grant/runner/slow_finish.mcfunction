@@ -13,6 +13,7 @@ advancement grant @s only (AdvancementBuilder("completion:runner/slow_finish")
         .color("green")
         .translate("In a team game, reach the finish line before your teammates.")
         .build())
+    .show_toast()
     .parent("completion:runner/root")
     .build())
 
