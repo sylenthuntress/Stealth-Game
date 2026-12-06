@@ -92,6 +92,7 @@ execute if score @s skill.killer.specter.cooldown matches 1.. run function ./tic
                             }
                         },
                         "custom_data": {
+                            "item.prevent_loss": true,
                             "skill.killer.specter.ability": true,
                             "skill.killer.specter.cooldown": false
                         },

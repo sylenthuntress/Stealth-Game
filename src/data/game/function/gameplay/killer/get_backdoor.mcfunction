@@ -11,7 +11,7 @@ execute unless slots entity @s items:backdoor expand:
             "translate": "item.killer.backdoor.disabled",
             "italic": true
         },
-        custom_data={"item.killer.backdoor": true}
+        custom_data={"item.prevent_loss": true, "item.killer.backdoor": true}
     ]
     unless slots entity @s {type:"minecraft:filtered",slot_source:{type:"minecraft:slot_range",slots:"hotbar.4"},item_filter:{items:"minecraft:air"}} run give @s minecraft:dark_oak_door[
         custom_name={
@@ -19,7 +19,7 @@ execute unless slots entity @s items:backdoor expand:
             "translate": "item.killer.backdoor.disabled",
             "italic": true
         },
-        custom_data={"item.killer.backdoor": true}
+        custom_data={"item.prevent_loss": true, "item.killer.backdoor": true}
     ]
 execute if score #gamestate gamestate.band_progression matches 2.. run item modify entity @s items:backdoor {
     "type": "minecraft:sequence",
@@ -36,6 +36,7 @@ execute if score #gamestate gamestate.band_progression matches 2.. run item modi
                     }
                 },
                 "custom_data": {
+                    "item.prevent_loss": true,
                     "item.killer.backdoor": true
                 }
             }
@@ -90,6 +91,7 @@ execute if score @s game.player.target_band >= #segments segments.elapsed run it
                     }
                 },
                 "custom_data": {
+                    "item.prevent_loss": true,
                     "item.killer.backdoor": true
                 }
             }

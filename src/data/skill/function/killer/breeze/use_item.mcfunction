@@ -34,6 +34,7 @@ execute if score @s skill.killer.breeze.count matches 0 run item modify entity @
             "type": "minecraft:set_components",
             "components": {
                 "minecraft:custom_data": {
+                    "item.prevent_loss": true,
                     "skill.killer.breeze.cooldown": true,
                     "skill.killer.breeze.ability": true
                 },

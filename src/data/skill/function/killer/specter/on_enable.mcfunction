@@ -24,6 +24,7 @@ give @s amethyst_shard[
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.killer.specter.ability: true
     },
     minecraft:item_model="hide_and_squeak:specter"

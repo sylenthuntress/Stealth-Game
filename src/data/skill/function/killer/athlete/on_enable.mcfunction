@@ -24,6 +24,7 @@ give @s feather[
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.killer.athlete.ability: true
     },
     minecraft:item_model="hide_and_squeak:dash"

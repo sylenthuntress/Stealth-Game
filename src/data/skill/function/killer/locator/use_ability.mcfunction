@@ -23,6 +23,7 @@ item modify entity @s {"type":"minecraft:filtered","slot_source":"util:inventory
         "components": {
             "!consumable": {},
             "custom_data": {
+                "item.prevent_loss": true,
                 "skill.killer.locator.ability": true,
                 "skill.killer.locator.locked": true
             },

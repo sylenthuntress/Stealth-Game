@@ -24,6 +24,7 @@ give @s compass[
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.killer.locator.ability: true,
         skill.killer.locator.locked: false
     },

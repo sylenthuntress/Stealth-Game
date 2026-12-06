@@ -25,7 +25,7 @@ unless slots entity @s {type:"minecraft:filtered",slot_source:{type:"minecraft:s
             }
         ]
     },
-    custom_data={"skill.weapon.auto_crossbow.arrow": true}
+    custom_data={"item.prevent_loss": true, "skill.weapon.auto_crossbow.arrow": true}
 ]
 
 if slots entity @s {type:"minecraft:filtered",slot_source:{type:"minecraft:slot_range",slots:"hotbar.8"},item_filter:{items:"minecraft:air"}} run item replace entity @s hotbar.8 with minecraft:arrow[
@@ -41,5 +41,5 @@ if slots entity @s {type:"minecraft:filtered",slot_source:{type:"minecraft:slot_
             }
         ]
     },
-    custom_data={"skill.weapon.auto_crossbow.arrow": true}
+    custom_data={"item.prevent_loss": true, "skill.weapon.auto_crossbow.arrow": true}
 ]

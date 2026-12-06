@@ -29,6 +29,7 @@
           }
         },
         "custom_data": {
+          "item.prevent_loss": true,
           "skill.killer.athlete.ability": true
         },
         "item_model": "hide_and_squeak:dash"

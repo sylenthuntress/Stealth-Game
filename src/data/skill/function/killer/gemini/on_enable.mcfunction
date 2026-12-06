@@ -26,6 +26,7 @@ give @s slime_ball[
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.killer.gemini.ability: true
     },
     item_model="hide_and_squeak:swap_bodies"

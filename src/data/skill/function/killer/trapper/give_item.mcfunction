@@ -32,6 +32,7 @@ give @s tripwire_hook[
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.killer.trapper.ability: true
     }
 ]

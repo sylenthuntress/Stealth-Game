@@ -33,6 +33,7 @@ give @s golden_carrot[
         can_always_eat:true
     },
     custom_data={
+        item.prevent_loss: true,
         skill.runner.jumper.ability: true
     }
 ]

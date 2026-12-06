@@ -27,6 +27,7 @@ execute unless slots entity @s {"type":"minecraft:filtered","slot_source":"util:
     },
     max_stack_size=3,
     custom_data={
+        item.prevent_loss: true,
         skill.killer.breeze.ability: true,
         skill.killer.breeze.cooldown: false
     },
@@ -64,6 +65,7 @@ item modify entity @s {"type":"minecraft:filtered","slot_source":"util:inventory
                             }
                         },
                         "custom_data": {
+                            "item.prevent_loss": true,
                             "skill.killer.breeze.ability": true,
                             "skill.killer.breeze.cooldown": false
                         },

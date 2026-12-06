@@ -40,6 +40,7 @@ execute unless slots entity @s ./ability run function ./give_item:
             sound:{sound_id:""}
         },
         custom_data={
+            item.prevent_loss: true,
             skill.runner.warper.ability: true
         },
         minecraft:item_model="hide_and_squeak:warp"

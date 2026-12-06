@@ -43,6 +43,7 @@
           }
         },
         "custom_data": {
+          "item.prevent_loss": true,
           "skill.runner.alchemist.stagger_flask": true,
           "skill.runner.alchemist.ability": true
         },

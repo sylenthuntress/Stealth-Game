@@ -36,6 +36,7 @@ give @s trident[
         }
     ],
     custom_data={
+        "item.prevent_loss": true,
         "skill.weapon.trident": true
     }
 ]

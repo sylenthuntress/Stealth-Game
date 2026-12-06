@@ -30,6 +30,7 @@ execute on origin expand:
                 "type": "minecraft:set_components",
                 "components": {
                 "minecraft:custom_data": {
+                    "item.prevent_loss": true,
                     "skill.runner.puppeteer.large_puppet": true,
                     "skill.runner.puppeteer.cooldown": true
                 },
@@ -51,6 +52,7 @@ execute on origin expand:
                 "type": "minecraft:set_components",
                 "components": {
                 "minecraft:custom_data": {
+                    "item.prevent_loss": true,
                     "skill.runner.puppeteer.small_puppet": true,
                     "skill.runner.puppeteer.cooldown": true
                 },

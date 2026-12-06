@@ -9,6 +9,7 @@
       "type": "minecraft:set_components",
       "components": {
         "minecraft:custom_data": {
+          "item.prevent_loss": true,
           "skill.killer.athlete.cooldown": true
         },
         "minecraft:item_model": "hide_and_squeak:cooldown",

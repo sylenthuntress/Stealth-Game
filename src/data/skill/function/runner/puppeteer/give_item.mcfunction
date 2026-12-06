@@ -32,6 +32,7 @@ execute unless slots entity @s {"type":"minecraft:filtered","slot_source":"util:
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.runner.puppeteer.ability: true,
         skill.runner.puppeteer.large_puppet: true
     },
@@ -75,6 +76,7 @@ execute unless slots entity @s {"type":"minecraft:filtered","slot_source":"util:
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.runner.puppeteer.ability: true,
         skill.runner.puppeteer.small_puppet: true
     },

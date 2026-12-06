@@ -13,6 +13,7 @@ item modify entity @s items:backdoor {
             "components": {
                 "!consumable": {},
                 "custom_data": {
+                    "item.prevent_loss": true,
                     "item.killer.backdoor": true
                 }
             }

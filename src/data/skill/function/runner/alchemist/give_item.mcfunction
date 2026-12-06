@@ -37,6 +37,7 @@ execute unless slots entity @s skill:runner/alchemist/blinding_flask unless slot
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.runner.alchemist.blinding_flask: true,
         skill.runner.alchemist.ability: true
     },
@@ -77,6 +78,7 @@ execute unless slots entity @s skill:runner/alchemist/stagger_flask unless slots
         sound:{sound_id:""}
     },
     custom_data={
+        item.prevent_loss: true,
         skill.runner.alchemist.stagger_flask: true,
         skill.runner.alchemist.ability: true
     },

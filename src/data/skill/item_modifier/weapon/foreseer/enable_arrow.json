@@ -21,6 +21,7 @@
           ]
         },
         "custom_data": {
+          "item.prevent_loss": true,
           "skill.weapon.foreseer.spectral_arrow": true
         },
         "item_model": "minecraft:spectral_arrow"

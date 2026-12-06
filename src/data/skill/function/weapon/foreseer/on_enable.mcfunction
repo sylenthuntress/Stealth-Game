@@ -26,6 +26,7 @@ give @s bow[
     },
     enchantment_glint_override=false,
     custom_data={
+        "item.prevent_loss": true,
         "skill.weapon.foreseer.spectral_bow": true
     }
 ]
@@ -60,7 +61,10 @@ execute unless slots entity @s skill:weapon/foreseer/spectral_arrow expand:
                 }
             ]
         },
-        custom_data={"skill.weapon.foreseer.spectral_arrow": true}
+        custom_data={
+            "item.prevent_loss": true,
+            "skill.weapon.foreseer.spectral_arrow": true
+        }
     ]
 
 # Cooldowns

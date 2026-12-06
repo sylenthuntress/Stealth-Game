@@ -17,7 +17,10 @@ give @s copper_sword[
             }
         ]
     },
-    custom_data={skill.weapon.dagger:true},
+    custom_data={
+        item.prevent_loss: true,
+        skill.weapon.dagger: true
+    },
     unbreakable={},
     item_model="hide_and_squeak:dagger",
     attack_animation={

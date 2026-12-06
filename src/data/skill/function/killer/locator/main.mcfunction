@@ -88,6 +88,7 @@ execute function ./tick_tracking:
                         "sound":{"sound_id":""}
                     },
                     "custom_data": {
+                        "item.prevent_loss": true,
                         "skill.killer.locator.ability": true,
                         "skill.killer.locator.locked": false
                     },
@@ -168,6 +169,7 @@ execute unless score @s skill.killer.locator.tracking_timer matches 0.. if score
                     "components": {
                         "!consumable": {},
                         "custom_data": {
+                            "item.prevent_loss": true,
                             "skill.killer.locator.ability": true,
                             "skill.killer.locator.locked": false,
                             "skill.killer.locator.cooldown": true
@@ -208,6 +210,7 @@ execute unless score @s skill.killer.locator.tracking_timer matches 0.. if score
                         "sound":{"sound_id":""}
                     },
                     "custom_data": {
+                        "item.prevent_loss": true,
                         "skill.killer.locator.ability": true,
                         "skill.killer.locator.locked": false,
                         "skill.killer.locator.cooldown": false

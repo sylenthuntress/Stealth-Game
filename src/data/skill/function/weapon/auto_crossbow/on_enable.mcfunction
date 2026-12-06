@@ -20,6 +20,7 @@ give @s crossbow[
     unbreakable={},
     enchantment_glint_override=false,
     custom_data={
+        "item.prevent_loss": true,
         "skill.weapon.auto_crossbow": true
     }
 ]

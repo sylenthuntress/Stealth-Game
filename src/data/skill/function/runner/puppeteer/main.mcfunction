@@ -196,6 +196,7 @@ execute if score @s skill.runner.puppeteer.cooldown matches 1.. run function ~/t
                             }
                         },
                         "custom_data": {
+                            "item.prevent_loss": true,
                             "skill.runner.puppeteer.ability": true,
                             "skill.runner.puppeteer.large_puppet": true,
                             "skill.runner.puppeteer.cooldown": false
@@ -252,6 +253,7 @@ execute if score @s skill.runner.puppeteer.cooldown matches 1.. run function ~/t
                             }
                         },
                         "custom_data": {
+                            "item.prevent_loss": true,
                             "skill.runner.puppeteer.ability": true,
                             "skill.runner.puppeteer.small_puppet": true,
                             "skill.runner.puppeteer.cooldown": false

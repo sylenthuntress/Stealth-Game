@@ -30,6 +30,7 @@ item modify entity @s {"type":"minecraft:filtered","slot_source":"util:inventory
             "type": "minecraft:set_components",
             "components": {
             "minecraft:custom_data": {
+                "item.prevent_loss": true,
                 "skill.killer.specter.cooldown": true
             },
             "minecraft:item_model": "hide_and_squeak:cooldown",
