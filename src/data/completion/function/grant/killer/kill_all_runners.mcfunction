@@ -4,6 +4,7 @@ from cosmetic:registry import cosmetics
 
 append function_tag event:round/on_end {"values": [(~/)]}
 execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
+execute unless score #gamestate gamestate.runners matches 3.. run return fail
 execute unless entity @s[scores={game.player.team_id=2}] run return fail
 
 advancement grant @s only (AdvancementBuilder("completion:killer/kill_all_runners")
