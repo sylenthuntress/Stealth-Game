@@ -40,9 +40,9 @@ def get_cosmetic_name(target_id):
 
 # Hunter
 
-(AdvancementBuilder("completion:hunter/root")
+(AdvancementBuilder("completion:killer/root")
     .criteria_always()
-    .translate_title("Hunter")
+    .translate_title("Killer")
     .desc("")
     .icon_item("minecraft:trident", {})
     .build())
