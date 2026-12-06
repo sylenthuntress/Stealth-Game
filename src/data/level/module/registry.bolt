@@ -108,12 +108,16 @@ class PieceBuilder():
         }
         append function setup:level:
             data modify storage level:data Registry append value nbt
-
             weight_location = f"RegistryWeight.'{self._type}'"
-            data modify storage level:data (weight_location) set compute default integer {"type":"minecraft:add","inputs":[{"type":"minecraft:storage","storage":"level:data","path":(weight_location)},{"type":"minecraft:storage","storage":"level:data","path":"Registry[-1].probability.weight"}]}
+            data modify storage level:data (weight_location) set compute bolt integer (
+                storage level:data (weight_location) + storage level:data Registry[-1].probability.weight
+            )
                 
         piece = Piece(nbt)
         return piece
+function setup:level:
+    data remove storage level:data Registry
+    data remove storage level:data RegistryWeight
 
 def segment(name):
     name = "level:segment/" + name
