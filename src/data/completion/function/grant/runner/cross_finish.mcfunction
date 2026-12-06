@@ -34,7 +34,7 @@ make_milestone(5, (AdvancementBuilder("completion:runner/cross_finish/milestone_
         .translate("Reach the finish line 5 times.")
         .build())
     .show_toast()
-    .frame("challenge")
+    .frame("goal")
     .parent("completion:runner/cross_finish")))
 
 make_milestone(25, (AdvancementBuilder("completion:runner/cross_finish/milestone_2")
@@ -45,7 +45,7 @@ make_milestone(25, (AdvancementBuilder("completion:runner/cross_finish/milestone
         .translate("Reach the finish line 25 times.")
         .build())
     .show_toast()
-    .frame("challenge")
+    .frame("goal")
     .parent("completion:runner/cross_finish/milestone_1")))
 
 make_milestone(50, (AdvancementBuilder("completion:runner/cross_finish/milestone_3")

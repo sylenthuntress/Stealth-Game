@@ -34,7 +34,7 @@ make_milestone(5, (AdvancementBuilder("completion:killer/kill_runner/milestone_1
         .translate("Kill 5 runners.")
         .build())
     .show_toast()
-    .frame("challenge")
+    .frame("goal")
     .parent("completion:killer/kill_runner")))
 
 make_milestone(25, (AdvancementBuilder("completion:killer/kill_runner/milestone_2")
@@ -45,7 +45,7 @@ make_milestone(25, (AdvancementBuilder("completion:killer/kill_runner/milestone_
         .translate("Kill 25 runners.")
         .build())
     .show_toast()
-    .frame("challenge")
+    .frame("goal")
     .parent("completion:killer/kill_runner/milestone_1")))
 
 make_milestone(50, (AdvancementBuilder("completion:killer/kill_runner/milestone_3")
