@@ -14,6 +14,7 @@ advancement grant @s only (AdvancementBuilder("completion:killer/kill_all_runner
         .translate("Achieve a **Merciless Victory**; in a round with 3+ runners, finish with none left alive.")
         .build())
     .show_toast()
+    .frame("challenge")
     .parent("completion:killer/kill_runner")
     .build())
 
