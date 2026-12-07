@@ -1,3 +1,5 @@
+import re
+
 class TextBuilder:
     ## This becomes "text", or the translation key if using translate()
     def __init__(self, string):
@@ -29,8 +31,58 @@ class TextBuilder:
     def translated(self):
         self._translate = true
         return self
+
+    def _color_code(translation, color): 
+        color = color.lower()
+        if color == "black":
+            translation = "§0" + translation.replace("§r", "§r§0")
+        elif color == "dark_blue":
+            translation = "§1" + translation.replace("§r", "§r§1")
+        elif color == "dark_green":
+            translation = "§2" + translation.replace("§r", "§r§2")
+        elif color == "dark_aqua":
+            translation = "§3" + translation.replace("§r", "§r§3")
+        elif color == "dark_red":
+            translation = "§4" + translation.replace("§r", "§r§4")
+        elif color == "dark_purple":
+            translation = "§5" + translation.replace("§r", "§r§5")
+        elif color == "gold":
+            translation = "§6" + translation.replace("§r", "§r§6")
+        elif color == "gray":
+            translation = "§7" + translation.replace("§r", "§r§7")
+        elif color == "dark_gray":
+            translation = "§8" + translation.replace("§r", "§r§8")
+        elif color == "blue":
+            translation = "§9" + translation.replace("§r", "§r§9")
+        elif color == "green":
+            translation = "§a" + translation.replace("§r", "§r§a")
+        elif color == "aqua":
+            translation = "§b" + translation.replace("§r", "§r§b")
+        elif color == "red":
+            translation = "§c" + translation.replace("§r", "§r§c")
+        elif color == "light_purple":
+            translation = "§d" + translation.replace("§r", "§r§d")
+        elif color == "yellow":
+            translation = "§e" + translation.replace("§r", "§r§e")
+        elif color == "white":
+            translation = "§f" + translation.replace("§r", "§r§f")
+        return translation
     
-    def translate(self, translation):
+    def translate(self, translation, color = ""):
+        ## Support readable symbols for formatting
+        translation = re.sub(r'(\*\*)(.*)(\*\*)', r'§l\g<2>§r', translation) ### Bold text
+        translation = re.sub(r'(\_)(.*)(\_)', r'§o\g<2>§r', translation) ### Italic text
+        translation = re.sub(r'(\_\_)(.*)(\_\_)', r'§n\g<2>§r', translation) ### Underlined text
+        translation = re.sub(r'(\~\~)(.*)(\~\~)', r'§m\g<2>§r', translation) ### Stikethrough text
+        translation = re.sub(r'(\|\|)(.*)(\|\|)', r'§k\g<2>§r', translation) ### Obfuscated text
+        translation = re.sub(r'(§[^r])([^\s]*)(\s+)([^\s]*§r)', r'§r\g<1>\g<2>§r \g<1>\g<4>', translation) ### Replace spaces with formatting code refreshes, to get around a Minecraft bug with newlines
+        if re.search(r'§[g-r]', translation):
+            ## Add color codes to string if formatting codes are used (bug workaround)
+            if color:
+                translation = TextBuilder._color_code(translation, color)
+            elif self._color:
+                translation = TextBuilder._color_code(translation, self._color)
+
         translation = {self._string: translation}
         merge language hide_and_squeak:en_us {**translation}
         return self.translated()
