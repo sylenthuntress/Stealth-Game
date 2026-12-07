@@ -1,5 +1,8 @@
 from bolt_expressions import Scoreboard
 
+# Play event
+function event:game/end
+
 # Set variables
 scoreboard objectives remove var.players
 execute if score #gamestate gamestate.round_active matches 1 run function game:round/end # End current round if present
@@ -53,6 +56,10 @@ execute if entity @a[tag=game.playing,tag=!game.winner,scores={game.player.point
     tag @a remove this.selected
     execute if entity @a[tag=game.playing,tag=!game.winner,scores={game.player.points=1..}] run function ~/
     del points
+# Fire event
+execute as @a[tag=game.winner] run function event:game/winner
+
+# Reset variables
 tellraw @a[tag=game.viewing] {"text":"=======================","color":"gold","bold":true}
 scoreboard objectives setdisplay sidebar.team.gray
 scoreboard objectives setdisplay sidebar.team.gold

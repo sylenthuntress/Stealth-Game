@@ -1,4 +1,8 @@
 import util:coordinates as coords
+
+# Play event
+function event:game/start
+
 # Set variables
 scoreboard players set #gamestate gamestate.game_active 1
 scoreboard players set #gamestate gamestate.generating 0

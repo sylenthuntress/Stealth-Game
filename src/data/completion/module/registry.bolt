@@ -12,6 +12,14 @@ def get_cosmetic_name(target_id):
             break
     return name
 
+# General
+(AdvancementBuilder("completion:general/root")
+    .criteria_always()
+    .translate_title("Hide & Squeak")
+    .desc("")
+    .icon_player("hide_and_squeak:entity/player/cosmetic/runner_skin/field_mouse/head")
+    .build())
+
 # Lobby
 (AdvancementBuilder("completion:lobby/root")
     .criteria_always()
