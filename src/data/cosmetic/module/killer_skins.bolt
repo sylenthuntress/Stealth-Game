@@ -41,17 +41,6 @@ def killer_skin(name):
     name = "cosmetic.killer_skin." + name
     return CosmeticsBuilder(name, "cosmetic:killer/skin")
 
-(killer_skin("hunter")
-    .translate_title("Hunter")
-    .custom_icon("minecraft:item/stick", "minecraft:items")
-    .rarity(Rarity.COMMON)
-    .default()
-    .desc(TextBuilder("cosmetic.killer_skin.hunter.desc")
-        .translate("LOREM IPSUM DOLOR")
-        .color("gray")
-        .italic()
-        .build())
-    .build())
 (killer_skin("warden")
     .translate_title("Warden")
     .custom_icon("minecraft:item/warden_spawn_egg", "minecraft:items")
