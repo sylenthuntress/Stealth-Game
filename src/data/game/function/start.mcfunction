@@ -1,7 +1,7 @@
 import util:coordinates as coords
 
 # Play event
-function event:game/start
+execute as @a run function event:game/start
 
 # Set variables
 scoreboard players set #gamestate gamestate.game_active 1

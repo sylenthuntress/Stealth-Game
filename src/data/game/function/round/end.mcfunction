@@ -1,7 +1,7 @@
 import skill:registry as skill_registry
 
 # Play event
-function event:round/end
+execute as @a run function event:round/end
 
 # Reset each player
 execute as @a[tag=game.playing] run function game:round/leave_round

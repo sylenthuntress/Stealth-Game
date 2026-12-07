@@ -1,7 +1,7 @@
 from bolt_expressions import Scoreboard
 
 # Play event
-function event:game/end
+execute as @a run function event:game/end
 
 # Set variables
 scoreboard objectives remove var.players
