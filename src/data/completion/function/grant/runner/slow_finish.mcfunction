@@ -4,7 +4,7 @@ from cosmetic:registry import cosmetics
 
 append function_tag event:cross_finish {"values": [(~/)]}
 execute if entity @s[tag=flag.claimed_band] run return fail # Fail if the player crossed any unclaimed bands
-execute if score #gamestate gamestate.crossed_finish matches 1 run return fail # Fail if the finish line was unclaimed
+execute unless score #gamestate gamestate.crossed_finish matches 1 run return fail # Fail if the finish line was unclaimed
 
 advancement grant @s only (AdvancementBuilder("completion:runner/slow_finish")
     .translate_title("Slow & Steady")
