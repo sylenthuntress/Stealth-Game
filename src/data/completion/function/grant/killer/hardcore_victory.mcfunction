@@ -2,7 +2,7 @@ from util:builders import TextBuilder
 from completion:builder import AdvancementBuilder
 from cosmetic:registry import cosmetics
 
-append function_tag event:round/on_end {"values": [(~/)]}
+append function_tag event:round/end {"values": [(~/)]}
 ## Detect a Merciless Victory
 execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
 execute unless score #gamestate gamestate.runners matches 3.. run return fail
