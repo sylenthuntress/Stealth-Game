@@ -14,6 +14,7 @@ advancement grant @s only (AdvancementBuilder("completion:killer/kill_twice")
         .build())
     .show_toast()
     .parent("completion:killer/kill_runner")
+    .persistent()
     .build())
 
 function completion:internal/killer/kill_twice/on_death:

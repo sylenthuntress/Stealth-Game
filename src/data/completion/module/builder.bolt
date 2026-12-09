@@ -128,3 +128,15 @@ class AdvancementBuilder():
         advancement self._identifier: advancement
 
         return self._identifier
+
+def make_milestone(goal, milestone):
+    criteria = []
+    for n in range(1, goal+1):
+        criteria.append(f"progress_{n}")
+    milestone = milestone.criteria(*criteria).build()
+
+    for n in reversed(range(2, goal+1)):
+        execute unless entity @s[advancements={milestone={f"progress_{n-1}"=false}}] run advancement grant @s only milestone f"progress_{n}"
+        execute unless entity @s[advancements={milestone={f"progress_{n-1}"=false}}] run function player:advancement {id: (f"{milestone} progress_{n}")}
+    advancement grant @s only milestone progress_1
+    function player:advancement_criterion {"id": (milestone), name: (milestone.replace("/", ".").replace(":", ".")), desc: (milestone.replace("/", ".").replace(":", ".")+".desc"), "criterion": "milestone_1"}

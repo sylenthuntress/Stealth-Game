@@ -15,4 +15,5 @@ advancement grant @s only (AdvancementBuilder("completion:runner/first_to_finish
         .build())
     .show_toast()
     .parent("completion:runner/cross_finish")
+    .persistent()
     .build())

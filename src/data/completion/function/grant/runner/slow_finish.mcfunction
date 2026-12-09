@@ -15,6 +15,7 @@ advancement grant @s only (AdvancementBuilder("completion:runner/slow_finish")
         .build())
     .show_toast()
     .parent("completion:runner/cross_finish")
+    .persistent()
     .build())
 
 function completion:internal/runner/slow_finish/cross_band:

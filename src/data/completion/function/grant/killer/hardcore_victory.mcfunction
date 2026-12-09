@@ -1,5 +1,5 @@
 from util:builders import TextBuilder
-from completion:builder import AdvancementBuilder
+from completion:builder import AdvancementBuilder, make_milestone
 from cosmetic:registry import cosmetics
 
 append function_tag event:round/end {"values": [(~/)]}
@@ -22,17 +22,8 @@ advancement grant @s only (AdvancementBuilder("completion:killer/hardcore_victor
     .show_toast()
     .frame("challenge")
     .parent("completion:killer/kill_all_runners")
+    .persistent()
     .build())
-
-def make_milestone(goal, milestone):
-    criteria = []
-    for n in range(1, goal+1):
-        criteria.append(f"progress_{n}")
-    milestone = milestone.criteria(*criteria).build()
-
-    for n in reversed(range(2, goal+1)):
-        execute unless entity @s[advancements={milestone={f"progress_{n-1}"=false}}] run advancement grant @s only milestone f"progress_{n}"
-    advancement grant @s only milestone progress_1
 
 make_milestone(7, (AdvancementBuilder("completion:killer/hardcore_victory/milestone_1")
     .translate_title("Good Craftsman")

@@ -1,5 +1,5 @@
 from util:builders import TextBuilder
-from completion:builder import AdvancementBuilder
+from completion:builder import AdvancementBuilder, make_milestone
 from cosmetic:registry import cosmetics
 
 append function_tag event:round/end {"values": [(~/)]}
@@ -17,6 +17,7 @@ advancement grant @s only (AdvancementBuilder("completion:killer/kill_all_runner
     .show_toast()
     .frame("challenge")
     .parent("completion:killer/kill_runner")
+    .persistent()
     .build())
 
 def make_milestone(goal, milestone):
@@ -27,7 +28,9 @@ def make_milestone(goal, milestone):
 
     for n in reversed(range(2, goal+1)):
         execute unless entity @s[advancements={milestone={f"progress_{n-1}"=false}}] run advancement grant @s only milestone f"progress_{n}"
+        execute unless entity @s[advancements={milestone={f"progress_{n-1}"=false}}] run function player:advancement {id: (f"{milestone} progress_{n}")}
     advancement grant @s only milestone progress_1
+    function player:advancement_criterion {"id": (milestone), "criterion": "milestone_1"}
 
 make_milestone(5, (AdvancementBuilder("completion:killer/kill_all_runners/milestone_1")
     .translate_title("No Mercy")

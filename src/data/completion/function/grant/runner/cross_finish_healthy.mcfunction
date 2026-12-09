@@ -14,6 +14,7 @@ advancement grant @s only (AdvancementBuilder("completion:runner/cross_finish_he
         .build())
     .show_toast()
     .parent("completion:runner/cross_finish")
+    .persistent()
     .build())
 
 function completion:internal/runner/cross_finish_healthy/on_damage:
