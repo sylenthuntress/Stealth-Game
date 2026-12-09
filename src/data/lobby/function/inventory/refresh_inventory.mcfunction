@@ -29,7 +29,7 @@ item replace entity @s hotbar.1 with minecraft:book[
     },
     max_stack_size=1
 ]
-item replace entity @s hotbar.7 with minecraft:leather_helmet[
+item replace entity @s hotbar.5 with minecraft:leather_helmet[
     custom_name={
         "color": "#9e6ea7",
         "translate": "lobby.cosmetics",
@@ -48,7 +48,7 @@ item replace entity @s hotbar.7 with minecraft:leather_helmet[
 ]
 
 execute unless score #gamestate gamestate.game_active matches 1 expand:
-    item fill entity @s[scores={lobby.ready=1}] util:mid_hotbar with lime_stained_glass_pane[
+    item replace entity @s[scores={lobby.ready=1}] hotbar.4 with lime_stained_glass_pane[
         custom_name={
             "color": "#4dca46",
             "translate": "lobby.ready_button.ready",
@@ -66,7 +66,7 @@ execute unless score #gamestate gamestate.game_active matches 1 expand:
         max_stack_size=1,
         minecraft:item_model="hide_and_squeak:ready"
     ]
-    item fill entity @s[scores={lobby.ready=0}] util:mid_hotbar with red_stained_glass_pane[
+    item replace entity @s[scores={lobby.ready=0}] hotbar.4 with red_stained_glass_pane[
         custom_name={
             "color": "#ca4646",
             "translate": "lobby.ready_button.not_ready",
@@ -85,7 +85,7 @@ execute unless score #gamestate gamestate.game_active matches 1 expand:
         minecraft:item_model="hide_and_squeak:not_ready"
     ]
 
-execute if score #gamestate gamestate.game_active matches 1 run item fill entity @s util:mid_hotbar with coal[
+execute if score #gamestate gamestate.game_active matches 1 run item fill entity @s hotbar.4 with coal[
     custom_name={
         "color": "#818181",
         "translate": "lobby.join_spectator",
