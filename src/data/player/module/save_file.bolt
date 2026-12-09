@@ -265,7 +265,7 @@ function ~/finish_import:
                     data remove storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].criteria[0]
                     function ~/../
                 ## If advancement entry is unlocked, grant it and add it to playerdata
-                $advancement grant @s only $(id)
+                $advancement grant @s until $(id)
 
             ## Loop function to iterate over next unlock
             data remove storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0]
@@ -450,7 +450,7 @@ Dialog(
     dialog_type = "minecraft:multi_action",
     columns = 1,
     title = (TextBuilder("player.save_file.import.advancements")
-        .translate("Manage Advancements")
+        .translate("Toggle the advancements you wish to import. Note that milestone advancements cannot be disabled, and advancements with enabled children will also be enabled, they will still be granted.")
         .build()),
     body = [
         {
@@ -471,7 +471,12 @@ Dialog(
 
 function ~/import/advancements/get_buttons:
     data modify storage menu:data Current.dialog.advancement set from storage menu:data Current.dialog.Recursive[0]
+    ## Don't display locked advancements
     execute if data storage menu:data Current.dialog.advancement{unlocked:0b} expand:
+        data remove storage menu:data Current.dialog.Recursive[0]
+        execute if data storage menu:data Current.dialog.Recursive[0] run return run function ~/
+    ## Force milestone advancements
+    execute if data storage menu:data Current.dialog.advancement.criteria expand:
         data remove storage menu:data Current.dialog.Recursive[0]
         execute if data storage menu:data Current.dialog.Recursive[0] run return run function ~/
     data modify storage menu:data Current.dialog.actions append value {"label": [{"text": "✔ ", "color": "green"},{}], "action": {"type": "minecraft:run_command"}}
