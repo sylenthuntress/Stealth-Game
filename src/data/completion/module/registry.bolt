@@ -76,7 +76,6 @@ def secret(name):
     return (AdvancementBuilder("completion:secret/" + name)
         .parent("completion:secret/root")
         .append_to_reward("advancement grant @s only completion:secret/root")
-        .persistent()
         .secret())
 
 (secret("find_bumblebee")
@@ -95,6 +94,7 @@ def secret(name):
     .unlock("cosmetic.runner_skin.bumblebee")
     .announce_to_chat()
     .icon_player("hide_and_squeak:entity/player/cosmetic/runner_skin/bumblebee/head")
+    .persistent()
     .build())
 
 (secret("find_sculk")
@@ -113,6 +113,7 @@ def secret(name):
     .announce_to_chat()
     .unlock("cosmetic.killer_skin.warden")
     .icon_item("minecraft:warden_spawn_egg", {})
+    .persistent()
     .build())
 
 (secret("find_wither")
@@ -131,4 +132,5 @@ def secret(name):
     .announce_to_chat()
     .unlock("cosmetic.killer_skin.wither")
     .icon_item("minecraft:wither_skeleton_skull", {})
+    .persistent()
     .build())
