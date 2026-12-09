@@ -20,7 +20,7 @@ Dialog(
     actions = [
         Action(
             label = (TextBuilder("player.save_file.manage")
-                .translate("Manage Save")
+                .translate("Manage Export/Import")
                 .build()),
             action_type = "minecraft:run_command",
             command = f"function {~/manage}",
@@ -112,7 +112,95 @@ function ~/manage:
     effect give @s minecraft:invisibility infinite 255 true
 
     ## Blind player
-    posteffect add @s render:true_blindness 
+    posteffect add @s render:true_blindness
+
+    ## Play FX and send messages
+    playsound minecraft:entity.elder_guardian.curse ui @s ~ ~ ~ 0.1 0.5 0.1
+    tellraw @s (TextBuilder("player.save_file.manage.chat.1")
+        .translate("Save File Exporter")
+        .bold()
+        .color("gold")
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.chat.2")
+        .translate("Transfer save files to keep unlock data, progression, and statistics between each session.")
+        .color("yellow")
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.chat.3")
+        .translate("Instructions:")
+        .bold()
+        .color("yellow")
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.instruction.1")
+        .color("gray")
+        .translate("%s Write whatever, and sign to name it.")
+        .with_text(TextBuilder("1. Save File:")
+            .color("yellow")
+            .bold()
+            .build())
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.instruction.2")
+        .translate("%s %s")
+        .with_text(TextBuilder("2. Export Save:")
+            .color("yellow")
+            .bold()
+            .build())
+        .with_text([
+            (TextBuilder("key.saveToolbarActivator")
+                .color("gray")
+                .translated()
+                .build()),
+            (TextBuilder(" [")
+                .color("dark_gray")
+                .bold()
+                .build()),
+            (TextBuilder("key.saveToolbarActivator")
+                .color("dark_gray")
+                .keybind()
+                .build()),
+            (TextBuilder(" + 1-9")
+                .color("dark_gray")
+                .build()),
+            (TextBuilder("]")
+                .color("dark_gray")
+                .bold()
+                .build())])
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.instruction.3")
+        .color("gray")
+        .translate("%s %s")
+        .with_text(TextBuilder("3. Import Data:")
+            .color("yellow")
+            .bold()
+            .build())
+        .with_text([
+            (TextBuilder("key.loadToolbarActivator")
+                .color("gray")
+                .translated()
+                .build()),
+            (TextBuilder(" [")
+                .color("dark_gray")
+                .bold()
+                .build()),
+            (TextBuilder("key.loadToolbarActivator")
+                .color("dark_gray")
+                .keybind()
+                .build()),
+            (TextBuilder(" + 1-9")
+                .color("dark_gray")
+                .build()),
+            (TextBuilder("]")
+                .color("dark_gray")
+                .bold()
+                .build())])
+        .build())
+    tellraw @s (TextBuilder("player.save_file.manage.instruction.4")
+        .color("gray")
+        .translate("%s Put the save into your offhand. **Finish!**")
+        .with_text(TextBuilder("4. Load Data:")
+            .color("yellow")
+            .bold()
+            .build())
+        .build())
 
 function ~/close:
     dialog clear @s
