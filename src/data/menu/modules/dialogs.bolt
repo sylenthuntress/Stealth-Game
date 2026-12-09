@@ -4,9 +4,12 @@ from typing import Any
 from menu:selection import Selection
 
 prepend function menu:tick/player:
+    execute if score @s menu.action matches 1.. function menu:dialog/trigger_action
     execute if score @s menu.switch_page matches 1.. function menu:dialog/switch_page
     scoreboard players reset @s menu.switch_page
+    scoreboard players reset @s menu.action
     scoreboard players enable @s menu.switch_page
+    scoreboard players enable @s menu.action
     execute if score @s menu.close_page matches 1 run function menu:dialog/close:
         dialog clear @s
         scoreboard players reset @s menu.close_page
@@ -82,6 +85,15 @@ class Dialog(BaseModel):
         append function menu:dialog/close:
             tag @s remove (self.prefix + self.name)
 
+        i = 1
+        for action in self.actions:
+            if not action.command:
+                continue
+            append function menu:dialog/trigger_action:
+                raw f"execute if score @s[tag={self.prefix+self.name}] menu.action matches {i} run {action.command}"
+            action.command = f"trigger menu.action set {i}"
+            i += 1
+
         pagenum = 0
         for page in self.pages:
             pagenum += 1
@@ -98,6 +110,7 @@ class Dialog(BaseModel):
             ))
         append function f"menu:{self.prefix.replace(".", "/")}{self.name}":
             raw f"scoreboard players enable @s menu.selection"
+            raw f"scoreboard players enable @s menu.action"
             raw f"scoreboard players reset @s menu.close_page"
             raw f"scoreboard players enable @s menu.close_page"
             raw f"tag @s add {self.prefix}{self.name}"
