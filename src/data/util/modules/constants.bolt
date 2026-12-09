@@ -1,1 +1,13 @@
 axes = ["north", "east", "south", "west"]
+
+class Version():
+    major = 0
+    minor = 0
+    patch = 1
+    suffix = "b3"
+
+    def formatted():
+        return f"v{Version.major}.{Version.minor}.{Version.patch}-{Version.suffix}"
+
+    def literal():
+        return {"major": Version.major, "minor": Version.minor, "patch": Version.patch, "suffix": Version.suffix}
