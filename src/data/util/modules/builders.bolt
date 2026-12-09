@@ -4,6 +4,7 @@ class TextBuilder:
     ## This becomes "text", or the translation key if using translate()
     def __init__(self, string):
         self._string = string
+        self._nbt = {}
         self._bold = false
         self._italic = false
         self._underlined = false
@@ -11,6 +12,7 @@ class TextBuilder:
         self._with = []
         self._hover_event = {}
         self._translate = false
+        self._keybind = false
 
     def color(self, color: str):
         self._color = color
@@ -35,46 +37,46 @@ class TextBuilder:
     def _color_code(translation, color): 
         color = color.lower()
         if color == "black":
-            translation = "§0" + translation.replace("§r", "§r§0")
+            translation = "§0" + translation.replace("§r", "§r§0").replace("%s", "%s§0")
         elif color == "dark_blue":
-            translation = "§1" + translation.replace("§r", "§r§1")
+            translation = "§1" + translation.replace("§r", "§r§1").replace("%s", "%s§1")
         elif color == "dark_green":
-            translation = "§2" + translation.replace("§r", "§r§2")
+            translation = "§2" + translation.replace("§r", "§r§2").replace("%s", "%s§2")
         elif color == "dark_aqua":
-            translation = "§3" + translation.replace("§r", "§r§3")
+            translation = "§3" + translation.replace("§r", "§r§3").replace("%s", "%s§3")
         elif color == "dark_red":
-            translation = "§4" + translation.replace("§r", "§r§4")
+            translation = "§4" + translation.replace("§r", "§r§4").replace("%s", "%s§4")
         elif color == "dark_purple":
-            translation = "§5" + translation.replace("§r", "§r§5")
+            translation = "§5" + translation.replace("§r", "§r§5").replace("%s", "%s§5")
         elif color == "gold":
-            translation = "§6" + translation.replace("§r", "§r§6")
+            translation = "§6" + translation.replace("§r", "§r§6").replace("%s", "%s§6")
         elif color == "gray":
-            translation = "§7" + translation.replace("§r", "§r§7")
+            translation = "§7" + translation.replace("§r", "§r§7").replace("%s", "%s§7")
         elif color == "dark_gray":
-            translation = "§8" + translation.replace("§r", "§r§8")
+            translation = "§8" + translation.replace("§r", "§r§8").replace("%s", "%s§8")
         elif color == "blue":
-            translation = "§9" + translation.replace("§r", "§r§9")
+            translation = "§9" + translation.replace("§r", "§r§9").replace("%s", "%s§9")
         elif color == "green":
-            translation = "§a" + translation.replace("§r", "§r§a")
+            translation = "§a" + translation.replace("§r", "§r§a").replace("%s", "%s§a")
         elif color == "aqua":
-            translation = "§b" + translation.replace("§r", "§r§b")
+            translation = "§b" + translation.replace("§r", "§r§b").replace("%s", "%s§b")
         elif color == "red":
-            translation = "§c" + translation.replace("§r", "§r§c")
+            translation = "§c" + translation.replace("§r", "§r§c").replace("%s", "%s§c")
         elif color == "light_purple":
-            translation = "§d" + translation.replace("§r", "§r§d")
+            translation = "§d" + translation.replace("§r", "§r§d").replace("%s", "%s§d")
         elif color == "yellow":
-            translation = "§e" + translation.replace("§r", "§r§e")
+            translation = "§e" + translation.replace("§r", "§r§e").replace("%s", "%s§e")
         elif color == "white":
-            translation = "§f" + translation.replace("§r", "§r§f")
+            translation = "§f" + translation.replace("§r", "§r§f").replace("%s", "%s§f")
         return translation
     
     def translate(self, translation, color = ""):
         ## Support readable symbols for formatting
-        translation = re.sub(r'(\*\*)(.*)(\*\*)', r'§l\g<2>§r', translation) ### Bold text
-        translation = re.sub(r'(\_)(.*)(\_)', r'§o\g<2>§r', translation) ### Italic text
-        translation = re.sub(r'(\_\_)(.*)(\_\_)', r'§n\g<2>§r', translation) ### Underlined text
-        translation = re.sub(r'(\~\~)(.*)(\~\~)', r'§m\g<2>§r', translation) ### Stikethrough text
-        translation = re.sub(r'(\|\|)(.*)(\|\|)', r'§k\g<2>§r', translation) ### Obfuscated text
+        translation = re.sub(r'(\*\*)([^*]*)(\*\*)', r'§l\g<2>§r', translation) ### Bold text
+        translation = re.sub(r'(\_)([^_]*)(\_)', r'§o\g<2>§r', translation) ### Italic text
+        translation = re.sub(r'(\_\_)([^_]*)(\_\_)', r'§n\g<2>§r', translation) ### Underlined text
+        translation = re.sub(r'(\~\~)([^~]*)(\~\~)', r'§m\g<2>§r', translation) ### Stikethrough text
+        translation = re.sub(r'(\|\|)([^|]*)(\|\|)', r'§k\g<2>§r', translation) ### Obfuscated text
         translation = re.sub(r'(§[^r])([^\s]*)(\s+)([^\s]*§r)', r'§r\g<1>\g<2>§r \g<1>\g<4>', translation) ### Replace spaces with formatting code refreshes, to get around a Minecraft bug with newlines
         if re.search(r'§[g-r]', translation):
             ## Add color codes to string if formatting codes are used (bug workaround)
@@ -91,6 +93,14 @@ class TextBuilder:
         self._with.append(text)
         return self
 
+    def nbt(self, path, interpret = True):
+        self._nbt = {"storage": self._string, "path": path, "interpret": interpret}
+        return self
+
+    def keybind(self):
+        self._keybind = true
+        return self
+
     def hover_text(self, *text):
         self._hover_event = {"action": "show_text", "value": text}
 
@@ -98,6 +108,8 @@ class TextBuilder:
         string = {"text": self._string}
         if self._translate:
             string = {"translate": self._string}
+        elif self._keybind:
+            string = {"keybind": self._string}
 
         text = {
             **string,
@@ -107,6 +119,9 @@ class TextBuilder:
             "underlined": self._underlined,
             "with": self._with
         }
+
+        if self._nbt:
+            text.update({"nbt": self._nbt})
 
         if self._hover_event:
             text.update({"hover_event": self._hover_event})
