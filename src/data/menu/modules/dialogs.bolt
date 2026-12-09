@@ -45,6 +45,7 @@ class Dialog(BaseModel):
     actions: list[Action] = []
     pages: list[Page] = []
     exit_action: dict = {"label": {"translate": "menu.dialog.close", "color": "green"}, "action": {"type": "minecraft:run_command", "command": "trigger menu.close_page set 1"}}
+    dialog_post_init: list[str] = []
 
     @field_validator('prefix', mode='after')
     @classmethod
@@ -108,4 +109,7 @@ class Dialog(BaseModel):
                 if isinstance(action.tooltip, str):
                     action.tooltip = f"'{action.tooltip}'"
                 raw f"data modify storage menu:data Current.dialog.actions insert {action.index} value {{'label': {action.label}, 'tooltip': {action.tooltip}, 'width': {action.width},'action': {{'type': 'minecraft:run_command', 'command': '{action.command}'}}}}"
+            for command in self.dialog_post_init:
+                raw command
+            
             raw f"function util:show_dialog with storage menu:data Current"
