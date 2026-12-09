@@ -25,15 +25,6 @@ Dialog(
             action_type = "minecraft:run_command",
             command = f"function {~/manage}",
             index = 0
-        ),
-        Action(
-            label = (TextBuilder("player.save_file.reset")
-                .translate("Reset Current Save")
-                .color("dark_red")
-                .build()),
-            action_type = "minecraft:run_command",
-            command = f"function {~/reset}",
-            index = -1
         )
     ]
 )
