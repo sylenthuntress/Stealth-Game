@@ -322,13 +322,13 @@ Dialog(
     prefix = "save_file.",
     columns = 1,
     title = (TextBuilder("player.save_file.import")
-        .translate("Finish Importing")
+        .translate("Save File Importer")
         .build()),
     body = [
         {
             "type": "minecraft:plain_message",
             "contents": (TextBuilder("save_file.import.desc.1")
-                .translate("Save file detected.")
+                .translate("Save file detected. Use this menu to read and manage the save data before merging it.")
                 .color("gray")
                 .build())
         },
@@ -352,11 +352,14 @@ Dialog(
     actions = [
         Action(
             label = (TextBuilder("player.save_file.import.finish")
-                .translate("Finish Importing")
+                .color("green")
+                .translate("Import Save")
+                .bold()
                 .build()),
             action_type = "minecraft:run_command",
             command = f"function {~/finish_import}",
-            index = 0
+            index = 0,
+            width = 200
         )
     ],
     pages = [
@@ -366,7 +369,7 @@ Dialog(
             label = (TextBuilder("player.save_file.import.unlocks")
                 .translated()
                 .build()),
-            index = 0
+            index = 1
         ),
         Page(
             name = "advancements",
@@ -376,7 +379,14 @@ Dialog(
                 .build()),
             index = 1
         )
-    ]
+    ],
+    exit_action = {
+        "label": (TextBuilder("player.save_file.import.cancel")
+            .color("red")
+            .bold()
+            .translate("Cancel Import")
+            .build()), 
+        "action": {"type": "minecraft:run_command", "command": "trigger menu.close_page set 1"}}
 )
 
 # Manage Unlocks
