@@ -35,6 +35,7 @@ class Page(BaseModel):
 class Dialog(BaseModel): 
     name: str
     prefix: str = "dialog."
+    dialog_type: str = "minecraft:notice"
     title: Any = {
         "translate": "menu.dialog",
         "fallback": "Missing Title"
@@ -54,7 +55,7 @@ class Dialog(BaseModel):
 
     def make_dialog(self):
         base_dialog = {
-            "type": "minecraft:multi_action",
+            "type": self.dialog_type,
             "title": self.title,
             "body": self.body,
             "inputs": [],
@@ -64,9 +65,9 @@ class Dialog(BaseModel):
             "exit_action": self.exit_action,
             "columns": self.columns
         }
-        if not self.actions and not self.selection:
+        if self.dialog_type == "minecraft:notice" and (self.actions or self.selection):
             base_dialog.update({"action": base_dialog.get("exit_action")})
-            base_dialog.update({"type": "minecraft:notice"})
+            base_dialog.update({"type": "minecraft:multi_action"})
         return base_dialog
 
     def return_page(self, name):
