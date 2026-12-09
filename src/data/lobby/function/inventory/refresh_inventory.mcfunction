@@ -47,7 +47,7 @@ item replace entity @s hotbar.7 with minecraft:leather_helmet[
     max_stack_size=1
 ]
 
-execute if score #gamestate gamestate.game_active matches 0 expand:
+execute unless score #gamestate gamestate.game_active matches 1 expand:
     item fill entity @s[scores={lobby.ready=1}] util:mid_hotbar with lime_stained_glass_pane[
         custom_name={
             "color": "#4dca46",
