@@ -29,6 +29,25 @@ item replace entity @s hotbar.1 with minecraft:book[
     },
     max_stack_size=1
 ]
+
+item replace entity @s hotbar.7 with minecraft:ender_chest[
+    custom_name={
+        "color": "#372665",
+        "translate": "lobby.save_file",
+        "italic": false
+    },
+    consumable={
+        consume_seconds: 0.05,
+        has_consume_particles: false,
+        animation: "bow",
+        sound:{sound_id:""}
+    },
+    custom_data={
+        lobby.save_file: true
+    },
+    max_stack_size=1
+]
+
 item replace entity @s hotbar.5 with minecraft:leather_helmet[
     custom_name={
         "color": "#9e6ea7",

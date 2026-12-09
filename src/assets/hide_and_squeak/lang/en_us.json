@@ -46,6 +46,7 @@
     "lobby.ready_button.not_ready": "Click to join game.",
     "lobby.guidebook": "Click to read Guidebook.",
     "lobby.cosmetics": "Click to select cosmetics.",
+    "lobby.save_file": "Click to manage Save Data.",
     "lobby.selection.runner": "Click to select\nRunner Skill",
     "lobby.selection.killer": "Click to select\nKiller Skill/Weapon",
     "lobby.new_unlocks": "Check out your new unlocks!",
