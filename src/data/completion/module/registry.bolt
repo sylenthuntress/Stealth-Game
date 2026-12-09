@@ -76,6 +76,7 @@ def secret(name):
     return (AdvancementBuilder("completion:secret/" + name)
         .parent("completion:secret/root")
         .append_to_reward("advancement grant @s only completion:secret/root")
+        .persistent()
         .secret())
 
 (secret("find_bumblebee")

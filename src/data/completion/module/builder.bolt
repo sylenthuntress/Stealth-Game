@@ -18,8 +18,8 @@ class AdvancementBuilder():
         
         adv_function = identifier.replace(":", ":reward/")
         self._rewards = {"function": adv_function}
-        from beet import Context, Function
-        ctx.data.functions.setdefault(adv_function, Function(""))
+        prepend function adv_function:
+            execute if entity @s[tag=player.save_file.management] run return fail
 
     def parent(self, parent):
         self._parent = parent
@@ -56,8 +56,12 @@ class AdvancementBuilder():
         self._announce_to_chat = false
         return self
 
-    def unlock(self, unlock_id):
-        self.append_to_reward(f"function player:unlock {{unlock_id: {unlock_id}}}")
+    def unlock(self, id):
+        self.append_to_reward(f"function player:unlock {{id: '{id}'}}")
+        return self
+
+    def persistent(self):
+        self.append_to_reward(f"function player:advancement {{id: '{self._identifier}', name: {self._title}, desc: {self._desc}}}")
         return self
 
     def announce_to_chat(self):

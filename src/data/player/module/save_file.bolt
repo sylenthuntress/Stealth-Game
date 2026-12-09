@@ -1,0 +1,413 @@
+from util:builders import TextBuilder
+from util:constants import Version
+from menu:dialogs import Dialog, Action, Page
+
+Dialog(
+    name = "save_file",
+    columns = 1,
+    title = (TextBuilder("player.save_file")
+        .translate("Save File")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("cosmetic.selection.main.desc")
+                .translate("Manage your active save here. Export save files to bring your unlocks between servers and versions.")
+                .color("gray")
+                .build())
+        }
+    ],
+    actions = [
+        Action(
+            label = (TextBuilder("player.save_file.manage")
+                .translate("Manage Save")
+                .build()),
+            action_type = "minecraft:run_command",
+            command = f"function {~/manage}",
+            index = 0
+        ),
+        Action(
+            label = (TextBuilder("player.save_file.reset")
+                .translate("Reset Current Save")
+                .color("dark_red")
+                .build()),
+            action_type = "minecraft:run_command",
+            command = f"function {~/reset}",
+            index = -1
+        )
+    ]
+)
+
+post_effect render:true_blindness {
+    "targets": {
+        "swap": {}
+    },
+    "passes": [
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/box_blur",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "minecraft:main"
+                }
+            ],
+            "output": "swap",
+            "uniforms": {
+                "BlurConfig": [
+                    {
+                        "name": "BlurDir",
+                        "type": "vec2",
+                        "value": [
+                            1,
+                            0
+                        ]
+                    },
+                    {
+                        "name": "Radius",
+                        "type": "float",
+                        "value": 0
+                    }
+                ]
+            }
+        },
+        {
+            "vertex_shader": "minecraft:core/screenquad",
+            "fragment_shader": "minecraft:post/blit",
+            "inputs": [
+                {
+                    "sampler_name": "In",
+                    "target": "swap"
+                }
+            ],
+            "uniforms": {
+                "BlitConfig": [
+                    {
+                        "name": "ColorModulate",
+                        "type": "vec4",
+                        "value": [
+                            0,
+                            0,
+                            0,
+                            1
+                        ]
+                    }
+                ]
+            },
+            "output": "minecraft:main"
+        }
+    ]
+}
+
+function ~/manage:
+    function menu:dialog/close
+    tag @s add player.save_file.management
+    tag @s remove lobby
+
+    ## Load current save file
+    function player:prepare_store
+    data remove storage player:data players[-1].SaveFile
+
+    function ~/../export
+
+    ## Prevent player from meddling
+    attribute @s minecraft:block_interaction_range modifier add ./management -2 add_multiplied_base
+    attribute @s minecraft:entity_interaction_range modifier add ./management -2 add_multiplied_base
+    attribute @s minecraft:scale modifier add ./management -2 add_multiplied_base
+    attribute @s minecraft:movement_speed modifier add ./management -2 add_multiplied_base
+
+    ## Put player in creative mode
+    gamemode creative
+    effect give @s minecraft:invisibility infinite 255 true
+
+    ## Blind player
+    posteffect add @s render:true_blindness 
+
+function ~/close:
+    dialog clear @s
+    tag @s remove player.save_file.management
+    effect clear @s minecraft:invisibility
+    function lobby:join_lobby
+    posteffect remove @s render:true_blindness
+
+    ## Reset attributes
+    attribute @s minecraft:block_interaction_range modifier remove ./management
+    attribute @s minecraft:entity_interaction_range modifier remove ./management
+    attribute @s minecraft:scale modifier remove ./management
+    attribute @s minecraft:movement_speed modifier remove ./management
+
+function ~/export:
+    ## Load and export playerdata
+    function player:prepare_store
+    execute unless data storage player:data players[-1].SaveFile run function ~/../process:
+        ## Copy loaded data into save file
+        execute store result storage player:data players[-1].SaveFile.Exported.instance int 1 run random value -2147483648..2147483647
+        data modify storage player:data players[-1].SaveFile.Exported.uuid set from storage player:data players[-1].uuid
+        data modify storage player:data players[-1].SaveFile.Exported.SaveData.unlocks set from storage player:data players[-1].unlocks
+        data modify storage player:data players[-1].SaveFile.Exported.SaveData.unlocks[].disabled set value 0b
+        data modify storage player:data players[-1].SaveFile.Exported.SaveData.advancements set from storage player:data players[-1].advancements
+        data modify storage player:data players[-1].SaveFile.Exported.SaveData.advancements[].disabled set value 0b
+        data modify storage player:data players[-1].SaveFile.Exported.version set value Version.literal()
+        data modify storage player:data players[-1].SaveFile.Exported.version.name set value Version.formatted()
+
+    item replace entity @s hotbar.0 with minecraft:writable_book[minecraft:custom_data={"player:save_file": true},item_name={"fallback":"H&S Save File: %s","translate":"player.save_file.item.unsigned", "with": ["Unnamed"]}]
+    item modify entity @s hotbar.0 {type:"minecraft:copy_custom_data",source:{type:"minecraft:storage",source:"player:data"},ops:[{source:"players[-1].SaveFile.Exported",target:"SaveFile",op:"replace"}]}
+    item modify entity @s hotbar.0 {type:"minecraft:set_writable_book_pages",pages:[{raw:"Save file for Hide & Squeak.\n\nSign to give it a name\n\nUse the creative hotbar selection keys to export/import\n\nPlace in offhand when ready to merge!"}],mode:"append"}
+
+function ~/finish_import:
+    ## Finish importing save file into playerdata
+    function player:prepare_store
+    execute function ~/../merge:
+        ## Import unlocks recursively
+        data modify storage player:data players[-1].SaveFile.Merging.SaveData.unlocks set value []
+        data modify storage player:data players[-1].SaveFile.Merging.SaveData.unlocks append from storage player:data players[-1].SaveFile.Imported.SaveData.unlocks[{disabled:0b}]
+        execute function ~/unlocks:
+            function player:unlock with storage player:data players[-1].SaveFile.Merging.SaveData.unlocks[0]
+
+            ## Loop function to iterate over next unlock
+            data remove storage player:data players[-1].SaveFile.Merging.SaveData.unlocks[0]
+            execute if data storage player:data players[-1].SaveFile.Merging.SaveData.unlocks[0] run function ~/
+        
+        ## Import advancements recursively
+        data modify storage player:data players[-1].SaveFile.Merging.SaveData.advancements set value []
+        data modify storage player:data players[-1].SaveFile.Merging.SaveData.advancements append from storage player:data players[-1].SaveFile.Imported.SaveData.advancements[{disabled:0b}]
+        execute function ~/advancements:
+            data modify storage players[-1].SaveFile.Merging.SaveData.advancement set from storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0]
+            gamerule show_advancement_messages false
+            function ~/../process_advancement with storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0]
+            function ~/../process_advancement:
+                ## If criteria are present, add them on loop
+                execute if data storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].criteria expand:
+                    data modify storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].criteria.advancement_id set from storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].id
+                    return run function ~/../process_criteria with storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].criteria[0]
+                function ~/../process_criteria:
+                    $advancement grant @s only $(advancement_id) $(id)
+
+                    data remove storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0].criteria[0]
+                    function ~/../
+                ## If advancement entry is unlocked, grant it and add it to playerdata
+                $advancement grant @s only $(id)
+
+            ## Loop function to iterate over next unlock
+            data remove storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0]
+            execute if data storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0] run function ~/
+        gamerule show_advancement_messages true
+    ## Close save file management
+    function ~/../close
+    
+
+function ~/tick:
+    advancement ~/ {
+        "criteria": {
+            "condition": {
+                "trigger": "minecraft:tick",
+                "conditions": {
+                    "player": {
+                        "type": "minecraft:entity_properties",
+                        "entity": "this",
+                        "predicate": {
+                            "minecraft:entity_tags": {
+                                "all_of": [
+                                    "player.save_file.management"
+                                ]
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "rewards": {
+            "function": (~/)
+        }
+    }
+    teleport @s 0 1000 0
+    execute function ~/../manage_inventory:
+        item modify entity @s util:inventory {type:"minecraft:filtered",item_filter:{predicates:{"minecraft:custom_data":{"player:save_file":true}}},on_fail:{type:"minecraft:discard"}}
+        execute unless items entity @s util:inventory *[custom_data~{"player:save_file": true}] run return run function ~/../export
+        ## Check offhand for save file
+        execute unless items entity @s weapon.offhand *[custom_data~{"player:save_file": true}] run return fail
+        ## Test loaded save file
+        function player:prepare_store
+        data remove storage player:data players[-1].SaveFile.Imported
+        data modify storage player:data players[-1].SaveFile.Imported set from entity @s equipment.offhand.components."minecraft:custom_data".SaveFile
+        execute if data storage player:data players[-1].SaveFile.Imported run function ~/../validate:
+            ## If no problems are detected, start importing
+            data modify storage player:data players[-1].SaveFile.Imported.name.text set from entity @s equipment.offhand.components."minecraft:written_book_content".title.raw
+            execute unless data storage player:data players[-1].SaveFile.Imported.name.text run data modify storage player:data players[-1].SaveFile.Imported.name set from entity @s equipment.offhand.components."minecraft:item_name"
+            clear @s
+            function menu:dialog/save_file/import
+    advancement revoke @s only ~/
+
+Dialog(
+    name = "import",
+    prefix = "save_file.",
+    columns = 1,
+    title = (TextBuilder("player.save_file.import")
+        .translate("Finish Importing")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("save_file.import.desc.1")
+                .translate("Save file detected.")
+                .color("gray")
+                .build())
+        },
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("save_file.import.desc.2")
+                .translate("%s\nVersion: %s")
+                .with_text("")
+                .with_text(TextBuilder("")
+                    .color("blue")
+                    .build())
+                .color("gray")
+                .build())
+        }
+    ],
+    dialog_post_init = [
+        "data modify storage menu:data Current.dialog.body[1].contents.with[0] set from storage player:data players[-1].SaveFile.Imported.name",
+        "data modify storage menu:data Current.dialog.body[1].contents.with[0].color set value 'green'",
+        "data modify storage menu:data Current.dialog.body[1].contents.with[1].text set from storage player:data players[-1].SaveFile.Imported.version.name"
+    ],
+    actions = [
+        Action(
+            label = (TextBuilder("player.save_file.import.finish")
+                .translate("Finish Importing")
+                .build()),
+            action_type = "minecraft:run_command",
+            command = f"function {~/finish_import}",
+            index = 0
+        )
+    ],
+    pages = [
+        Page(
+            name = "unlocks",
+            prefix = "save_file.import.",
+            label = (TextBuilder("player.save_file.import.unlocks")
+                .translated()
+                .build()),
+            index = 0
+        ),
+        Page(
+            name = "advancements",
+            prefix = "save_file.import.",
+            label = (TextBuilder("player.save_file.import.advancements")
+                .translated()
+                .build()),
+            index = 1
+        )
+    ]
+)
+
+# Manage Unlocks
+Dialog(
+    name = "unlocks",
+    prefix = "save_file.import.",
+    dialog_type = "minecraft:multi_action",
+    columns = 1,
+    title = (TextBuilder("player.save_file.import.unlocks")
+        .translate("Manage Unlocks")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("save_file.import.unlocks.desc.1")
+                .translate("Manage Unlocks")
+                .color("gray")
+                .build())
+        }
+    ],
+    dialog_post_init = [
+        "function player:prepare_store",
+        "data modify storage menu:data Current.dialog.Recursive set from storage player:data players[-1].SaveFile.Imported.SaveData.unlocks",
+        f"function {~/import/unlocks/get_buttons}",
+        "scoreboard players enable @s menu.player.save_file.option"
+    ]
+).return_page("dialog.save_file.import")
+
+function ~/import/unlocks/get_buttons:
+    data modify storage menu:data Current.dialog.unlock set from storage menu:data Current.dialog.Recursive[0]
+    data modify storage menu:data Current.dialog.actions append value {"label": {"translate": "", "with": ["✔"], "color": "green"}, "action": {"type": "minecraft:run_command"}}
+    data modify storage menu:data Current.dialog.actions[-1].label.translate set from storage menu:data Current.dialog.unlock.id
+    execute if data storage menu:data Current.dialog.unlock{disabled:1b} run data modify storage menu:data Current.dialog.actions[-1].label.color set value "gray"
+    execute if data storage menu:data Current.dialog.unlock{disabled:1b} run data modify storage menu:data Current.dialog.actions[-1].label.with[0] set value "X"
+    execute store result storage menu:data Current.dialog.actions[-1].action.command int 1 if data storage menu:data Current.dialog.actions[]
+    function ~/make_command with storage menu:data Current.dialog.actions[-1].action
+    function ~/make_command:
+        $data modify storage menu:data Current.dialog.actions[-1].action.command set value "trigger menu.player.save_file.option set $(command)"
+
+    data remove storage menu:data Current.dialog.Recursive[0]
+    execute if data storage menu:data Current.dialog.Recursive[0] run return run function ~/
+
+append function menu:tick/player:
+    execute if score @s[tag=dialog.save_file.import.unlocks] menu.player.save_file.option matches 1.. run function player:save_file/import/unlocks/select:
+        function player:prepare_store
+        execute store result storage player:data players[-1].SaveFile.Imported.SaveData.selector int 1 run scoreboard players get @s menu.player.save_file.option
+        data modify storage player:data players[-1].SaveFile.Imported.SaveData.selector set compute bolt integer (storage player:data players[-1].SaveFile.Imported.SaveData.selector - 1)
+        function ~/../toggle with storage player:data players[-1].SaveFile.Imported.SaveData
+        function ~/../toggle:
+            $data modify storage player:data players[-1].SaveFile.Imported.SaveData.test set from storage player:data players[-1].SaveFile.Imported.SaveData.unlocks[$(selector)]
+            $execute store result storage player:data players[-1].SaveFile.Imported.SaveData.unlocks[$(selector)].disabled byte 1 if data storage player:data players[-1].SaveFile.Imported.SaveData.test{disabled:0b}
+            data remove storage player:data players[-1].SaveFile.Imported.SaveData.test
+        function menu:dialog/refresh
+        scoreboard players reset @s menu.player.save_file.option
+        scoreboard players enable @s menu.player.save_file.option
+
+# Manage Advancements
+Dialog(
+    name = "advancements",
+    prefix = "save_file.import.",
+    dialog_type = "minecraft:multi_action",
+    columns = 1,
+    title = (TextBuilder("player.save_file.import.advancements")
+        .translate("Manage Advancements")
+        .build()),
+    body = [
+        {
+            "type": "minecraft:plain_message",
+            "contents": (TextBuilder("save_file.import.advancements.desc.1")
+                .translate("Manage Advancements")
+                .color("gray")
+                .build())
+        }
+    ],
+    dialog_post_init = [
+        "function player:prepare_store",
+        "data modify storage menu:data Current.dialog.Recursive set from storage player:data players[-1].SaveFile.Imported.SaveData.advancements",
+        f"function {~/import/advancements/get_buttons}",
+        "scoreboard players enable @s menu.player.save_file.option"
+    ]
+).return_page("dialog.save_file.import")
+
+function ~/import/advancements/get_buttons:
+    data modify storage menu:data Current.dialog.advancement set from storage menu:data Current.dialog.Recursive[0]
+    execute if data storage menu:data Current.dialog.advancement{unlocked:0b} expand:
+        data remove storage menu:data Current.dialog.Recursive[0]
+        execute if data storage menu:data Current.dialog.Recursive[0] run return run function ~/
+    data modify storage menu:data Current.dialog.actions append value {"label": [{"text": "✔ ", "color": "green"},{}], "action": {"type": "minecraft:run_command"}}
+    data modify storage menu:data Current.dialog.actions[-1].label[1] set from storage menu:data Current.dialog.advancement.name
+    data modify storage menu:data Current.dialog.actions[-1].tooltip set from storage menu:data Current.dialog.advancement.desc
+    execute if data storage menu:data Current.dialog.advancement{disabled:1b} run data modify storage menu:data Current.dialog.actions[-1].label[0].color set value "gray"
+    execute if data storage menu:data Current.dialog.advancement{disabled:1b} run data modify storage menu:data Current.dialog.actions[-1].label[0].text set value "X "
+    execute store result storage menu:data Current.dialog.actions[-1].action.command int 1 if data storage menu:data Current.dialog.actions[]
+    function ~/make_command with storage menu:data Current.dialog.actions[-1].action
+    function ~/make_command:
+        $data modify storage menu:data Current.dialog.actions[-1].action.command set value "trigger menu.player.save_file.option set $(command)"
+
+    data remove storage menu:data Current.dialog.Recursive[0]
+    execute if data storage menu:data Current.dialog.Recursive[0] run return run function ~/
+
+append function menu:tick/player:
+    execute if score @s[tag=dialog.save_file.import.advancements] menu.player.save_file.option matches 1.. run function player:save_file/import/advancements/select:
+        function player:prepare_store
+        execute store result storage player:data players[-1].SaveFile.Imported.SaveData.selector int 1 run scoreboard players get @s menu.player.save_file.option
+        data modify storage player:data players[-1].SaveFile.Imported.SaveData.selector set compute bolt integer (storage player:data players[-1].SaveFile.Imported.SaveData.selector - 1)
+        function ~/../toggle with storage player:data players[-1].SaveFile.Imported.SaveData
+        function ~/../toggle:
+            $data modify storage player:data players[-1].SaveFile.Imported.SaveData.test set from storage player:data players[-1].SaveFile.Imported.SaveData.advancements[$(selector)]
+            $execute store result storage player:data players[-1].SaveFile.Imported.SaveData.advancements[$(selector)].disabled byte 1 if data storage player:data players[-1].SaveFile.Imported.SaveData.test{disabled:0b}
+            data remove storage player:data players[-1].SaveFile.Imported.SaveData.test
+        function menu:dialog/refresh
+        scoreboard players reset @s menu.player.save_file.option
+        scoreboard players enable @s menu.player.save_file.option
