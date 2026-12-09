@@ -20,7 +20,7 @@ Dialog(
     actions = [
         Action(
             label = (TextBuilder("player.save_file.manage")
-                .translate("Manage Export/Import")
+                .translate("Save File Exporter")
                 .build()),
             action_type = "minecraft:run_command",
             command = f"function {~/manage}",
