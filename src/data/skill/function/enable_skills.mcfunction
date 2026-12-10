@@ -1,3 +1,6 @@
+## Fire Listeners
+function event:skill/on_enable
+
 data remove storage skill:data Selection.selector
 execute store result storage skill:data Selection.selector.uid int 1 run scoreboard players get @s uid
 function player:get/skills

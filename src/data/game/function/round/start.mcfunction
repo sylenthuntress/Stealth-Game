@@ -23,7 +23,7 @@ execute as @a[tag=game.playing] at @s run function game:round/start_moving:
 
     # Enable skills
     function skill:skill/on_enable
-    function event:skill/on_enable
+    function skill:enable_skills
 
     # Play FX
     playsound minecraft:entity.experience_orb.pickup ui @s ~ ~ ~ 1 1

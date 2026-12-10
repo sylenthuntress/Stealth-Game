@@ -93,3 +93,27 @@ def track_selection(registry, identifier):
         skill_track_basic(identifier, 'kills', 'kill')
         skill_track_basic(identifier, 'merciless_rounds', 'kill_all_runners')
         skill_track_score(identifier, 'damage_dealt', 'damage_dealt', 'data.damage_dealt', 0.1)
+
+def track_skill(skill, stat, event_name):
+    append function f"{~/}/{skill.replace(":", "/")}/{stat}":
+        append function_tag (event_name) {"values": [(~/)]}
+
+        function player:prepare_store
+        data modify storage player:data f"players[-1].statistics.{re.sub(r"[:/]", ".", skill)}.'player:statistic/{stat}'" set compute bolt integer (
+            storage player:data f"players[-1].statistics.{re.sub(r"[:/]", ".", skill)}.'player:statistic/{stat}'" + 1
+        )
+
+## Alchemist
+track_skill("skill:runner/alchemist", "flasks_thrown", "skill:runner/alchemist/blinding_flask/throw")
+track_skill("skill:runner/alchemist", "flasks_thrown", "skill:runner/alchemist/stagger_flask/throw")
+track_skill("skill:runner/alchemist", "flasks_hit", "skill:runner/alchemist/blinding_flask/land")
+track_skill("skill:runner/alchemist", "flasks_hit", "skill:runner/alchemist/stagger_flask/land")
+track_skill("skill:runner/alchemist", "flasks_missed", "skill:runner/alchemist/blinding_flask/miss")
+track_skill("skill:runner/alchemist", "flasks_missed", "skill:runner/alchemist/stagger_flask/miss")
+
+track_skill("skill:runner/alchemist", "blinding_flasks_thrown", "skill:runner/alchemist/blinding_flask/throw")
+track_skill("skill:runner/alchemist", "blinding_flasks_hit", "skill:runner/alchemist/blinding_flask/land")
+track_skill("skill:runner/alchemist", "blinding_flasks_missed", "skill:runner/alchemist/blinding_flask/miss")
+track_skill("skill:runner/alchemist", "stagger_flasks_thrown", "skill:runner/alchemist/stagger_flask/throw")
+track_skill("skill:runner/alchemist", "stagger_flasks_hit", "skill:runner/alchemist/stagger_flask/land")
+track_skill("skill:runner/alchemist", "stagger_flasks_missed", "skill:runner/alchemist/stagger_flask/miss")
