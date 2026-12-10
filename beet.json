@@ -48,7 +48,7 @@
     "output": "build",
     "meta": {
         "bolt": {
-            "entrypoint": ["skill:*", "level:*", "menu:*", "cosmetic:*", "completion:registry"]
+            "entrypoint": ["skill:*", "level:*", "menu:*", "player:*", "cosmetic:*", "completion:*"]
         },
         "bolt_expressions": {
             "init_path": "setup:math",
