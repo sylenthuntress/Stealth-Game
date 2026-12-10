@@ -34,12 +34,9 @@ function ~/damage_dealt:
     append function_tag event:on_hit {"values": [(~/)]}
     track_score("points", "data.damage_dealt", 0.1)
 
-function ~/kill_all_runners:
-    append function_tag event:round/end {"values": [(~/)]}
-    execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
-    execute unless score #gamestate gamestate.runners matches 3.. run return fail
+function ~/merciless:
+    append function_tag event:round/merciless {"values": [(~/)]}
     execute unless entity @s[scores={game.player.team_id=2}] run return fail
-    track_basic("merciless_rounds")
 
 # Runner-Specific
 function ~/death:
