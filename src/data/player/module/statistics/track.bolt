@@ -49,7 +49,7 @@ function ~/kill_all_runners:
     execute unless entity @s[scores={game.player.team_id=2}] run return fail
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/merciless_rounds" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/merciless_rounds" set compute bolt integer (
         storage player:data players[-1].statistics."player:statistic/merciless_rounds" + 1
     )
 
@@ -82,7 +82,7 @@ function ~/cross_band:
     append function_tag event:cross_band {"values": [(~/)]}
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/bands_crossed" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/bands_crossed" set compute bolt integer (
         storage player:data players[-1].statistics."player:statistic/bands_crossed" + 1
     )
 
@@ -90,7 +90,7 @@ function ~/cross_finish:
     append function_tag event:cross_finish {"values": [(~/)]}
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/escapes" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/escapes" set compute bolt integer (
         storage player:data players[-1].statistics."player:statistic/escapes" + 1
     )
 
