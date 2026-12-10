@@ -5,7 +5,7 @@ function ~/points:
     append function_tag event:add_points {"values": [(~/)]}
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/points" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/points" set compute bolt_entity @s float (
         storage player:data players[-1].statistics."player:statistic/points" + (score this game.player.due_points / 10)
     )
 
@@ -38,7 +38,7 @@ function ~/damage_dealt:
     append function_tag event:on_hit {"values": [(~/)]}
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/damage_dealt" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/damage_dealt" set compute bolt_entity @s float (
         storage player:data players[-1].statistics."player:statistic/damage_dealt" + (score this data.damage_dealt / 10)
     )
 
@@ -66,7 +66,7 @@ function ~/damage_taken:
     append function_tag event:take_damage {"values": [(~/)]}
 
     function player:prepare_store
-    data modify storage player:data players[-1].statistics."player:statistic/damage_taken" set compute bolt float (
+    data modify storage player:data players[-1].statistics."player:statistic/damage_taken" set compute bolt_entity @s float (
         storage player:data players[-1].statistics."player:statistic/damage_taken" + (score this data.damage_taken / 10)
     )
 
@@ -100,33 +100,31 @@ function ~/pick_skill:
     
     function player:prepare_store
 
-def append_skill(identifier, stat, function, source = 1, data_type = 'integer'):
+def basic_track_skill(identifier, stat, function):
     stat = f"player:statistic/{stat}"
     append function f"player:statistics/track/{function}":
-        if data_type == 'integer':
-            execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt integer (
-                storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + (source)
-            )
-        elif data_type == 'float':
-            execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt float (
-                storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + (source)
-            )
+        execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt integer (storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + 1)
+
+def multscore_track_skill(identifier, stat, function, objective):
+    stat = f"player:statistic/{stat}"
+    append function f"player:statistics/track/{function}":
+        execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt_entity @s float (storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + score this (objective))
 
 def track_selection(registry, identifier):
     identifier = re.sub(r"[:/]", ".", identifier)
-    append_skill(identifier, 'times_played', 'pick_skill')
-    append_skill(identifier, 'points', 'points',  "(score this game.player.due_points / 10)", 'float')
+    basic_track_skill(identifier, 'times_played', 'pick_skill')
+    multscore_track_skill(identifier, 'points', 'points', 'game.player.due_points')
     if registry == "skill:runner":
-        append_skill(identifier, 'deaths', 'death')
-        append_skill(identifier, 'damage_taken', 'damage_taken', "(score this data.damage_taken / 10)", 'float')
-        append_skill(identifier, 'bands_claimed', 'claim_band')
-        append_skill(identifier, 'bands_crossed', 'cross_band')
-        append_skill(identifier, 'escapes', 'cross_finish')
+        basic_track_skill(identifier, 'deaths', 'death')
+        multscore_track_skill(identifier, 'damage_taken', 'damage_taken', 'data.damage_taken')
+        basic_track_skill(identifier, 'bands_claimed', 'claim_band')
+        basic_track_skill(identifier, 'bands_crossed', 'cross_band')
+        basic_track_skill(identifier, 'escapes', 'cross_finish')
     elif registry == "skill:killer":
-        append_skill(identifier, 'kills', 'kill')
-        append_skill(identifier, 'merciless_rounds', 'kill_all_runners')
-        append_skill(identifier, 'damage_dealt', 'damage_dealt', "(score this data.damage_dealt / 10)", 'float')
+        basic_track_skill(identifier, 'kills', 'kill')
+        basic_track_skill(identifier, 'merciless_rounds', 'kill_all_runners')
+        multscore_track_skill(identifier, 'damage_dealt', 'damage_dealt', 'data.damage_dealt')
     elif registry == "skill:weapon":
-        append_skill(identifier, 'kills', 'kill')
-        append_skill(identifier, 'merciless_rounds', 'kill_all_runners')
-        append_skill(identifier, 'damage_dealt', 'damage_dealt', "(score this data.damage_dealt / 10)", 'float')
+        basic_track_skill(identifier, 'kills', 'kill')
+        basic_track_skill(identifier, 'merciless_rounds', 'kill_all_runners')
+        multscore_track_skill(identifier, 'damage_dealt', 'damage_dealt', 'data.damage_dealt')
