@@ -226,6 +226,7 @@ function ~/export:
         data modify storage player:data players[-1].SaveFile.Exported.SaveData.unlocks[].disabled set value 0b
         data modify storage player:data players[-1].SaveFile.Exported.SaveData.advancements set from storage player:data players[-1].advancements
         data modify storage player:data players[-1].SaveFile.Exported.SaveData.advancements[].disabled set value 0b
+        data modify storage player:data players[-1].SaveFile.Exported.SaveData.statistics set from storage player:data players[-1].statistics
         data modify storage player:data players[-1].SaveFile.Exported.version set value Version.literal()
         data modify storage player:data players[-1].SaveFile.Exported.version.name set value Version.formatted()
 
@@ -271,6 +272,9 @@ function ~/finish_import:
             data remove storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0]
             execute if data storage player:data players[-1].SaveFile.Merging.SaveData.advancements[0] run function ~/
         gamerule show_advancement_messages true
+
+        ## Import statistics
+        data modify storage player:data players[-1].SaveFile.Merging.SaveData.statistics set from storage player:data players[-1].SaveFile.Imported.SaveData.statistics
     ## Close save file management
     function ~/../close
     

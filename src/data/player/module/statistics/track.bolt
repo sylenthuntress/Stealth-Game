@@ -1,0 +1,93 @@
+# General
+function ~/points:
+    append function_tag event:add_points {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/points" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/points" + (score this game.player.due_points / 10)
+    )
+
+function ~/wins:
+    append function_tag event:game/on_win {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/wins" set compute bolt integer (
+        storage player:data players[-1].statistics."player:statistic/wins" + 1
+    )
+
+function ~/perfect_games:
+    append function_tag event:game/perfect_game {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/perfect_games" set compute bolt integer (
+        storage player:data players[-1].statistics."player:statistic/perfect_games" + 1
+    )
+
+# Killer-Specific
+function ~/kill:
+    append function_tag event:on_kill {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/kills" set compute bolt integer (
+        storage player:data players[-1].statistics."player:statistic/kills" + 1
+    )
+
+function ~/damage_dealt:
+    append function_tag event:on_hit {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/damage_dealt" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/damage_dealt" + (score this data.damage_dealt / 10)
+    )
+
+function ~/kill_all_runners:
+    append function_tag event:round/end {"values": [(~/)]}
+    execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
+    execute unless score #gamestate gamestate.runners matches 3.. run return fail
+    execute unless entity @s[scores={game.player.team_id=2}] run return fail
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/merciless_rounds" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/merciless_rounds" + 1
+    )
+
+# Runner-Specific
+function ~/death:
+    append function_tag event:on_death {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/deaths" set compute bolt integer (
+        storage player:data players[-1].statistics."player:statistic/deaths" + 1
+    )
+
+function ~/damage_taken:
+    append function_tag event:take_damage {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/damage_taken" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/damage_taken" + (score this data.damage_taken / 10)
+    )
+
+function ~/claim_band:
+    append function_tag event:cross_band {"values": [(~/)]}
+
+    function player:prepare_store
+    execute if score @s game.player.band_progression > #gamestate gamestate.band_progression run data modify storage player:data players[-1].statistics."player:statistic/bands_claimed" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/bands_claimed" + 1
+    )
+
+function ~/cross_band:
+    append function_tag event:cross_band {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/bands_crossed" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/bands_crossed" + 1
+    )
+
+function ~/cross_finish:
+    append function_tag event:cross_finish {"values": [(~/)]}
+
+    function player:prepare_store
+    data modify storage player:data players[-1].statistics."player:statistic/escapes" set compute bolt float (
+        storage player:data players[-1].statistics."player:statistic/escapes" + 1
+    )

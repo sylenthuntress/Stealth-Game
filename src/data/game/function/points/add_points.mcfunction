@@ -59,6 +59,7 @@ execute if score @s game.player.due_points matches 1.. run function game:points/
 
     scoreboard players reset @s game.player.due_points
 
+execute if score @s game.player.due_points matches 1.. run function event:add_points
 scoreboard players set @s time.player.points_display_timer 200
 scoreboard players set @a[scores={time.player.points_display_timer=1..}] time.player.points_display_timer 200
 execute as @a[scores={time.player.points_display_timer=1..}] run function render:points/make_numberformat
