@@ -1,3 +1,5 @@
+import re
+
 # General
 function ~/points:
     append function_tag event:add_points {"values": [(~/)]}
@@ -91,3 +93,40 @@ function ~/cross_finish:
     data modify storage player:data players[-1].statistics."player:statistic/escapes" set compute bolt float (
         storage player:data players[-1].statistics."player:statistic/escapes" + 1
     )
+
+# Skills
+function ~/pick_skill:
+    append function_tag event:enable_skills {"values": [(~/)]}
+    
+    function player:prepare_store
+
+def append_skill(identifier, stat, function, source = 1, data_type = 'integer'):
+    stat = f"player:statistic/{stat}"
+    append function f"player:statistics/track/{function}":
+        if data_type == 'integer':
+            execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt integer (
+                storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + (source)
+            )
+        elif data_type == 'float':
+            execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt float (
+                storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + (source)
+            )
+
+def track_selection(registry, identifier):
+    identifier = re.sub(r"[:/]", ".", identifier)
+    append_skill(identifier, 'times_played', 'pick_skill')
+    append_skill(identifier, 'points', 'points',  "(score this game.player.due_points / 10)", 'float')
+    if registry == "skill:runner":
+        append_skill(identifier, 'deaths', 'death')
+        append_skill(identifier, 'damage_taken', 'damage_taken', "(score this data.damage_taken / 10)", 'float')
+        append_skill(identifier, 'bands_claimed', 'claim_band')
+        append_skill(identifier, 'bands_crossed', 'cross_band')
+        append_skill(identifier, 'escapes', 'cross_finish')
+    elif registry == "skill:killer":
+        append_skill(identifier, 'kills', 'kill')
+        append_skill(identifier, 'merciless_rounds', 'kill_all_runners')
+        append_skill(identifier, 'damage_dealt', 'damage_dealt', "(score this data.damage_dealt / 10)", 'float')
+    elif registry == "skill:weapon":
+        append_skill(identifier, 'kills', 'kill')
+        append_skill(identifier, 'merciless_rounds', 'kill_all_runners')
+        append_skill(identifier, 'damage_dealt', 'damage_dealt', "(score this data.damage_dealt / 10)", 'float')

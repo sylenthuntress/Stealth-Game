@@ -1,4 +1,4 @@
-from player:statistics/track_skill import track_selection
+from player:statistics/track import track_selection
 
 numid_index = 0
 class SkillBuilder():
@@ -55,5 +55,5 @@ class SkillBuilder():
         }
         append function setup:skills:
             data modify storage skill:data Registry append value nbt
-        track_selection(self._identifier)
+        track_selection(self._type, self._identifier)
         return nbt
