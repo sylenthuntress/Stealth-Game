@@ -57,7 +57,7 @@ execute if entity @a[tag=game.playing,tag=!game.winner,scores={game.player.point
     execute if entity @a[tag=game.playing,tag=!game.winner,scores={game.player.points=1..}] run function ~/
     del points
 # Fire event
-execute as @a[tag=game.winner] run function event:game/winner
+execute as @a[tag=game.winner] run function event:game/on_win
 
 # Reset variables
 tellraw @a[tag=game.viewing] {"text":"=======================","color":"gold","bold":true}

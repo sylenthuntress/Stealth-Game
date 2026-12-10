@@ -2,7 +2,7 @@ from util:builders import TextBuilder
 from completion:builder import AdvancementBuilder, make_milestone
 from cosmetic:registry import cosmetics
 
-append function_tag event:game/winner {"values": [(~/)]}
+append function_tag event:game/on_win {"values": [(~/)]}
 ## Check perfect game
 execute unless entity @s[tag=flag.perfect_game] run return fail
 tag @s remove flag.perfect_game

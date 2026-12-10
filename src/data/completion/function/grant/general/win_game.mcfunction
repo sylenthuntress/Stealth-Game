@@ -2,7 +2,7 @@ from util:builders import TextBuilder
 from completion:builder import AdvancementBuilder, make_milestone
 from cosmetic:registry import cosmetics
 
-append function_tag event:game/winner {"values": [(~/)]}
+append function_tag event:game/on_win {"values": [(~/)]}
 
 advancement grant @s only (AdvancementBuilder("completion:general/win_game")
     .translate_title("Learning the Ropes")
