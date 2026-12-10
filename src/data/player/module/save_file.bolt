@@ -454,13 +454,13 @@ Dialog(
     dialog_type = "minecraft:multi_action",
     columns = 1,
     title = (TextBuilder("player.save_file.import.advancements")
-        .translate("Toggle the advancements you wish to import. Note that milestone advancements cannot be disabled, and advancements with enabled children will also be enabled, they will still be granted.")
+        .translate("Manage Advancement")
         .build()),
     body = [
         {
             "type": "minecraft:plain_message",
             "contents": (TextBuilder("save_file.import.advancements.desc.1")
-                .translate("Manage Advancements")
+                .translate("Toggle the advancements you wish to import. Note that milestone advancements cannot be disabled, and advancements with enabled children will also be enabled, they will still be granted.")
                 .color("gray")
                 .build())
         }
