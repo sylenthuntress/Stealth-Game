@@ -6,6 +6,7 @@ scoreboard players operation @s game.player.due_points /= @s game.player.points_
 scoreboard players operation @s game.player.points += @s game.player.due_points
 scoreboard players operation @s game.player.round_points += @s game.player.due_points
 
+execute if score @s game.player.due_points matches 1.. run function event:add_points
 execute if score @s game.player.due_points matches 1.. run function game:points/log_points:
     # Create/update log entry based on player's name
     loot spawn ~ ~ ~ loot {type:"minecraft:generic",pools:[{rolls:1,entries:[{type:"minecraft:item",name:"minecraft:player_head"}]}],modifier:{type:"minecraft:fill_player_head",entity:"this"}}
@@ -58,8 +59,6 @@ execute if score @s game.player.due_points matches 1.. run function game:points/
         execute if data storage points:data Recursive[-1] run function game:points/display_log
 
     scoreboard players reset @s game.player.due_points
-
-execute if score @s game.player.due_points matches 1.. run function event:add_points
 scoreboard players set @s time.player.points_display_timer 200
 scoreboard players set @a[scores={time.player.points_display_timer=1..}] time.player.points_display_timer 200
 execute as @a[scores={time.player.points_display_timer=1..}] run function render:points/make_numberformat
