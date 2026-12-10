@@ -61,7 +61,7 @@ function ~/cross_finish:
 
 # Skills
 function ~/pick_skill:
-    append function_tag event:enable_skills {"values": [(~/)]}
+    append function_tag event:skill/on_enable {"values": [(~/)]}
     
     function player:prepare_store
 
