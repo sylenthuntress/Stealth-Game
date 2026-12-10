@@ -1,0 +1,12 @@
+import re
+function ~/times_played:
+    append function_tag event:enable_skills {"values": [(~/)]}
+    
+    function player:prepare_store
+
+def track_selection(identifier):
+    identifier = re.sub(r"[:/]", ".", identifier)
+    append function player:statistics/track_skill/times_played:
+        execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'player:statistic/times_played'" set compute bolt integer (
+            storage player:data f"players[-1].statistics.skills.{identifier}.'player:statistic/times_played'" + 1
+        )
