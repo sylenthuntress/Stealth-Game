@@ -30,7 +30,23 @@
         "load": [{"assets": "src/assets"}, {"assets": "src/data"}],
         "name": "Hide & Squeak (Assets)",
         "min_format": 97,
-        "max_format": 97
+        "max_format": 97,
+        "filter": {
+            "block": [
+                {
+                    "namespace": "^minecraft$",
+                    "path": "^sounds/.*step.*$"
+                },
+                {
+                    "namespace": "^minecraft$",
+                    "path": "^sounds/.*swim.*$"
+                },
+                {
+                    "namespace": "^minecraft$",
+                    "path": "^sounds/.*splash.*$"
+                }
+            ]
+        }
     },
     "pipeline": [ 
         "mecha", 
