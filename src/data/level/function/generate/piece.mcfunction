@@ -19,10 +19,9 @@ execute function ./iterate:
                     * (max(
                         abs(storage level:data Generation.Pool.Segments[0].probability.height - storage level:data Generation.source.height),
                         abs(storage level:data Generation.Pool.Segments[0].probability.depth - storage level:data Generation.source.depth))
-                        * 0.05)))
+                        * 0.05))
                 - from_float(storage level:data Generation.Current.weight
-                    * (abs(storage level:data Generation.Pool.Segments[0].probability.temperature - storage level:data Generation.source.temperature)
-                        * 1))
+                    * abs(storage level:data Generation.Pool.Segments[0].probability.temperature - storage level:data Generation.source.temperature)))
         function ./test_relations:
             $execute if data storage level:data Generation.source{'$(target)':'$(id)'} run return run function level:generate/apply_relations
             function level:generate/apply_relations:
