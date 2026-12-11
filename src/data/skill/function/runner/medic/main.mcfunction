@@ -89,6 +89,7 @@ execute at @s if score @s time.player.heal_timer matches -10.. positioned ~-3 ~-
         execute unless score @n[type=mannequin,tag=game.runner_corpse] skill.runner.medic.revive_timer matches 201.. run return fail # Guard Return
 
         # If successful:
+        function #event:skill/runner/medic/on_revive
         ## Respawn the selected runner
         execute as @p[tag=this.selected] expand:
             team join runner
@@ -101,6 +102,7 @@ execute at @s if score @s time.player.heal_timer matches -10.. positioned ~-3 ~-
             function game:gameplay/runner/update_injury
             function skill:skill/on_disable
             at @s run playsound minecraft:item.totem.use master @a[tag=game.viewing] ~ ~ ~ 2 1 1
+            function event:on_revived
         execute as @n[type=mannequin,tag=game.runner_corpse] at @s function game:gameplay/runner/kill_corpse # Kill corpse after respawning
         
         ## Credit all responsible medics
