@@ -4,7 +4,10 @@ import skill:registry as skill_registry
 execute as @a run function event:round/end
 
 # Reset each player
+function player:prepare_store
+
 execute as @a[tag=game.playing] run function game:round/leave_round
+data remove storage player:data players[-1].skills[].RoundData
 
 scoreboard players reset * game.player.in_round
 scoreboard players set * game.player.points_split 1
