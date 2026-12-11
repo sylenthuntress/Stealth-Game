@@ -81,7 +81,7 @@ def track_selection(registry, identifier):
         track_skill_score(identifier, 'damage_dealt', 'on_hit', 'data.damage_dealt')
     elif registry == "skill:weapon":
         track_skill(identifier, 'kills', 'kill')
-        track_skill(identifier, 'merciless_wins', 'kill_all_runners')
+        track_skill(identifier, 'merciless_wins', 'round/merciless')
         track_skill_score(identifier, 'damage_dealt', 'on_hit', 'data.damage_dealt')
 
 ## Alchemist
