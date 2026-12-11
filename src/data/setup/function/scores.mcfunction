@@ -115,10 +115,12 @@ scoreboard objectives add math.result dummy
 
 # Menu
 scoreboard objectives add menu.selection trigger
+scoreboard objectives add menu.action trigger
 scoreboard objectives add menu.random_selection trigger
 scoreboard objectives add menu.switch_page trigger
 scoreboard objectives add menu.close_page trigger
 scoreboard objectives add menu.current_slot trigger
+scoreboard objectives add menu.player.save_file.option trigger
 
 # Skill
 scoreboard objectives add skill.slots.runner.occupied dummy

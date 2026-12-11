@@ -99,7 +99,7 @@ execute at @s if score @s time.player.heal_timer matches -10.. positioned ~-3 ~-
             scoreboard players add @s game.player.points_split 1
             tag @s add skill.runner.medic.revived
             function game:gameplay/runner/update_injury
-            function skill:disable_skills
+            function skill:skill/on_disable
             at @s run playsound minecraft:item.totem.use master @a[tag=game.viewing] ~ ~ ~ 2 1 1
         execute as @n[type=mannequin,tag=game.runner_corpse] at @s function game:gameplay/runner/kill_corpse # Kill corpse after respawning
         
