@@ -7,7 +7,7 @@ kill_threshold = Scoreboard("game.player.kill_threshold")
 
 # Remove tag when skill is disabled
 function ./on_disable:
-    append function_tag event:disable_skills {
+    append function_tag event:skill/on_disable {
         "values": [(~/)]
     }
 
@@ -120,6 +120,10 @@ function ./process_points:
         tellraw @a[tag=game.viewing] {"color":"#56add8","translate":"skill.runner.undying.revive","with":[{"selector":"@s"}]}
         
         scoreboard players reset @s skill.runner.medic.revive_uid
+
+        ## Fire listeners
+        function #event:skill/runner/undying/on_revive
+        function event:on_revived
 
 # Run main tick function if 'reviving' tag is present
 advancement ~/ {
@@ -281,5 +285,8 @@ if total_damage["@s"] >= kill_threshold["@s"]:
         tag @s remove skill.runner.undying.is_reviving
         tag @s remove skill.disable_skills
         tag @s remove cosmetic.disable_cosmetics
+
+        ## Fire listeners
+        function #event:skill/runner/undying/fail_revive
 
 tag @e[type=mannequin,tag=game.runner_corpse] remove this.selected
