@@ -17,11 +17,7 @@
             "block": [
                 {
                     "namespace": "^minecraft$",
-                    "path": "^recipe/.*$"
-                },
-                {
-                    "namespace": "^minecraft$",
-                    "path": "^advancement/.*$"
+                    "path": "^(recipe|advancement)/.*$"
                 }
             ]
         }
@@ -35,15 +31,7 @@
             "block": [
                 {
                     "namespace": "^minecraft$",
-                    "path": "^sounds/.*step.*$"
-                },
-                {
-                    "namespace": "^minecraft$",
-                    "path": "^sounds/.*swim.*$"
-                },
-                {
-                    "namespace": "^minecraft$",
-                    "path": "^sounds/.*splash.*$"
+                    "path": "^sounds/.*(step|swim|splash).*$"
                 }
             ]
         }
@@ -64,7 +52,7 @@
     "output": "build",
     "meta": {
         "bolt": {
-            "entrypoint": ["skill:*", "level:*", "menu:*", "player:*", "cosmetic:*", "completion:*"]
+            "entrypoint": ["*"]
         },
         "bolt_expressions": {
             "init_path": "setup:math",
