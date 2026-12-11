@@ -1,119 +1,99 @@
 import re
 
-def track_basic(stat):
-    stat = f"player:statistic/{stat}"
-    append function ~/:
-        function player:prepare_store
-        data modify storage player:data f"players[-1].statistics.'{stat}'" set compute bolt integer (storage player:data f"players[-1].statistics.'{stat}'" + 1)
+loaded_funcs = []
+def track_basic(stat, event_name):
+    function_name = f"{~/}/{event_name.replace("event:", "")}"
+    if function_name not in loaded_funcs:
+        loaded_funcs.append(function_name)
+        function function_name:
+            append function_tag f"event:{event_name}" {"values": [(~/)]}
+            function player:prepare_store
+    append function function_name:
+        data modify storage player:data f"players[-1].statistics.'statistic:{stat}'" set compute bolt integer (storage player:data f"players[-1].statistics.'statistic:{stat}'" + 1)
 
-def track_score(stat, objective, scale = 1):
-    stat = f"player:statistic/{stat}"
-    append function ~/:
-        function player:prepare_store
-        data modify storage player:data f"players[-1].statistics.'{stat}'" set compute bolt_entity @s float (storage player:data f"players[-1].statistics.'{stat}'" + (score this (objective) * scale))
+def track_score(stat, event_name, objective, scale = 0.1):
+    function_name = f"{~/}/{event_name.replace("event:", "")}"
+    if function_name not in loaded_funcs:
+        loaded_funcs.append(function_name)
+        function function_name:
+            append function_tag f"event:{event_name}" {"values": [(~/)]}
+            function player:prepare_store
+    append function function_name:
+        data modify storage player:data f"players[-1].statistics.'{stat}'" set compute bolt_entity @s float (storage player:data f"players[-1].statistics.'statistic:{stat}'" + (score this (objective) * scale))
 
 # General
-function ~/points:
-    append function_tag event:add_points {"values": [(~/)]}
-    track_score("points", "game.player.due_points", 0.1)
-
-function ~/wins:
-    append function_tag event:game/on_win {"values": [(~/)]}
-    track_basic("wins")
-
-function ~/perfect_games:
-    append function_tag event:game/perfect_game {"values": [(~/)]}
-    track_basic("perfect_games")
+track_score("points", "add_points", "game.player.due_points")
+track_basic("wins", "game/on_win")
+track_basic("perfect_games", "game/perfect_game")
 
 # Killer-Specific
-function ~/kill:
-    append function_tag event:game/on_kill {"values": [(~/)]}
-    track_basic("kills")
+track_basic("kills", "on_kill")
+track_basic("merciless_wins", "round/merciless")
+track_score("damage_dealt", "on_hit", "data.damage_dealt")
 
-function ~/damage_dealt:
-    append function_tag event:on_hit {"values": [(~/)]}
-    track_score("points", "data.damage_dealt", 0.1)
-
-function ~/merciless:
-    append function_tag event:round/merciless {"values": [(~/)]}
-    execute unless entity @s[scores={game.player.team_id=2}] run return fail
 
 # Runner-Specific
-function ~/death:
-    append function_tag event:on_death {"values": [(~/)]}
-    track_basic("deaths")
-
-function ~/damage_taken:
-    append function_tag event:take_damage {"values": [(~/)]}
-    track_score("points", "data.damage_taken", 0.1)
-
-function ~/claim_band:
-    append function_tag event:cross_band {"values": [(~/)]}
-    track_basic("bands_claimed")
-
-function ~/cross_band:
-    append function_tag event:cross_band {"values": [(~/)]}
-    track_basic("bands_crossed")
-
-function ~/cross_finish:
-    append function_tag event:cross_finish {"values": [(~/)]}
-    track_basic("escapes")
+track_basic("deaths", "on_death")
+track_basic("bands_claimed", "claim_band")
+track_basic("bands_crossed", "cross_band")
+track_basic("escapes", "cross_finish")
+track_score("damage_taken", "damage_taken", "data.damage_taken")
 
 # Skills
-function ~/pick_skill:
-    append function_tag event:skill/on_enable {"values": [(~/)]}
-    
-    function player:prepare_store
+def track_skill(skill, stat, event_name):
+    skill = skill.replace(":", ".").replace("/", ".")
 
-def skill_track_basic(identifier, stat, function):
-    stat = f"player:statistic/{stat}"
-    append function f"player:statistics/track/{function}":
-        execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt integer (storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + 1)
+    function_name = f"player:statistics/track/{event_name.replace("event:", "")}"
+    if function_name not in loaded_funcs:
+        loaded_funcs.append(function_name)
+        function function_name:
+            append function_tag f"event:{event_name}" {"values": [(~/)]}
+            function player:prepare_store
+    append function function_name:
+        execute if entity @s[tag=(skill)] run data modify storage player:data f"players[-1].statistics.{skill}.'statistic:{stat}'" set compute bolt integer (storage player:data f"players[-1].statistics.{skill}.'statistic:{stat}'" + 1)
 
-def skill_track_score(identifier, stat, function, objective, scale = 1):
-    stat = f"player:statistic/{stat}"
-    append function f"player:statistics/track/{function}":
-        execute if entity @s[tag=(identifier)] run data modify storage player:data f"players[-1].statistics.{identifier}.'{stat}'" set compute bolt_entity @s float (storage player:data f"players[-1].statistics.{identifier}.'{stat}'" + (score this (objective) * scale))
+def track_skill_score(skill, stat, event_name, objective, scale = 0.1):
+    skill = skill.replace(":", ".").replace("/", ".")
+
+    function_name = f"player:statistics/track/{event_name.replace("event:", "")}"
+    if function_name not in loaded_funcs:
+        loaded_funcs.append(function_name)
+        function function_name:
+            append function_tag f"event:{event_name}" {"values": [(~/)]}
+            function player:prepare_store
+    append function function_name:
+        execute if entity @s[tag=(skill)] run data modify storage player:data f"players[-1].statistics.{skill}.'statistic:{stat}'" set compute bolt_entity @s float (storage player:data f"players[-1].statistics.{skill}.'statistic:{stat}'" + (score this (objective) * scale))
 
 def track_selection(registry, identifier):
-    identifier = re.sub(r"[:/]", ".", identifier)
-    skill_track_basic(identifier, 'times_played', 'pick_skill')
-    skill_track_score(identifier, 'points', 'points', 'game.player.due_points', 0.1)
+    ## Applies to every single skill registered via builder
+    track_skill(identifier, 'times_played', 'skill/on_enable')
+    track_skill_score(identifier, 'points', 'add_points', 'game.player.due_points')
     if registry == "skill:runner":
-        skill_track_basic(identifier, 'deaths', 'death')
-        skill_track_score(identifier, 'damage_taken', 'damage_taken', 'data.damage_taken', 0.1)
-        skill_track_basic(identifier, 'bands_claimed', 'claim_band')
-        skill_track_basic(identifier, 'bands_crossed', 'cross_band')
-        skill_track_basic(identifier, 'escapes', 'cross_finish')
+        track_skill(identifier, 'deaths', 'on_death')
+        track_skill_score(identifier, 'damage_taken', 'damage_taken', 'data.damage_taken')
+        track_skill(identifier, 'bands_claimed', 'claim_band')
+        track_skill(identifier, 'bands_crossed', 'cross_band')
+        track_skill(identifier, 'escapes', 'cross_finish')
     elif registry == "skill:killer":
-        skill_track_basic(identifier, 'kills', 'kill')
-        skill_track_basic(identifier, 'merciless_rounds', 'kill_all_runners')
-        skill_track_score(identifier, 'damage_dealt', 'damage_dealt', 'data.damage_dealt', 0.1)
+        track_skill(identifier, 'kills', 'kill')
+        track_skill(identifier, 'merciless_wins', 'round/merciless')
+        track_skill_score(identifier, 'damage_dealt', 'on_hit', 'data.damage_dealt')
     elif registry == "skill:weapon":
-        skill_track_basic(identifier, 'kills', 'kill')
-        skill_track_basic(identifier, 'merciless_rounds', 'kill_all_runners')
-        skill_track_score(identifier, 'damage_dealt', 'damage_dealt', 'data.damage_dealt', 0.1)
-
-def track_skill(skill, stat, event_name):
-    append function f"{~/}/{skill.replace(":", "/")}/{stat}":
-        append function_tag (event_name) {"values": [(~/)]}
-
-        function player:prepare_store
-        data modify storage player:data f"players[-1].statistics.{re.sub(r"[:/]", ".", skill)}.'player:statistic/{stat}'" set compute bolt integer (
-            storage player:data f"players[-1].statistics.{re.sub(r"[:/]", ".", skill)}.'player:statistic/{stat}'" + 1
-        )
+        track_skill(identifier, 'kills', 'kill')
+        track_skill(identifier, 'merciless_wins', 'kill_all_runners')
+        track_skill_score(identifier, 'damage_dealt', 'on_hit', 'data.damage_dealt')
 
 ## Alchemist
-track_skill("skill:runner/alchemist", "flasks_thrown", "skill:runner/alchemist/blinding_flask/throw")
-track_skill("skill:runner/alchemist", "flasks_thrown", "skill:runner/alchemist/stagger_flask/throw")
-track_skill("skill:runner/alchemist", "flasks_hit", "skill:runner/alchemist/blinding_flask/land")
-track_skill("skill:runner/alchemist", "flasks_hit", "skill:runner/alchemist/stagger_flask/land")
-track_skill("skill:runner/alchemist", "flasks_missed", "skill:runner/alchemist/blinding_flask/miss")
-track_skill("skill:runner/alchemist", "flasks_missed", "skill:runner/alchemist/stagger_flask/miss")
+track_skill("skill:runner/alchemist/", "flasks_thrown", "skill/runner/alchemist/blinding_flask/throw")
+track_skill("skill:runner/alchemist/", "flasks_thrown", "skill/runner/alchemist/stagger_flask/throw")
+track_skill("skill:runner/alchemist/", "flasks_hit", "skill/runner/alchemist/blinding_flask/land")
+track_skill("skill:runner/alchemist/", "flasks_hit", "skill/runner/alchemist/stagger_flask/land")
+track_skill("skill:runner/alchemist/", "flasks_missed", "skill/runner/alchemist/blinding_flask/miss")
+track_skill("skill:runner/alchemist/", "flasks_missed", "skill/runner/alchemist/stagger_flask/miss")
 
-track_skill("skill:runner/alchemist", "blinding_flasks_thrown", "skill:runner/alchemist/blinding_flask/throw")
-track_skill("skill:runner/alchemist", "blinding_flasks_hit", "skill:runner/alchemist/blinding_flask/land")
-track_skill("skill:runner/alchemist", "blinding_flasks_missed", "skill:runner/alchemist/blinding_flask/miss")
-track_skill("skill:runner/alchemist", "stagger_flasks_thrown", "skill:runner/alchemist/stagger_flask/throw")
-track_skill("skill:runner/alchemist", "stagger_flasks_hit", "skill:runner/alchemist/stagger_flask/land")
-track_skill("skill:runner/alchemist", "stagger_flasks_missed", "skill:runner/alchemist/stagger_flask/miss")
+track_skill("skill:runner/alchemist/", "blinding_flasks_thrown", "skill/runner/alchemist/blinding_flask/throw")
+track_skill("skill:runner/alchemist/", "blinding_flasks_hit", "skill/runner/alchemist/blinding_flask/land")
+track_skill("skill:runner/alchemist/", "blinding_flasks_missed", "skill/runner/alchemist/blinding_flask/miss")
+track_skill("skill:runner/alchemist/", "stagger_flasks_thrown", "skill/runner/alchemist/stagger_flask/throw")
+track_skill("skill:runner/alchemist/", "stagger_flasks_hit", "skill/runner/alchemist/stagger_flask/land")
+track_skill("skill:runner/alchemist/", "stagger_flasks_missed", "skill/runner/alchemist/stagger_flask/miss")

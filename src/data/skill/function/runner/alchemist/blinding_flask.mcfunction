@@ -95,6 +95,7 @@ function ~/tick:
           execute on origin run function #event:skill/runner/alchemist/blinding_flask/land
           effect give @a[team=killer,distance=..3] minecraft:blindness 5 0 false
           effect give @a[team=killer,distance=..3] minecraft:darkness 5 0 false
+          execute as @a[team=killer,distance=..3] at @s run function #event:skill/runner/alchemist/blinding_flask/debuff
           scoreboard players add this.selected time.player.assist_timer 240
 
           tellraw @a[tag=game.viewing] {"translate":"skill.runner.alchemist.land_blinding_flask","color":"#5c3561","with":[{"selector":"@a[team=killer,distance=..3]"}]}

@@ -93,6 +93,7 @@ execute as @e[tag=skill.runner.alchemist.stagger_flask] at @s run function ~/ent
     execute as @s[type=snowball] if entity @a[team=killer,distance=..3] run return run function ~/land:
         execute on origin run function #event:skill/runner/alchemist/stagger_flask/land
         scoreboard players add @a[team=killer,distance=..3] time.player.stun_timer 50
+        execute as @a[team=killer,distance=..3] at @s run function #event:skill/runner/alchemist/stagger_flask/debuff
         scoreboard players add this.selected time.player.assist_timer 120
 
         tellraw @a[tag=game.viewing] {"translate":"skill.runner.alchemist.land_stagger_flask","color":"#5c3561","with":[{"selector":"@a[team=933f2e,distance=..3]"}]}
