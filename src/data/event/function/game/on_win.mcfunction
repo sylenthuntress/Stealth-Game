@@ -1,8 +1,8 @@
 function #~/
 
 ## Check perfect game
-execute unless entity @s[tag=flag.perfect_game] run return fail
-tag @s remove flag.perfect_game
+execute unless entity @s[tag=flag.has_lost] run return fail
+tag @s remove flag.has_lost
 function #~/../on_perfect
 
 function event:internal/on_win/check_perfect/kill_all_runners:
