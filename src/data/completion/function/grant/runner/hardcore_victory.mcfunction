@@ -2,12 +2,7 @@ from util:builders import TextBuilder
 from completion:builder import AdvancementBuilder, make_milestone
 from cosmetic:registry import cosmetics
 
-append function_tag event:round/end {"values": [(~/)]}
-## Detect a Merciless Victory
-execute if score #gamestate gamestate.crossed_finish matches 1 run return fail
-execute unless score #gamestate gamestate.runners matches 3.. run return fail
-execute unless entity @s[scores={game.player.team_id=2}] run return fail
-
+append function_tag event:cross_finish {"values": [(~/)]}
 ## Check equipped skills
 function player:get/skills
 execute if data storage player:data players[-1].skills[{"type":"skill:runner"}] run return fail

@@ -27,7 +27,7 @@ execute function ~/../merciless_win:
     function #event:round/merciless
 
 # Reset each player
-function player:prepare_store
+data remove storage player:data players[].skills[].RoundData
 
 execute as @a[tag=game.playing] run function game:round/leave_round
 data remove storage player:data players[-1].skills[].RoundData
