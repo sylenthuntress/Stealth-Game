@@ -52,13 +52,13 @@
     "output": "build",
     "meta": {
         "bolt": {
-            "entrypoint": ["*"]
+            "entrypoint": ["skill:*", "level:*", "menu:*", "player:*", "cosmetic:*", "completion:*"]
         },
         "bolt_expressions": {
             "init_path": "setup:math",
             "const_objective": "math.const",
             "const_score_prefix": "#",
-            "temp_objective": "math.const",
+            "temp_objective": "math.var",
             "temp_score_prefix": "#"
         }
     }
