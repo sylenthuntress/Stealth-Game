@@ -1,4 +1,4 @@
-append function_tag event:skill/on_enable {
+prepend function_tag event:skill/on_enable {
     "values": [(~/)]
 }
 
