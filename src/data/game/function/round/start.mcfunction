@@ -22,7 +22,6 @@ execute as @a[tag=game.playing] at @s run function game:round/start_moving:
     function cosmetic:add_equipment
 
     # Enable skills
-    function skill:skill/on_enable
     function skill:enable_skills
 
     # Play FX

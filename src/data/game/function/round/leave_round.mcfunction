@@ -4,7 +4,7 @@ tag @s remove skill.runner.medic.revived
 
 function game:points/add_points
 
-function skill:skill/on_disable
+function skill:disable_skills
 function cosmetic:selection/remove_tags
 
 function game:gameplay/reset_attributes
