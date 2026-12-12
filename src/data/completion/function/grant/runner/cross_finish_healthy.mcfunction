@@ -17,9 +17,9 @@ advancement grant @s only (AdvancementBuilder("completion:runner/cross_finish_he
     .persistent()
     .build())
 
-function completion:internal/runner/cross_finish_healthy/on_damage:
+function completion:internal/runner/cross_finish_healthy/take_damage:
     ## Flag player for taking damage
-    append function_tag event:on_damage {"values": [(~/)]}
+    append function_tag event:take_damage {"values": [(~/)]}
 
     tag @s add flag.taken_damage
 
