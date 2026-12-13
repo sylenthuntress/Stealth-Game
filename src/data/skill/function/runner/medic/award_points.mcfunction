@@ -9,6 +9,6 @@ scoreboard players operation #math game.player.due_points = #segments segments.e
 scoreboard players operation #math game.player.due_points *= #5 math.const
 scoreboard players operation @a[tag=this.medic] game.player.due_points += #math game.player.due_points
 tellraw @a[tag=game.viewing] {"translate": "skill.runner.medic.cross_finish", "color": "red", with:[{"selector":"@s"},{"selector":"@a[tag=this.medic]"}]}
-execute as @a[tag=game.viewing] run function #event:skill/runner/medic/revived_crossed_finish
+execute as @a[tag=this.medic] run function #event:skill/runner/medic/revived_crossed_finish
 
 tag @a remove this.medic
