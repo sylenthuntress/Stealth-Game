@@ -1,7 +1,7 @@
 {
     "main.new_join": "Hey, %s. Welcome to %s!",
     "main.game_name": "Hide & Squeak",
-    "main.game_version": "v0.0.1b-0",
+    "main.game_version": "v0.0.1b-3",
     "menu.dialog.close": "Close Menu",
     "menu.selection.hidden": "Unlock to reveal more information.",
     "menu.selection.runner_skin": "Runner Skins",
